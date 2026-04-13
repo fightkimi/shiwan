@@ -1,0 +1,22 @@
+# 玩法模板清单（阶段 A 仅作参考，阶段 B 启用）
+templates:
+  - id: pull_pin
+    name: 拔栓
+    description: 拔掉栓/阀门触发后续效果（爆炸、水流、怪物释放等）
+    interaction: 点击/拖拽
+  - id: rescue
+    name: 救小人
+    description: 通过操作障碍物或路径拯救角色
+    interaction: 拖拽/划线
+  - id: merge
+    name: 合成
+    description: 拖拽同类物品合成更高级物品
+    interaction: 拖拽
+  - id: choose_path
+    name: 选路线
+    description: 在分岔路口选择路径，不同选择导致不同结果
+    interaction: 点击
+  - id: tower_defense
+    name: 塔防
+    description: 放置防御单位阻止敌人推进
+    interaction: 拖拽

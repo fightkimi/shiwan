@@ -1,0 +1,11 @@
+# 美术风格包配置（阶段 A 仅作参考，阶段 B 启用）
+style_packs:
+  - id: cartoon_q
+    name: Q 版卡通
+    description: 圆润线条、鲜艳配色、大头比例，适合休闲和三消品类
+  - id: pixel
+    name: 像素风
+    description: 8-bit/16-bit 复古风格，适合放置和模拟经营品类
+  - id: low_poly
+    name: 低多边形
+    description: 几何化建模、简洁光影，适合 SLG 和策略品类
