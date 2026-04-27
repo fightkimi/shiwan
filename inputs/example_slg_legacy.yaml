@@ -1,0 +1,61 @@
+# 产品画像示例：SLG 战争策略类
+
+game_name: "Last War: Survival"
+category: SLG
+sub_category: 战争策略
+
+# 目标人群
+target_audience:
+  age_range: "25-45"
+  gender_focus: "男性为主"
+  player_mindset_tags:
+    - "硬核玩家"
+    - "策略爱好者"
+    - "掌控欲强"
+    - "成就导向"
+  market_region: "全球（欧美 + 东南亚优先）"
+
+# 情绪卖点（广告创意要围绕这些情绪触点）
+emotion_selling_points:
+  - "策略感"
+  - "掌控欲"
+  - "逆转爽感"
+  - "指挥大军的权力感"
+
+# 转化目标
+conversion_goal: "下载安装"
+
+# 美术风格偏好（仅供参考，Agent 可根据玩法自主判断）
+art_style_preference: "低多边形 或 Q 版卡通"
+
+# 包体约束
+package_size_limit_mb: 5
+allow_premium_size: true  # 允许美术品质高时扩展到 8 MB
+
+# 禁用元素（买量合规 & 平台政策）
+forbidden_elements:
+  - "血腥"
+  - "真实枪支特写"
+  - "儿童暴力"
+  - "种族歧视"
+
+# 投放平台
+platforms:
+  - "YouTube"
+  - "TikTok"
+  - "Facebook"
+
+# 核心玩法标签（真实游戏的玩法，仅供 Agent 理解游戏上下文，不强制广告复刻）
+core_gameplay_tags:
+  - "联盟战争"
+  - "基地经营"
+  - "兵种克制"
+  - "资源采集"
+
+# 参考素材（可选，告诉 Agent 客户欣赏过的方向）
+references:
+  - "倒计时拆弹"
+  - "防线逆转"
+
+# 备注
+notes: "广告创意允许和真实玩法脱钩，但必须保留压迫感、决策感、翻盘感这三种情绪。"

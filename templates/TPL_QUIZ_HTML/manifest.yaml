@@ -1,0 +1,99 @@
+# TPL_QUIZ_HTML 模板元信息
+#
+# 用途：测评互动类试玩广告（MBTI / 命理 / 恋爱人格）
+# 特点：纯 HTML/CSS/JS，不依赖 Phaser/PlayCanvas 引擎；单文件 ≤ 1MB
+# 详见：docs/specs/2026-04-21-stage-b2-tpl-quiz-html.md
+
+template:
+  id: TPL_QUIZ_HTML
+  engine: html_css_js
+  version: 0.1.0
+  max_size_mb: 1.0
+  entry_file: skeleton/index.html.j2
+  fixtures_file: fixtures/sample_slots.json
+
+# slots：需要 LLM 填充的"可变内容槽位"
+slots:
+  title:
+    type: string
+    required: true
+    max_length: 20
+    description: 开场主标题（钩子），例："你是 4% 稀有人格吗？"
+  subtitle:
+    type: string
+    required: true
+    max_length: 30
+    description: 开场副标题（半句话留白），例："连 MBTI 都测不出的隐藏人格"
+  start_button_text:
+    type: string
+    required: true
+    default: "开始测试"
+  questions:
+    type: list
+    required: true
+    min_count: 5
+    max_count: 10
+    item_schema:
+      text:
+        type: string
+        max_length: 40
+        description: 题干，第二人称，具体场景
+      options:
+        type: list
+        min_count: 2
+        max_count: 4
+        item_schema:
+          label:
+            type: string
+            max_length: 25
+          tag:
+            type: string
+            description: 归类标签（用于累加计分），必须与 results[].tag 一致
+  results:
+    type: list
+    required: true
+    min_count: 2
+    max_count: 8
+    item_schema:
+      tag:
+        type: string
+        description: 归类标签，与 questions.options[].tag 对应
+      name:
+        type: string
+        max_length: 15
+        description: 人格/命格名
+      rarity:
+        type: string
+        max_length: 8
+        description: 稀有度标签（"4% 稀有"/"千里挑一"）
+      description:
+        type: string
+        max_length: 120
+        description: 一段解读（像在说自己，避免鸡汤）
+  cta:
+    type: object
+    required: true
+    item_schema:
+      text:
+        type: string
+        max_length: 15
+        default: "下载 App 看完整分析"
+      url:
+        type: string
+        default: "#"
+
+# params：视觉/样式参数（不走 LLM，由 creative_agent 或默认值决定）
+params:
+  primary_color:
+    type: string
+    default: "#2d3748"
+    description: 主色（文字/主按钮）
+  accent_color:
+    type: string
+    default: "#805ad5"
+    description: 点缀色（进度条/稀有度标签）
+  background_style:
+    type: string
+    default: morandi
+    enum: [morandi, dark, pastel, mystical]
+    description: 背景风格预设

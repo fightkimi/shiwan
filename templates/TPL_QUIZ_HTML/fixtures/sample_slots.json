@@ -1,0 +1,82 @@
+{
+  "title": "你是 4% 稀有人格吗？",
+  "subtitle": "连 MBTI 都测不出的隐藏人格，5 道题揭晓",
+  "start_button_text": "开始测试",
+  "questions": [
+    {
+      "text": "朋友忽然不回你消息，你第一反应是？",
+      "options": [
+        {"label": "是不是我哪句话让 TA 误会了", "tag": "empath"},
+        {"label": "再发一条调侃 TA 的", "tag": "playful"},
+        {"label": "等 TA 主动回，我也有事忙", "tag": "rational"},
+        {"label": "八成手机没电了，不想了", "tag": "carefree"}
+      ]
+    },
+    {
+      "text": "深夜睡不着，你通常在想什么？",
+      "options": [
+        {"label": "今天有没有哪句话伤到别人", "tag": "empath"},
+        {"label": "明天怎么整蛊一下同事", "tag": "playful"},
+        {"label": "复盘这周的时间分配", "tag": "rational"},
+        {"label": "没什么，刷手机刷到困", "tag": "carefree"}
+      ]
+    },
+    {
+      "text": "聚会上你最常扮演哪个角色？",
+      "options": [
+        {"label": "默默观察谁不自在并去搭话", "tag": "empath"},
+        {"label": "开玩笑带节奏的那一个", "tag": "playful"},
+        {"label": "组局 / 把菜点好 / 结账的那个", "tag": "rational"},
+        {"label": "随便找个角落安静吃东西", "tag": "carefree"}
+      ]
+    },
+    {
+      "text": "看到路边流浪猫，你会？",
+      "options": [
+        {"label": "蹲下半天，担心 TA 冷不冷", "tag": "empath"},
+        {"label": "喵喵叫逗 TA，录个视频", "tag": "playful"},
+        {"label": "查下附近有没有救助站", "tag": "rational"},
+        {"label": "看一眼就走，心里默念加油", "tag": "carefree"}
+      ]
+    },
+    {
+      "text": "你最怕别人说你的一句话是？",
+      "options": [
+        {"label": "你太敏感了", "tag": "empath"},
+        {"label": "你不正经", "tag": "playful"},
+        {"label": "你太冷了", "tag": "rational"},
+        {"label": "你不上进", "tag": "carefree"}
+      ]
+    }
+  ],
+  "results": [
+    {
+      "tag": "empath",
+      "name": "深海共情者",
+      "rarity": "4% 稀有",
+      "description": "你能在 0.5 秒内接住别人没说出口的情绪，这让你成为最温柔的人，也让你最累。你比自己想的更值得被照顾。"
+    },
+    {
+      "tag": "playful",
+      "name": "气氛制造者",
+      "rarity": "12% 少见",
+      "description": "你是那个能让尴尬场面在 3 秒内破冰的人。别人觉得你没心没肺，但其实你只是不想让任何人感到孤单。"
+    },
+    {
+      "tag": "rational",
+      "name": "清醒决策者",
+      "rarity": "8% 稀有",
+      "description": "你总能在情绪翻涌时做最冷静的那个决定。看上去很强大，但只有你自己知道，你也想偶尔被照顾。"
+    },
+    {
+      "tag": "carefree",
+      "name": "自在旅人",
+      "rarity": "15% 少见",
+      "description": "你不太内耗，也不太强求，活得松弛又自洽。别人以为你运气好，其实你只是更早学会了放过自己。"
+    }
+  ],
+  "cta": {
+    "text": "解锁 16 型完整人格报告",
+    "url": "https://example.com/download"
+  }
+}

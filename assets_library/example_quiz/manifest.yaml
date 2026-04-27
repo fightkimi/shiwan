@@ -1,0 +1,44 @@
+manifest_version: "1.0"
+project: "玄机馆 · 命理测评"
+style_hint: "eastern_mystic"
+
+assets:
+  - id: IMG_BG_FOG
+    type: 2d_image
+    file: images/bg_fog.png
+    description: "soft oriental ink fog background"
+    size_kb: 180
+    rights: "company_owned"
+    tags: [mystic, eastern, fog]
+
+  - id: UI_CARD_QUESTION
+    type: ui_element
+    file: ui/question_card.png
+    description: "ornate question card with jade border"
+    size_kb: 64
+    rights: "company_owned"
+    tags: [card, question, jade]
+
+  - id: UI_CARD_RESULT
+    type: ui_element
+    file: ui/result_card.png
+    description: "gold foil result card frame"
+    size_kb: 72
+    rights: "company_owned"
+    tags: [result, frame, gold]
+
+  - id: SFX_REVEAL
+    type: sfx
+    file: audio/reveal.mp3
+    description: "soft mystic reveal chime"
+    duration_sec: 1.2
+    rights: "company_owned"
+    tags: [reveal, mystic]
+
+  - id: FONT_BRAND
+    type: font
+    file: fonts/brand.woff2
+    description: "brand serif font"
+    size_kb: 96
+    rights: "company_owned"
+    tags: [font, serif]

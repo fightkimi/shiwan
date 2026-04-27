@@ -1,4 +1,890 @@
-# 爆款试玩广告案例库
-# 任务 3 中采集并填充，当前为空模板
-# 每个案例包含：品类、情绪调性、玩法套路、钩子设计、情绪曲线、CTA 等字段
-cases: []
+# 爆款试玩广告案例库（种子版 v0.2）
+#
+# 说明：
+# 本案例库当前为种子版，19 个案例覆盖试玩广告买量的主流情绪钩子和玩法套路
+# （含 3 个 2026-04-20 新增的测评互动类案例，对应 TPL_QUIZ_HTML 模板）。
+# 目的是让创意 Agent 在早期就能看到足够多样的"创意 DNA"，产出不同方向的方案。
+#
+# 字段说明：
+# - id / category / sub_category: 案例基本信息
+# - emotion_tone: 情绪调性（创意的本质，不是玩法）
+# - playstyle: 玩法套路（一句话概括）
+# - hook: 核心钩子（前 3-5 秒抓住用户的设计）
+# - interaction: 交互机制
+# - emotion_curve: 情绪曲线（分阶段）
+# - cta / fail_design: CTA 设计 + 失败设计
+# - visual_style / estimated_size_mb: 美术风格 + 预估包体
+# - effect_note: 投放效果备注
+# - trend_status: 市场趋势（trending / stable / saturated）
+# - trend_note: 趋势说明
+
+cases:
+- id: case_001
+  category: SLG
+  sub_category: 战争策略
+  target_audience:
+    age: 25-45
+    gender: 男性为主
+    tags:
+    - 硬核玩家
+    - 策略爱好者
+    - 掌控欲强
+  emotion_tone:
+  - 紧张
+  - 爆发爽感
+  - 决策掌控
+  playstyle: 拔栓扔雷炸营地
+  hook:
+    timing: 第 2 秒
+    description: 屏幕中央出现敌方营地，倒计时 10 秒后己方基地被摧毁，红色警告闪烁
+  interaction:
+    type: 拖拽
+    description: 拖拽手雷到营地，拖拽时间越长爆炸范围越大
+  emotion_curve:
+  - stage: 0-5s
+    emotion: 紧张
+    trigger: 倒计时 + 红色警告 + 低频鼓点
+  - stage: 5-15s
+    emotion: 决策
+    trigger: 玩家判断最佳扔雷时机和位置
+  - stage: 15-20s
+    emotion: 爆发爽感
+    trigger: 大范围爆炸 + 震屏 + 敌人飞散
+  - stage: 20-30s
+    emotion: 悬念
+    trigger: 提示'真实游戏里还有更强武器'
+  cta:
+    timing: 第 25 秒
+    style: 大按钮 + 火焰特效
+    copy: 立即下载，解锁全部武器
+  fail_design:
+    strategy: 前两次扔雷故意差一点（威力不足或位置偏）
+    purpose: 制造'差一点就赢'的沉没成本感
+  visual_style: 低多边形军事风
+  estimated_size_mb: 1.8
+  effect_note: SLG 经典买量素材，欧美市场 CTR 3%+，生命周期 6 个月以上
+  trend_status: stable
+  trend_note: 经典长青，可稳定借鉴
+- id: case_002
+  category: 休闲
+  sub_category: 合成消除
+  target_audience:
+    age: 18-45
+    gender: 女性为主
+    tags:
+    - 轻度玩家
+    - 解压需求
+    - 治愈偏好
+  emotion_tone:
+  - 厌恶转治愈
+  - 秩序感
+  - 小成就
+  playstyle: 脏乱房间改造
+  hook:
+    timing: 第 1 秒
+    description: 一个极度脏乱的房间，地上垃圾堆积，家具歪斜，苍蝇嗡嗡
+  interaction:
+    type: 点击
+    description: 点击脏乱物品，自动被清理/修复；点击次数越多房间越整洁
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 厌恶
+    trigger: 脏乱场景 + 苍蝇声 + 灰暗色调
+  - stage: 3-15s
+    emotion: 治愈
+    trigger: 点击即清理，画面逐步变亮，BGM 转明快
+  - stage: 15-25s
+    emotion: 成就
+    trigger: 最终呈现焕然一新的美丽房间 + 闪光效果
+  - stage: 25-30s
+    emotion: 期待
+    trigger: 提示'下载后解锁 100+ 房间改造'
+  cta:
+    timing: 第 20 秒
+    style: 粉色圆润按钮 + 爱心粒子
+    copy: 继续改造你的梦想之家
+  fail_design:
+    strategy: 中途选择错误的家具颜色，画面变怪异，提示重新选
+    purpose: 让用户做选择，制造'我在参与'的代入感
+  visual_style: Q 版卡通
+  estimated_size_mb: 2.2
+  effect_note: Merge/装饰类休闲游戏主流买量形态，女性用户 IPM 高
+  trend_status: trending
+  trend_note: 当前热门形态，跨品类借鉴首选
+- id: case_003
+  category: 休闲
+  sub_category: 益智解谜
+  target_audience:
+    age: 18-55
+    gender: 全体
+    tags:
+    - 碎片时间玩家
+    - 解谜爱好者
+  emotion_tone:
+  - 焦虑
+  - 释放
+  - 智力优越感
+  playstyle: 救小人（拔木棍）
+  hook:
+    timing: 第 2 秒
+    description: 小人被困在水槽里，岩浆/鲨鱼正在逼近，屏幕上有几根木棍
+  interaction:
+    type: 划线 / 点击拔栓
+    description: 按正确顺序拔掉木棍，引导水流隔开危险，救出小人
+  emotion_curve:
+  - stage: 0-5s
+    emotion: 焦虑
+    trigger: 危险逼近 + 尖锐警告音 + 小人表情恐慌
+  - stage: 5-20s
+    emotion: 思考
+    trigger: 玩家推演正确拔栓顺序
+  - stage: 20-25s
+    emotion: 释放
+    trigger: 水流冲走危险 + 小人笑脸 + 胜利音效
+  - stage: 25-30s
+    emotion: 挑战欲
+    trigger: 显示'还有 500+ 关等你救'
+  cta:
+    timing: 第 22 秒
+    style: 明黄大按钮 + 小人挥手
+    copy: 你还能救多少小人？
+  fail_design:
+    strategy: 第一次故意失败（水流方向错），小人被吞没，再给第二次机会
+    purpose: 反差制造情绪波动，'我一定要赢'的好胜心被激活
+  visual_style: Q 版卡通
+  estimated_size_mb: 1.5
+  effect_note: Save the Dog/Hero Rescue 类经典素材，买量效率极高，全球市场通用
+  trend_status: stable
+  trend_note: 经典长青，可稳定借鉴
+- id: case_004
+  category: 放置
+  sub_category: 放置战斗
+  target_audience:
+    age: 20-40
+    gender: 男性为主
+    tags:
+    - 肝度低玩家
+    - 数值成长党
+  emotion_tone:
+  - 累积
+  - 指数爆发
+  - 掌控感
+  playstyle: 数字合并翻倍
+  hook:
+    timing: 第 2 秒
+    description: 屏幕上散落着带数字的小方块（2、4、8），一个巨大的 Boss 血条在顶端
+  interaction:
+    type: 拖拽合并
+    description: 拖拽相同数字合并翻倍，合出 2048/4096 后攻击 Boss
+  emotion_curve:
+  - stage: 0-5s
+    emotion: 好奇
+    trigger: 小数字 vs 巨大 Boss 的数值反差
+  - stage: 5-20s
+    emotion: 累积
+    trigger: 数字越来越大，合并音效越来越爽
+  - stage: 20-25s
+    emotion: 爆发
+    trigger: 一击把 Boss 打爆，屏幕金币雨
+  - stage: 25-30s
+    emotion: 贪婪
+    trigger: 显示'真实游戏里能合到 100 亿'
+  cta:
+    timing: 第 23 秒
+    style: 金色按钮 + 金币雨背景
+    copy: 合到爆表，躺赚一亿
+  fail_design:
+    strategy: 中途 Boss 反击一次，血量下降，玩家必须加速合并
+    purpose: 制造紧迫感，避免单调
+  visual_style: 像素风 / Q 版卡通（二选一）
+  estimated_size_mb: 2.5
+  effect_note: 放置类近年主流买量形态，男性用户留存率高
+  trend_status: saturated
+  trend_note: 已审美疲劳，套壳复刻会失效；可借鉴情绪结构但必须用新载体包装
+- id: case_005
+  category: 三消
+  sub_category: 剧情三消
+  target_audience:
+    age: 25-55
+    gender: 女性为主
+    tags:
+    - 剧情党
+    - 碎片时间玩家
+  emotion_tone:
+  - 好奇
+  - 代入感
+  - 正义感
+  playstyle: 选路线（错误选择→搞笑失败）
+  hook:
+    timing: 第 1 秒
+    description: 一个女主角面前出现两扇门/两个男人/两个选项，文案'你会怎么选？'
+  interaction:
+    type: 点击选择
+    description: 点击其中一个选项，触发后续剧情发展
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 好奇
+    trigger: 二选一的强烈悬念
+  - stage: 3-15s
+    emotion: 代入
+    trigger: 玩家做出选择，剧情按选择发展
+  - stage: 15-20s
+    emotion: 惊讶 / 搞笑
+    trigger: 错误选择导致离谱后果（踩到香蕉皮、变青蛙）
+  - stage: 20-25s
+    emotion: 后悔想再试
+    trigger: 显示'下载后解锁所有剧情分支'
+  cta:
+    timing: 第 22 秒
+    style: 粉紫色按钮 + 心形动画
+    copy: 你的选择决定结局
+  fail_design:
+    strategy: 前两次故意引导错误选项，让用户看到离谱后果
+    purpose: 错误选择反而是爽点，制造'我要重来'的冲动
+  visual_style: Q 版卡通
+  estimated_size_mb: 2.8
+  effect_note: 剧情三消类常用买量，女性用户下载转化率高
+  trend_status: trending
+  trend_note: 当前热门形态，跨品类借鉴首选
+- id: case_006
+  category: 模拟经营
+  sub_category: 餐厅经营
+  target_audience:
+    age: 20-45
+    gender: 女性为主
+    tags:
+    - 解压党
+    - 装饰控
+  emotion_tone:
+  - 忙碌
+  - 效率爽感
+  - 成长满足
+  playstyle: 拖拽上菜 / 服务客人
+  hook:
+    timing: 第 2 秒
+    description: 一个爆满的餐厅，客人不断涌入，头顶冒出怒气气泡
+  interaction:
+    type: 拖拽 / 连点
+    description: 拖拽食物到客人面前，快速服务，收取小费
+  emotion_curve:
+  - stage: 0-5s
+    emotion: 忙碌压力
+    trigger: 客人排队 + 催促音效 + 怒气条
+  - stage: 5-20s
+    emotion: 效率爽感
+    trigger: 快速上菜，金币飞入账户
+  - stage: 20-25s
+    emotion: 升级满足
+    trigger: 餐厅升级特效，更大更豪华
+  - stage: 25-30s
+    emotion: 持续期待
+    trigger: '''经营 100+ 家分店'''
+  cta:
+    timing: 第 22 秒
+    style: 金色圆角按钮 + 小人鼓掌
+    copy: 立即开张你的餐厅帝国
+  fail_design:
+    strategy: 中途有客人因等太久离开，亏损金币
+    purpose: 让玩家感受效率压力，'我可以做得更好'
+  visual_style: Q 版卡通
+  estimated_size_mb: 3.0
+  effect_note: Cooking/Restaurant 类经营游戏经典买量，女性市场持久有效
+  trend_status: trending
+  trend_note: 当前热门形态，跨品类借鉴首选
+- id: case_007
+  category: SLG
+  sub_category: 末日生存
+  target_audience:
+    age: 20-40
+    gender: 男性为主
+    tags:
+    - 硬核玩家
+    - 策略党
+  emotion_tone:
+  - 末日绝望
+  - 战术思考
+  - 逆转快感
+  playstyle: 划线规划车队路线 / 躲避僵尸
+  hook:
+    timing: 第 2 秒
+    description: 一辆满载幸存者的车被僵尸围困，屏幕上有多条路线分叉
+  interaction:
+    type: 划线
+    description: 玩家画出车队路线，车按路线自动前进，躲避僵尸、收集物资
+  emotion_curve:
+  - stage: 0-5s
+    emotion: 绝望紧迫
+    trigger: 僵尸咆哮 + 车队血量低 + 灰暗末日色调
+  - stage: 5-20s
+    emotion: 战术思考
+    trigger: 玩家推演最优路线
+  - stage: 20-25s
+    emotion: 逆转爽感
+    trigger: 车队成功突围到安全营地
+  - stage: 25-30s
+    emotion: 征服欲
+    trigger: '''真实游戏里可以建立自己的末日王国'''
+  cta:
+    timing: 第 23 秒
+    style: 暗红按钮 + 末日剪影
+    copy: 立即指挥你的幸存者
+  fail_design:
+    strategy: 第一次路线错误，车队被僵尸吃掉一半，血条触底
+    purpose: 末日感强化，'我必须救他们'的决心
+  visual_style: 低多边形 / 写实风（低暴力版）
+  estimated_size_mb: 2.5
+  effect_note: Last War/末日 SLG 近两年主流买量形态，男性用户下载转化高
+  trend_status: saturated
+  trend_note: 已审美疲劳，套壳复刻会失效；可借鉴情绪结构但必须用新载体包装
+- id: case_008
+  category: 休闲
+  sub_category: ASMR 解压
+  target_audience:
+    age: 15-35
+    gender: 全体
+    tags:
+    - 解压控
+    - 强迫症
+    - 碎片时间
+  emotion_tone:
+  - 强迫感痒
+  - ASMR 满足
+  - 完成欲
+  playstyle: 撕贴纸 / 切肥皂
+  hook:
+    timing: 第 1 秒
+    description: 特写一个完整的贴纸 / 肥皂 / 蜡烛，手指悬停
+  interaction:
+    type: 划动 / 长按
+    description: 用手指划动撕贴纸 / 切肥皂，每一次操作都有丰富 ASMR 音效
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 期待
+    trigger: 特写物体 + 轻柔前奏
+  - stage: 3-20s
+    emotion: ASMR 满足
+    trigger: 撕裂声 / 切割声 + 慢动作特写
+  - stage: 20-25s
+    emotion: 完美成就
+    trigger: 完美切完 / 撕完的瞬间定格
+  - stage: 25-30s
+    emotion: 想再试
+    trigger: '''还有 1000+ 物品等你切'''
+  cta:
+    timing: 第 22 秒
+    style: 柔和渐变按钮 + 轻柔音效
+    copy: 放松你的大脑，切 100+ 物品
+  fail_design:
+    strategy: 第一次切歪了/撕坏了，让玩家感到'我必须做得完美'
+    purpose: 激发完美主义，提高完玩率
+  visual_style: 写实质感 / 低多边形（二选一）
+  estimated_size_mb: 2.0
+  effect_note: ASMR 类休闲素材 2023 年后爆发，女性和 Z 世代用户 CTR 极高
+  trend_status: trending
+  trend_note: 当前热门形态，跨品类借鉴首选
+- id: case_009
+  category: 休闲
+  sub_category: 解压揭秘
+  target_audience:
+    age: 15-45
+    gender: 全体
+    tags:
+    - 好奇心强
+    - 悬念爱好者
+    - 解压控
+  emotion_tone:
+  - 好奇
+  - 揭秘快感
+  - 反差冲击
+  playstyle: 擦玻璃/擦镜子揭示藏在污渍下的惊人画面
+  hook:
+    timing: 第 1 秒
+    description: 一面全是污渍/雾气/血迹的镜子/窗户特写，隐约能看到后面有影子
+  interaction:
+    type: 划动擦拭
+    description: 手指在屏幕上划动擦除污渍，每擦一片露出下方隐藏的画面
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 悬念
+    trigger: 污浊表面 + 模糊影子 + 紧张配乐
+  - stage: 3-15s
+    emotion: 揭秘快感
+    trigger: 每擦一下露出更多细节，音效从压抑转明朗
+  - stage: 15-20s
+    emotion: 反差冲击
+    trigger: 完全擦干净后揭示完整画面（惊喜 / 惊悚 / 感动）
+  - stage: 20-30s
+    emotion: 想再试
+    trigger: "'下一面镜子后面是什么？还有 500+ 个场景'"
+  cta:
+    timing: 第 22 秒
+    style: 神秘质感按钮 + 雾化光晕
+    copy: 揭开下一个秘密
+  fail_design:
+    strategy: 第一层污渍擦掉后以为是结局，其实下面还有第二层更深的秘密
+    purpose: "'还有更多'的期待感驱动继续操作，每一次揭秘都是小高潮"
+  visual_style: 写实质感 / 手绘风（二选一）
+  estimated_size_mb: 2.5
+  effect_note: 解压揭秘类在 2025 年 TikTok 兴起，女性和 Z 世代 CTR 高，包装变化空间极大
+  trend_status: emerging
+  trend_note: 新兴方向，YouTube 买量投放还未饱和，跨品类借鉴潜力大
+- id: case_010
+  category: 休闲
+  sub_category: 物理谜题
+  target_audience:
+    age: 18-50
+    gender: 全体
+    tags:
+    - 解谜爱好者
+    - 空间思维强
+    - 通勤时间玩家
+  emotion_tone:
+  - 焦躁
+  - 思考
+  - 豁然开朗
+  playstyle: 腾挪停车场，让目标车辆开出出口
+  hook:
+    timing: 第 2 秒
+    description: 密集停满车的停车场，一辆红色目标车被堵在最里面，出口闪烁指引
+  interaction:
+    type: 拖拽滑动
+    description: 滑动车辆（只能直线前后），让目标车能开到出口
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 好奇
+    trigger: 密集车辆 + 红色目标车 + 清晰出口
+  - stage: 3-20s
+    emotion: 思考焦躁
+    trigger: 玩家尝试多种挪动顺序，失败几次
+  - stage: 20-25s
+    emotion: 豁然开朗
+    trigger: 找到正确顺序，连续挪动，目标车驶出
+  - stage: 25-30s
+    emotion: 挑战欲
+    trigger: "'还有 500 关等你解'"
+  cta:
+    timing: 第 23 秒
+    style: 蓝白简洁按钮 + 卡车/轿车图标
+    copy: 烧脑 500 关，看你能解几关
+  fail_design:
+    strategy: 第一次挪动顺序错了，陷入死局；系统给出提示重置
+    purpose: 让玩家体验"思考卡壳"再到"顿悟"的完整认知曲线
+  visual_style: Q 版卡通俯视图
+  estimated_size_mb: 1.8
+  effect_note: Parking Jam 类长青素材，欧美男性用户喜欢，解谜类稳定买量形态
+  trend_status: stable
+  trend_note: 经典长青，可稳定借鉴空间规划和"卡壳-顿悟"情绪
+- id: case_011
+  category: 休闲
+  sub_category: 画线物理
+  target_audience:
+    age: 8-40
+    gender: 全体
+    tags:
+    - 物理直觉强
+    - 创造欲
+    - 碎片时间玩家
+  emotion_tone:
+  - 创造
+  - 物理直觉满足
+  - 完美主义
+  playstyle: 画一条线引导水流/珠子/球到目标位置
+  hook:
+    timing: 第 1 秒
+    description: 一杯水在高处，下方是一只口渴的小动物/花/火堆，中间有各种障碍
+  interaction:
+    type: 划线
+    description: 用手指画一条线（模拟木板/管道），引导水流经过障碍流到目标
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 好奇挑战
+    trigger: 起点 + 终点 + 障碍的明确呈现
+  - stage: 3-18s
+    emotion: 创造思考
+    trigger: 玩家画线尝试，水流按物理规律运动
+  - stage: 18-22s
+    emotion: 物理爽感
+    trigger: 水流完美绕过障碍到达目标
+  - stage: 22-30s
+    emotion: 创造欲
+    trigger: 解锁更复杂关卡预告
+  cta:
+    timing: 第 24 秒
+    style: 清爽蓝色按钮 + 水滴粒子
+    copy: 用你的画笔解救小动物
+  fail_design:
+    strategy: 第一次画线角度不对，水流错过目标或被障碍截断
+    purpose: "'物理直觉偏差'是最真实的爽点，第二次修正画线完美通关时满足感极强"
+  visual_style: Q 版卡通 / 手绘卡通
+  estimated_size_mb: 1.5
+  effect_note: "'Happy Glass' 系列经典素材，全球市场通吃，跨语言无障碍"
+  trend_status: stable
+  trend_note: 长青物理谜题形态，画线机制可延伸到各种主题
+- id: case_012
+  category: 剧情解谜
+  sub_category: 推理悬疑
+  target_audience:
+    age: 18-45
+    gender: 女性为主
+    tags:
+    - 剧情党
+    - 悬疑爱好者
+    - 社交话题导向
+  emotion_tone:
+  - 悬念
+  - 窥探欲
+  - 智力优越
+  playstyle: 从卧室线索推理"她/他是不是出轨了"
+  hook:
+    timing: 第 1 秒
+    description: 黑屏字幕"他今晚加班到凌晨...你觉得他真的在加班吗？"然后画面切到卧室
+  interaction:
+    type: 点击探索
+    description: 点击房间里的物品（手机、抽屉、衣服口袋、香水瓶），每个物品揭示一条线索
+  emotion_curve:
+  - stage: 0-5s
+    emotion: 悬念窥探
+    trigger: 黑屏字幕 + 真实感卧室场景 + 暧昧背景音
+  - stage: 5-20s
+    emotion: 推理拼接
+    trigger: 点击物品获得线索碎片（一条陌生短信、一根头发、一张收据）
+  - stage: 20-25s
+    emotion: 震惊揭秘
+    trigger: 线索拼成完整真相（出轨 / 惊喜生日 / 反转）
+  - stage: 25-30s
+    emotion: "'我要告诉朋友'"
+    trigger: "'还有 100 个剧情等你解开'"
+  cta:
+    timing: 第 23 秒
+    style: 粉紫色按钮 + 放大镜图标 + 闪烁特效
+    copy: 下一个秘密，你能发现吗
+  fail_design:
+    strategy: 第一遍点击漏掉关键线索，推理出错误结论；第二遍补上细节才真相大白
+    purpose: 反转让玩家觉得"真相比我想的更复杂"，强化下载动机
+  visual_style: 半写实 / 卡通插画
+  estimated_size_mb: 3.5
+  effect_note: 剧情悬疑在 2025 年 TikTok 爆发，女性用户下载转化率极高，下沉市场接受度好
+  trend_status: trending
+  trend_note: 当前热门形态，女性向市场跨品类借鉴首选
+- id: case_013
+  category: 休闲
+  sub_category: 修复治愈
+  target_audience:
+    age: 18-45
+    gender: 全体
+    tags:
+    - 治愈偏好
+    - 收藏控
+    - 匠人气质
+  emotion_tone:
+  - 惋惜
+  - 匠人专注
+  - 修复成就
+  playstyle: 把破碎的文物/瓷器/古画一块块修复完整
+  hook:
+    timing: 第 1 秒
+    description: 一件破碎的青花瓷 / 古画撕裂在地，旁边散落碎片，背景是博物馆质感
+  interaction:
+    type: 拖拽拼接
+    description: 拖拽碎片到正确位置，每放对一块播放"咔嗒"安装音效
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 惋惜
+    trigger: 破碎文物 + 低饱和色调 + 悠长中式配乐
+  - stage: 3-20s
+    emotion: 匠人专注
+    trigger: 玩家专注拼接，每放对一块颜色逐渐恢复
+  - stage: 20-25s
+    emotion: 修复成就
+    trigger: 最后一块到位，文物焕然一新，金光闪耀
+  - stage: 25-30s
+    emotion: 收藏欲
+    trigger: "'博物馆还有 300 件文物等你修复'"
+  cta:
+    timing: 第 23 秒
+    style: 古铜色质感按钮 + 金纹装饰
+    copy: 成为文物修复大师
+  fail_design:
+    strategy: 有 1-2 块碎片故意放错位置，系统提示"不对，再仔细看看"
+    purpose: 激发"匠人精神"的专注感，让完成时的成就感更强
+  visual_style: 写实质感 / 水墨风
+  estimated_size_mb: 3.2
+  effect_note: 修复类 2025 年开始在东亚和中东市场兴起，女性用户 CTR 高
+  trend_status: emerging
+  trend_note: 新兴方向，文物/古董/名画主题的包装变化空间大，尚未被大规模投放
+- id: case_014
+  category: 换装
+  sub_category: 时尚评分
+  target_audience:
+    age: 12-30
+    gender: 女性为主
+    tags:
+    - 时尚爱好者
+    - TikTok 用户
+    - 代入感强
+  emotion_tone:
+  - 代入
+  - 审美决策
+  - 评分紧张
+  playstyle: 给角色搭配衣服 → 走秀 → 被评委/观众打分
+  hook:
+    timing: 第 1 秒
+    description: "一个角色站在镜子前穿着睡衣，文字'她今晚要参加前男友的婚礼...'"
+  interaction:
+    type: 拖拽选装
+    description: 从衣柜里拖拽不同服装到角色身上，试装镜实时显示效果
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 强烈代入
+    trigger: 场景设定 + 角色心理独白 + 悬念背景
+  - stage: 3-18s
+    emotion: 审美决策
+    trigger: 多套服装组合试穿，镜子效果实时变化
+  - stage: 18-22s
+    emotion: 评分紧张
+    trigger: 走上 T 台 / 参加婚礼，观众打分评论飘过
+  - stage: 22-30s
+    emotion: 爽感 / 后悔
+    trigger: 高分时观众欢呼 / 低分时尴尬场面，刺激"下载重试"
+  cta:
+    timing: 第 24 秒
+    style: 时尚粉色按钮 + 亮片特效
+    copy: 打造你的最美瞬间
+  fail_design:
+    strategy: 第一套搭配刻意搭成土味或过于暴露，观众差评，角色尴尬
+    purpose: 让玩家感受到"搭配真的有讲究"，激发"我能做更好"的重试欲
+  visual_style: 时尚卡通 / 半写实
+  estimated_size_mb: 4.2
+  effect_note: 换装评分类在 2024-2026 年由 TikTok 推动爆发，欧美和东南亚女性用户转化极高
+  trend_status: trending
+  trend_note: 当前女性向买量主流之一，代入感是核心优势
+- id: case_015
+  category: 休闲
+  sub_category: 探索揭秘
+  target_audience:
+    age: 8-40
+    gender: 全体
+    tags:
+    - 好奇心强
+    - 收藏控
+    - 儿童友好
+  emotion_tone:
+  - 好奇
+  - 揭秘惊喜
+  - 收集欲
+  playstyle: 刮开沙土/封面挖出隐藏的宝藏/化石/盲盒
+  hook:
+    timing: 第 1 秒
+    description: 一片厚厚的沙土/泥土特写，隐约能看到底下有东西的轮廓
+  interaction:
+    type: 划动刮开
+    description: 手指刮开沙土，逐步露出下方物品（恐龙骨、宝石、古币）
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 好奇
+    trigger: 模糊轮廓 + 神秘感配乐 + "这是什么？"的悬念
+  - stage: 3-18s
+    emotion: 揭秘期待
+    trigger: 每刮一下露出更多，玩家猜测物品
+  - stage: 18-22s
+    emotion: 揭秘惊喜
+    trigger: 完全露出后的"哇！是恐龙化石！"时刻
+  - stage: 22-30s
+    emotion: 收集欲
+    trigger: "'解锁 100+ 古生物标本收藏'"
+  cta:
+    timing: 第 24 秒
+    style: 土褐色按钮 + 探险风字体 + 宝石闪光
+    copy: 下一铲挖出什么稀世珍宝
+  fail_design:
+    strategy: 刮错位置碰到机关（水花/小虫），物品碎裂需重刮
+    purpose: "'差一点毁了宝贝'的懊恼感，激发小心翼翼的匠人态度"
+  visual_style: 写实质感 / 卡通化写实
+  estimated_size_mb: 2.8
+  effect_note: 挖宝揭秘类老少通吃，博物馆/恐龙/寻宝主题有大量变化空间
+  trend_status: emerging
+  trend_note: 新兴方向，"刮刮乐+收藏"的组合还未被大规模买量使用
+- id: case_016
+  category: 休闲
+  sub_category: 物理连锁
+  target_audience:
+    age: 10-40
+    gender: 全体
+    tags:
+    - 工程师思维
+    - 创造控
+    - 物理爱好者
+  emotion_tone:
+  - 规划
+  - 观察
+  - 连锁爽感
+  playstyle: 摆放多米诺骨牌/机关，触发连锁反应到达终点
+  hook:
+    timing: 第 1 秒
+    description: 一个精心布置的机关场景，起点是一颗小球，终点是一面铃铛/蛋糕/目标
+  interaction:
+    type: 拖拽摆放
+    description: 从素材栏拖拽斜坡、弹簧、转轮等到场景中，完成连锁路径
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 好奇
+    trigger: 场景全景 + "能让小球到达那里吗？"的悬念
+  - stage: 3-15s
+    emotion: 规划创造
+    trigger: 玩家尝试摆放机关，预览路径
+  - stage: 15-22s
+    emotion: 观察连锁
+    trigger: 点击启动，小球沿机关滚动，每经过一个节点都有音效
+  - stage: 22-30s
+    emotion: 连锁爽感 / 成就
+    trigger: 小球到达终点触发最终效果（铃响 / 烟花 / 完美着陆）
+  cta:
+    timing: 第 25 秒
+    style: 机械齿轮按钮 + 金属质感
+    copy: 成为物理连锁大师
+  fail_design:
+    strategy: 第一次摆放漏掉一个中转点，小球中途掉落，必须补上机关重试
+    purpose: "'差一步就通关'的工程师快感，激发'我能优化'的精进欲"
+  visual_style: 低多边形卡通 / 蒸汽朋克质感
+  estimated_size_mb: 3.0
+  effect_note: 物理连锁/Rube Goldberg 类在 TikTok 短视频形式下快速崛起，包装空间大
+  trend_status: emerging
+  trend_note: 新兴方向，工程师+观赏性的组合差异化极强
+- id: case_017
+  category: 测评互动
+  sub_category: 人格测试
+  target_audience:
+    age: 16-35
+    gender: 女性为主
+    tags:
+    - 自我探索
+    - 社交分享欲
+    - 心理学轻度爱好者
+  emotion_tone:
+  - 好奇
+  - 自我认同
+  - 分享冲动
+  playstyle: 8-12 题选择题，产出 MBTI 风格人格标签 + 专属卡片
+  hook:
+    timing: 第 1 秒
+    description: 黑底金字"你是 4% 稀有人格吗？"+ 一张半遮挡的神秘人格卡，点任意位置开始
+  interaction:
+    type: 点选
+    description: 连续问题（如"独处 vs 聚会"），每题 2-4 选项，选完实时显示进度条
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 好奇
+    trigger: 稀有度 / 神秘卡片 / "连 MBTI 都测不出的隐藏人格"
+  - stage: 3-20s
+    emotion: 代入自省
+    trigger: 题目击中真实场景（"你朋友忽然不回消息，你第一反应是…"）
+  - stage: 20-25s
+    emotion: 揭晓爽感
+    trigger: 结果页翻转动画 + 人格名（如"深海诗人 INFJ-T"）+ 稀有度标签
+  - stage: 25-30s
+    emotion: 分享冲动
+    trigger: 截图分享给朋友看看他是什么人格，下载真实 App 看详细解读
+  cta:
+    timing: 第 25 秒
+    style: 结果页底部浮出双按钮（"保存结果卡" + "下载看完整分析"）
+    copy: 下载 App 解锁 16 种人格完整报告
+  fail_design:
+    strategy: 无失败；但在中途插入一道"争议题"（哪个选项都对）制造"这题好难选"的停顿
+    purpose: 让用户感知题目"懂我"，强化测试严肃性
+  visual_style: 莫兰迪色系 / 深空星座风 / 半透明玻璃质感卡片
+  estimated_size_mb: 0.8
+  effect_note: 小红书/抖音女性向买量爆款，CTR 高且具备强二次传播（截图转发率 15%+）
+  trend_status: trending
+  trend_note: 2025 下半年起持续增长，结果页可分享是核心差异化
+- id: case_018
+  category: 测评互动
+  sub_category: 命理玄学
+  target_audience:
+    age: 18-45
+    gender: 女性为主
+    tags:
+    - 玄学爱好者
+    - 命运好奇
+    - 塔罗星座人群
+  emotion_tone:
+  - 神秘
+  - 期待
+  - 被理解感
+  playstyle: 输入生日/生肖 + 3 张"直觉牌"点选，抽取"本月命格 / 守护神兽 / 前世身份"
+  hook:
+    timing: 第 1 秒
+    description: 暗夜背景 + 三张塔罗牌背面悬浮旋转，音效风铃 + 低语"你的前世，不普通…"
+  interaction:
+    type: 点选抽牌
+    description: 凭直觉点选 3 张牌，每翻一张显示一段命格线索（"金木水火土属性"/"元神兽"/"宿命关键词"）
+  emotion_curve:
+  - stage: 0-5s
+    emotion: 神秘悬念
+    trigger: 水晶球 / 香火光影 / 东方玄学视觉语言
+  - stage: 5-15s
+    emotion: 期待参与
+    trigger: 玩家亲手翻牌，每张牌的解读都直指个人
+  - stage: 15-25s
+    emotion: 被理解感
+    trigger: 最终命盘呈现"你前世是……今生命格……本月运势"，文案写得"像在说自己"
+  - stage: 25-30s
+    emotion: 想知道更多
+    trigger: 关键字段打马赛克（"你的正缘方位是 █ 方"）+ "下载查看完整命盘"
+  cta:
+    timing: 第 26 秒
+    style: 古风金边按钮 + 水墨飘落
+    copy: 解锁完整命盘 · 查看正缘方位
+  fail_design:
+    strategy: 翻到第 2 张牌时主动提示"这张牌较为特殊，建议重新感应"，给玩家一次"重抽"强化仪式感
+    purpose: 强化玄学的"不可随便"体验，提升沉浸度
+  visual_style: 东方水墨 / 暗金宫廷 / 塔罗神秘风
+  estimated_size_mb: 1.0
+  effect_note: 命理测算类 App（如"测测星座""易经占卜"）买量主流形态，女性用户 LTV 高
+  trend_status: trending
+  trend_note: 测算类 + 付费解锁完整报告的变现链路成熟，玄学买量近两年高速增长
+- id: case_019
+  category: 测评互动
+  sub_category: 恋爱人格
+  target_audience:
+    age: 18-30
+    gender: 男女均衡（女性略多）
+    tags:
+    - 恋爱焦虑
+    - 情感探索
+    - 社交分享
+  emotion_tone:
+  - 脸红心跳
+  - 暧昧
+  - 自我揭示
+  playstyle: 模拟约会/暧昧对话，连续 6-10 个对白选择，生成"恋爱脑指数 / 恋爱人格 / 理想型"
+  hook:
+    timing: 第 1 秒
+    description: 手机消息气泡"他说'今晚有空吗'，你怎么回？" + 3 个回复选项
+  interaction:
+    type: 对白选项
+    description: 每题是一条对方消息 + 3 个回复选项，选择不同回复会推动剧情走向不同暧昧方向
+  emotion_curve:
+  - stage: 0-3s
+    emotion: 代入感
+    trigger: 真实聊天界面 / 第一人称视角 / 对方照片模糊轮廓
+  - stage: 3-20s
+    emotion: 心跳脸红
+    trigger: 对话中途出现"你心跳加速…" 的旁白文字 + 背景粉色渐变
+  - stage: 20-25s
+    emotion: 结果揭晓
+    trigger: 结果页"你是 XX 型恋人（恋爱脑 72% / 理性 28%）+ 理想型是 XX 星座"
+  - stage: 25-30s
+    emotion: 想继续
+    trigger: "想知道 TA 喜欢什么样的你吗？下载 App 解锁"
+  cta:
+    timing: 第 26 秒
+    style: 粉色渐变按钮 + 心形图标跳动
+    copy: 测测 TA 眼中的你
+  fail_design:
+    strategy: 连续选两个"过于冷淡"的回复会弹出"暧昧降温 -20%"提示，诱导玩家回选感性选项
+    purpose: 加深"我真的在谈一场"的沉浸感，失败反馈让测试更像游戏
+  visual_style: 手机聊天界面 / 粉色渐变 / 柔光插画
+  estimated_size_mb: 0.9
+  effect_note: 恋爱/交友类 App 买量常青款，年轻女性传播力强，结果页适合发朋友圈
+  trend_status: stable
+  trend_note: 长青款，每年换皮改主题（校园 / 职场 / 古风）都能跑

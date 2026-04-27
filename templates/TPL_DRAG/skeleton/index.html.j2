@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>{{ slots.title }}</title>
+{%- set bg_assets = assets.by_role.get('background_main', []) %}
+{%- set bg_asset = bg_assets[0] if bg_assets else none %}
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+
+{%- set surface = params.surface_style | default('soft') %}
+body{
+  {% if surface == 'dark' %}
+  background:radial-gradient(circle at top,#172036 0%,#0b1020 62%,#05070d 100%);
+  color:#f8fafc;
+  {% elif surface == 'vivid' %}
+  background:linear-gradient(145deg,#0f172a 0%,#1d4ed8 45%,#7c3aed 100%);
+  color:#fff7ed;
+  {% else %}
+  background:linear-gradient(165deg,#f3f4f6 0%,#e2e8f0 55%,#dbeafe 100%);
+  color:{{ params.primary_color }};
+  {% endif %}
+}
+
+.screen{position:fixed;inset:0;padding:20px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
+.screen.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+{% if bg_asset %}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.16),rgba(15,23,42,.34)),url("{{ bg_asset.data_uri }}") center/cover no-repeat;opacity:.42;pointer-events:none;z-index:0}
+.screen{z-index:1}
+{% endif %}
+
+.intro{justify-content:center;align-items:center;text-align:center}
+.intro-badge{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.28);font-size:12px;letter-spacing:1px;margin-bottom:18px}
+.intro h1{font-size:32px;line-height:1.25;font-weight:800;margin-bottom:14px}
+.intro p{max-width:320px;line-height:1.7;font-size:15px;opacity:.82;margin-bottom:34px}
+.sigil{width:150px;height:150px;border-radius:28px;display:grid;place-items:center;font-size:52px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.06));box-shadow:0 18px 40px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.25);margin-bottom:28px;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.btn-primary{border:none;border-radius:999px;padding:15px 38px;background:linear-gradient(90deg,{{ params.primary_color }},{{ params.accent_color }});color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.btn-primary:active{transform:scale(.97)}
+
+.game-screen{gap:14px}
+.hud{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hud-title{font-size:28px;font-weight:800;line-height:1.2}
+.hud-subtitle{font-size:13px;opacity:.75;line-height:1.6;margin-top:6px;max-width:220px}
+.progress-chip{padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);font-size:13px;font-weight:700;white-space:nowrap}
+.feedback{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);font-size:13px;line-height:1.5;min-height:46px}
+
+.playfield{position:relative;flex:1;min-height:0;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 16px 0}
+.drop-zone{position:relative;min-height:108px;border-radius:22px;border:2px dashed rgba(255,255,255,.36);background:rgba(255,255,255,.10);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.drop-zone.active{border-color:{{ params.accent_color }};background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.drop-zone.matched{border-style:solid;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.18))}
+.drop-zone.has-art{background-size:cover;background-position:center;overflow:hidden}
+.drop-zone.has-art::before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.24);pointer-events:none}
+.zone-label{position:relative;z-index:1;font-size:15px;font-weight:800;line-height:1.3}
+.zone-hint{position:relative;z-index:1;font-size:11px;opacity:.72;line-height:1.4;margin-top:6px}
+
+.tray{position:absolute;left:14px;right:14px;bottom:14px;height:190px;border-radius:24px;background:rgba(12,18,32,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tray-title{position:absolute;left:16px;top:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.65}
+.tray-slots{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tray-slot{height:108px;border-radius:18px;border:1px dashed rgba(255,255,255,.14)}
+
+.drag-card{position:absolute;width:calc((100% - 52px) / 3);max-width:112px;height:108px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.82));color:{{ params.primary_color }};box-shadow:0 18px 32px rgba(15,23,42,.18);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 8px;touch-action:none;cursor:grab;transition:transform .18s ease,box-shadow .18s ease,left .22s ease,top .22s ease}
+.drag-card.dragging{cursor:grabbing;box-shadow:0 22px 44px rgba(15,23,42,.30);transform:scale(1.04);z-index:30;transition:none}
+.drag-card.placed{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(236,253,245,.88));box-shadow:0 14px 26px rgba(15,23,42,.16)}
+.drag-card.has-art{gap:6px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.88))}
+.card-art{width:54px;height:54px;object-fit:cover;border-radius:15px;box-shadow:0 8px 18px rgba(15,23,42,.12);pointer-events:none}
+.card-label{font-size:16px;font-weight:800;line-height:1.25}
+.card-sublabel{font-size:11px;line-height:1.35;margin-top:6px;opacity:.72}
+
+.success{justify-content:center;align-items:center;text-align:center}
+.success-card{width:100%;max-width:340px;padding:34px 24px;border-radius:30px;background:rgba(255,255,255,.90);backdrop-filter:blur(18px);color:{{ params.primary_color }};box-shadow:0 24px 54px rgba(15,23,42,.18)}
+.success-card h2{font-size:30px;line-height:1.2;margin-bottom:14px}
+.success-card p{font-size:15px;line-height:1.7;opacity:.82;margin-bottom:26px}
+.success-glow{width:92px;height:92px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle,{{ params.accent_color }} 0%,rgba(255,255,255,.4) 62%,rgba(255,255,255,0) 100%);box-shadow:0 0 42px {{ params.accent_color }}88}
+.cta{display:block;text-decoration:none;padding:16px 22px;border-radius:18px;background:linear-gradient(90deg,{{ params.primary_color }},{{ params.accent_color }});color:#fff;font-weight:800;box-shadow:0 16px 30px rgba(0,0,0,.18)}
+.cta:active{transform:scale(.98)}
+
+@media (max-width:390px){
+  .hud-title{font-size:24px}
+  .tray{height:176px}
+  .drag-card{height:100px}
+}
+</style>
+</head>
+<body>
+
+<section class="screen intro active" id="screen-intro">
+  <div class="sigil">✦</div>
+  <div class="intro-badge">DRAG TO MATCH</div>
+  <h1>{{ slots.title }}</h1>
+  <p>{{ slots.subtitle }}</p>
+  <button class="btn-primary" id="btn-start">开始归位</button>
+</section>
+
+<section class="screen game-screen" id="screen-game">
+  <div class="hud">
+    <div>
+      <div class="hud-title">{{ slots.title }}</div>
+      <div class="hud-subtitle">{{ slots.subtitle }}</div>
+    </div>
+    <div class="progress-chip" id="progress-chip">0 / {{ slots.draggable_items | length }}</div>
+  </div>
+  <div class="feedback" id="feedback">{{ slots.instruction_text }}</div>
+  <div class="playfield" id="playfield">
+    <div class="zones" id="zones"></div>
+    <div class="tray" id="tray">
+      <div class="tray-title">Drag Items</div>
+      <div class="tray-slots" id="tray-slots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen success" id="screen-success">
+  <div class="success-card">
+    <div class="success-glow"></div>
+    <h2>{{ slots.success_state.title }}</h2>
+    <p>{{ slots.success_state.subtitle }}</p>
+    <a class="cta" href="{{ slots.cta.url | default('#') }}" id="cta-btn">{{ slots.cta.text }}</a>
+  </div>
+</section>
+
+<script>
+const GAME = {{ slots | tojson }};
+const ASSETS_BY_ID = {{ assets.by_id | tojson }};
+
+const $ = (id) => document.getElementById(id);
+const screens = {
+  intro: $('screen-intro'),
+  game: $('screen-game'),
+  success: $('screen-success'),
+};
+
+const state = {
+  placed: 0,
+  activeId: null,
+  pointerOffsetX: 0,
+  pointerOffsetY: 0,
+  placedIds: new Set(),
+};
+
+let cardsById = {};
+let itemDefsById = {};
+
+function showScreen(name) {
+  Object.values(screens).forEach((el) => el.classList.remove('active'));
+  screens[name].classList.add('active');
+}
+
+function renderZones() {
+  const zonesEl = $('zones');
+  zonesEl.innerHTML = '';
+  GAME.target_zones.forEach((zone) => {
+    const el = document.createElement('div');
+    el.className = 'drop-zone';
+    el.dataset.matchKey = zone.match_key;
+    el.id = zone.id;
+    const zoneAsset = ASSETS_BY_ID[zone.id];
+    if (zoneAsset && zoneAsset.data_uri && String(zoneAsset.mime_type || '').startsWith('image/')) {
+      el.classList.add('has-art');
+      el.style.backgroundImage = `linear-gradient(180deg,rgba(15,23,42,.26),rgba(15,23,42,.18)),url("${zoneAsset.data_uri}")`;
+    }
+    el.innerHTML = `
+      <div class="zone-label">${zone.label}</div>
+      <div class="zone-hint">${zone.hint || ''}</div>
+    `;
+    zonesEl.appendChild(el);
+  });
+}
+
+function renderTraySlots() {
+  const traySlots = $('tray-slots');
+  traySlots.innerHTML = '';
+  GAME.draggable_items.forEach(() => {
+    const slot = document.createElement('div');
+    slot.className = 'tray-slot';
+    traySlots.appendChild(slot);
+  });
+}
+
+function placeCardsAtHome() {
+  const playfield = $('playfield');
+  const playRect = playfield.getBoundingClientRect();
+  const slotEls = Array.from(document.querySelectorAll('.tray-slot'));
+
+  GAME.draggable_items.forEach((item, index) => {
+    const card = cardsById[item.id];
+    const slotRect = slotEls[index].getBoundingClientRect();
+    const homeLeft = slotRect.left - playRect.left;
+    const homeTop = slotRect.top - playRect.top;
+    card.dataset.homeLeft = String(homeLeft);
+    card.dataset.homeTop = String(homeTop);
+    if (!state.placedIds.has(item.id)) {
+      setCardPosition(card, homeLeft, homeTop);
+    }
+  });
+}
+
+function renderCards() {
+  const playfield = $('playfield');
+  Object.values(cardsById).forEach((card) => card.remove());
+  cardsById = {};
+  itemDefsById = {};
+
+  GAME.draggable_items.forEach((item) => {
+    itemDefsById[item.id] = item;
+    const card = document.createElement('div');
+    card.className = 'drag-card';
+    card.id = item.id;
+    const itemAsset = ASSETS_BY_ID[item.id];
+    if (itemAsset && itemAsset.data_uri && String(itemAsset.mime_type || '').startsWith('image/')) {
+      card.classList.add('has-art');
+      card.innerHTML = `
+        <img class="card-art" src="${itemAsset.data_uri}" alt="">
+        <div class="card-label">${item.label}</div>
+        <div class="card-sublabel">${item.sublabel || ''}</div>
+      `;
+    } else {
+      card.innerHTML = `
+        <div class="card-label">${item.label}</div>
+        <div class="card-sublabel">${item.sublabel || ''}</div>
+      `;
+    }
+    card.addEventListener('pointerdown', onPointerDown);
+    playfield.appendChild(card);
+    cardsById[item.id] = card;
+  });
+
+  requestAnimationFrame(placeCardsAtHome);
+}
+
+function setCardPosition(card, left, top) {
+  card.style.left = `${left}px`;
+  card.style.top = `${top}px`;
+}
+
+function onPointerDown(event) {
+  const card = event.currentTarget;
+  if (state.placedIds.has(card.id)) return;
+
+  state.activeId = card.id;
+  const rect = card.getBoundingClientRect();
+  state.pointerOffsetX = event.clientX - rect.left;
+  state.pointerOffsetY = event.clientY - rect.top;
+  card.classList.add('dragging');
+  card.setPointerCapture(event.pointerId);
+  document.addEventListener('pointermove', onPointerMove);
+  document.addEventListener('pointerup', onPointerUp, { once: true });
+}
+
+function onPointerMove(event) {
+  if (!state.activeId) return;
+  const card = cardsById[state.activeId];
+  const playRect = $('playfield').getBoundingClientRect();
+  const left = event.clientX - playRect.left - state.pointerOffsetX;
+  const top = event.clientY - playRect.top - state.pointerOffsetY;
+  setCardPosition(card, left, top);
+
+  document.querySelectorAll('.drop-zone').forEach((zone) => zone.classList.remove('active'));
+  const zone = document.elementFromPoint(event.clientX, event.clientY)?.closest('.drop-zone');
+  if (zone) zone.classList.add('active');
+}
+
+function onPointerUp(event) {
+  if (!state.activeId) return;
+  const card = cardsById[state.activeId];
+  card.classList.remove('dragging');
+  document.removeEventListener('pointermove', onPointerMove);
+  document.querySelectorAll('.drop-zone').forEach((zone) => zone.classList.remove('active'));
+
+  const item = itemDefsById[state.activeId];
+  const zone = document.elementFromPoint(event.clientX, event.clientY)?.closest('.drop-zone');
+
+  if (zone && zone.dataset.matchKey === item.match_key) {
+    snapCardToZone(card, zone, item.id);
+    state.placedIds.add(item.id);
+    state.placed += 1;
+    $('progress-chip').textContent = `${state.placed} / ${GAME.draggable_items.length}`;
+    $('feedback').textContent = `已归位：${item.label}`;
+    if (state.placed === GAME.draggable_items.length) {
+      setTimeout(() => showScreen('success'), 420);
+    }
+  } else {
+    resetCard(card);
+    $('feedback').textContent = zone ? '差一点，换一个目标区试试' : GAME.instruction_text;
+  }
+
+  state.activeId = null;
+}
+
+function snapCardToZone(card, zone, itemId) {
+  const playRect = $('playfield').getBoundingClientRect();
+  const zoneRect = zone.getBoundingClientRect();
+  const left = zoneRect.left - playRect.left + (zoneRect.width - card.offsetWidth) / 2;
+  const top = zoneRect.top - playRect.top + (zoneRect.height - card.offsetHeight) / 2;
+  setCardPosition(card, left, top);
+  card.classList.add('placed');
+  zone.classList.add('matched');
+  zone.querySelector('.zone-hint').textContent = '归位完成';
+  card.style.zIndex = 12;
+}
+
+function resetCard(card) {
+  setCardPosition(
+    card,
+    Number(card.dataset.homeLeft || 0),
+    Number(card.dataset.homeTop || 0)
+  );
+}
+
+function initGame() {
+  renderZones();
+  renderTraySlots();
+  renderCards();
+  $('progress-chip').textContent = `0 / ${GAME.draggable_items.length}`;
+  $('feedback').textContent = GAME.instruction_text;
+}
+
+$('btn-start').addEventListener('click', () => {
+  showScreen('game');
+  initGame();
+});
+
+window.addEventListener('resize', () => {
+  if (!screens.game.classList.contains('active')) return;
+  placeCardsAtHome();
+});
+</script>
+</body>
+</html>

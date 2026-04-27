@@ -1,0 +1,31 @@
+manifest_version: "1.0"
+library_name: "playmaker-presets"
+
+assets:
+  - id: SFX_UI_CONFIRM
+    type: sfx
+    file: audio/sfx_ui_confirm.mp3
+    description: "short ui confirm click"
+    rights: "system_owned"
+    tags: [ui, click, confirm]
+
+  - id: BGM_SOFT_MYSTIC_LOOP
+    type: bgm
+    file: audio/bgm_soft_mystic_loop.mp3
+    description: "soft mystic ambient loop"
+    rights: "system_owned"
+    tags: [mystic, ambient, loop]
+
+  - id: FONT_UI_BASE
+    type: font
+    file: fonts/font_ui_base.woff2
+    description: "base UI font"
+    rights: "system_owned"
+    tags: [font, ui]
+
+  - id: IMG_CTA_GLOW
+    type: 2d_image
+    file: images/img_cta_glow.png
+    description: "cta glow badge"
+    rights: "system_owned"
+    tags: [cta, glow]

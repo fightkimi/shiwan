@@ -1,0 +1,67 @@
+# 产品画像示例：SLG 战争策略类
+# 字段结构对齐 PlayMaker PRD v1.0 第 5.3 节
+# Schema 说明见 docs/prds/2026-04-18-playmaker-v1.md
+
+game_name: "Last War: Survival"
+category: SLG
+sub_category: 战争策略
+
+# 目标人群
+target_audience:
+  age_range: "25-45"
+  gender: "男性为主"
+  tags:
+    - "硬核玩家"
+    - "策略爱好者"
+    - "掌控欲强"
+    - "成就导向"
+  market_region: "全球（欧美 + 东南亚优先）"
+
+# 情绪卖点（广告创意围绕这些情绪触点展开，和真实玩法可脱钩）
+emotion_tone:
+  - "策略感"
+  - "掌控欲"
+  - "逆转爽感"
+  - "指挥大军的权力感"
+
+# 转化目标
+conversion_goal: "下载安装"
+
+# 美术风格偏好（Enum；Agent 可在此约束下自行选风格包）
+style_preference: "低多边形"
+
+# 包体档位（Enum：standard_5mb / premium_8mb）
+size_tier: "premium_8mb"
+
+# 品牌色（可选；用于 CTA 和 UI 主色）
+brand_colors:
+  - "#C0392B"
+  - "#1C2833"
+
+# 禁用元素（买量合规 + 平台政策）
+prohibited_elements:
+  - "血腥"
+  - "真实枪支特写"
+  - "儿童暴力"
+  - "种族歧视"
+
+# 投放平台
+platforms:
+  - "YouTube"
+  - "TikTok"
+  - "Facebook"
+
+# 核心玩法标签（Agent 理解游戏上下文用，不强制广告复刻）
+core_gameplay_tags:
+  - "联盟战争"
+  - "基地经营"
+  - "兵种克制"
+  - "资源采集"
+
+# 参考方向（可选；告诉 Agent 客户欣赏过的方向）
+references:
+  - "倒计时拆弹"
+  - "防线逆转"
+
+# 补充说明
+additional_notes: "广告创意允许和真实玩法脱钩，但必须保留压迫感、决策感、翻盘感这三种情绪。"

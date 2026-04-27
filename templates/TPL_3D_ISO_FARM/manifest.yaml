@@ -1,0 +1,108 @@
+# TPL_3D_ISO_FARM 模板元信息
+#
+# 用途：等距 3D 农场 / 小动物 / 机器加工 / 收集归位类试玩广告
+# 当前实现：自包含 CSS 2.5D/伪 3D 场景，先跑通模板和资产契约
+
+template:
+  id: TPL_3D_ISO_FARM
+  engine: html_css_js_3d_shell
+  version: 0.1.0
+  max_size_mb: 1.5
+  entry_file: skeleton/index.html.j2
+  fixtures_file: fixtures/sample_slots.json
+
+slots:
+  title:
+    type: string
+    required: true
+    max_length: 22
+    description: 开场主标题，强调任务和爽点
+  subtitle:
+    type: string
+    required: true
+    max_length: 36
+    description: 副标题，说明 3 秒入戏的目标
+  instruction_text:
+    type: string
+    required: true
+    max_length: 30
+    description: 游戏内操作提示
+  score_label:
+    type: string
+    required: true
+    max_length: 12
+    description: 顶部计分标签
+  collect_goal:
+    type: number
+    required: true
+    default: 12
+    description: 达成成功态所需收集数量
+  scene:
+    type: object
+    required: true
+    item_schema:
+      theme:
+        type: string
+        max_length: 16
+      ground_label:
+        type: string
+        max_length: 16
+      machine_label:
+        type: string
+        max_length: 14
+      player_label:
+        type: string
+        max_length: 14
+  actors:
+    type: list
+    required: true
+    min_count: 5
+    max_count: 12
+    item_schema:
+      id:
+        type: string
+      label:
+        type: string
+        max_length: 8
+      type:
+        type: string
+        max_length: 12
+  success_state:
+    type: object
+    required: true
+    item_schema:
+      title:
+        type: string
+        max_length: 18
+      subtitle:
+        type: string
+        max_length: 42
+  cta:
+    type: object
+    required: true
+    item_schema:
+      text:
+        type: string
+        max_length: 18
+        default: "安装继续经营"
+      url:
+        type: string
+        default: "#"
+
+params:
+  primary_color:
+    type: string
+    default: "#ff6b2c"
+  grass_color:
+    type: string
+    default: "#75bf32"
+  dirt_color:
+    type: string
+    default: "#d89a42"
+  machine_color:
+    type: string
+    default: "#ef4d35"
+  camera_angle:
+    type: string
+    default: "iso"
+    enum: [iso]

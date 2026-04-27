@@ -1,0 +1,53 @@
+# 产品画像示例：命理玄学 / 测评类 App
+# 用于验证 TPL_QUIZ_HTML 模板路径的端到端
+
+game_name: "玄机馆 · 命理测评"
+category: 工具
+sub_category: 命理玄学测评
+
+target_audience:
+  age_range: "22-40"
+  gender: "女性为主"
+  tags:
+    - "都市白领"
+    - "玄学爱好者"
+    - "情感敏感"
+    - "爱做测试"
+  market_region: "大中华区"
+
+emotion_tone:
+  - "神秘感"
+  - "窥探自我"
+  - "轻治愈"
+  - "社交分享欲"
+
+conversion_goal: "下载安装"
+
+style_preference: "东方水墨"
+
+size_tier: "standard_5mb"
+
+brand_colors:
+  - "#4A148C"
+  - "#F5F0E8"
+
+prohibited_elements:
+  - "封建迷信宣扬"
+  - "低俗"
+  - "性暗示"
+
+platforms:
+  - "抖音"
+  - "小红书"
+  - "微信朋友圈"
+
+core_gameplay_tags:
+  - "每日抽签"
+  - "八字命盘"
+  - "运势解读"
+
+references:
+  - "MBTI 性格测试"
+  - "前世今生测试"
+
+additional_notes: "广告走纯测评互动形式，3-6 题出人格/命格结果，鼓励截图分享。无真实玩法复刻压力。"

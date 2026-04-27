@@ -1,0 +1,165 @@
+version: "1.0"
+updated_at: "2026-04-24"
+description: "Playable 玩法创意库：沉淀玩法机制、适配人群、投放表现和复用建议。"
+
+ideas:
+  - id: idea_quiz_destiny
+    name: "多题测评出结果"
+    creative_type: "测评互动"
+    mechanic: "连续 5-7 个低成本选择题，最后给人格、命格、职业或关系结果。"
+    target_users:
+      - "女性用户"
+      - "泛娱乐兴趣用户"
+      - "喜欢星座、MBTI、塔罗、命理内容的人群"
+    suited_categories:
+      - "命理"
+      - "恋爱"
+      - "换装"
+      - "剧情互动"
+      - "轻度休闲"
+    emotional_hook: "用户想知道“我是哪一种人”，结果页天然适合截图和 CTA。"
+    best_platforms:
+      - "TikTok"
+      - "Facebook"
+      - "YouTube Shorts"
+    performance:
+      ctr_index: 91
+      cvr_index: 84
+      sample_size: "历史案例 18 条"
+      status: "stable"
+      note: "测评类前 3 秒理解成本低，适合冷启动素材池。"
+    creative_signals:
+      - "题目要像自我投射，不要像考试。"
+      - "结果名要有身份感，例如“太阴命格”“高敏直觉型”。"
+      - "适合配合轻玄学、情感、女性成长包装。"
+    risks:
+      - "题目过多会拖慢节奏。"
+      - "结果太普通会降低分享欲。"
+
+  - id: idea_drag_rescue
+    name: "拖拽救援/归位"
+    creative_type: "拖拽操作"
+    mechanic: "把道具、角色或符号拖到正确位置，解决一个直观看得懂的危机。"
+    target_users:
+      - "泛休闲用户"
+      - "解谜兴趣用户"
+      - "喜欢即时反馈和轻操作的人群"
+    suited_categories:
+      - "SLG"
+      - "休闲解谜"
+      - "放置"
+      - "模拟经营"
+    emotional_hook: "先制造一点点错误和焦虑，再让用户亲手完成修正。"
+    best_platforms:
+      - "Facebook"
+      - "Google UAC"
+      - "TikTok"
+    performance:
+      ctr_index: 88
+      cvr_index: 79
+      sample_size: "历史案例 24 条"
+      status: "trending"
+      note: "比纯点击更有参与感，适合做 15-30 秒试玩闭环。"
+    creative_signals:
+      - "拖拽目标必须一眼能懂。"
+      - "失败反馈要轻，不要让用户觉得自己笨。"
+      - "适合用“快帮 TA 一把”的情绪开局。"
+    risks:
+      - "目标区太多会变成找茬。"
+      - "视觉层级差时会显得像粗糙小游戏。"
+
+  - id: idea_sort_clean
+    name: "分类整理/清洁治愈"
+    creative_type: "整理治愈"
+    mechanic: "把混乱物件按颜色、类别、价值或状态整理到正确区域。"
+    target_users:
+      - "女性用户"
+      - "ASMR/收纳兴趣用户"
+      - "喜欢秩序感和治愈反馈的人群"
+    suited_categories:
+      - "休闲"
+      - "家装"
+      - "换装"
+      - "模拟经营"
+    emotional_hook: "把混乱变整齐，提供低压力的即时爽感。"
+    best_platforms:
+      - "TikTok"
+      - "Instagram Reels"
+      - "YouTube Shorts"
+    performance:
+      ctr_index: 82
+      cvr_index: 76
+      sample_size: "历史案例 15 条"
+      status: "stable"
+      note: "停留和完播较稳定，适合做系列化素材。"
+    creative_signals:
+      - "动画反馈要干净、顺滑。"
+      - "颜色和图标比文字更重要。"
+      - "适合搭配轻音乐和清脆音效。"
+    risks:
+      - "过度平淡时缺少点击动力。"
+      - "同质化素材较多，需要换情境而不是只换皮。"
+
+  - id: idea_choice_consequence
+    name: "二选一后果反转"
+    creative_type: "剧情选择"
+    mechanic: "让用户在两个看似合理的选择中做判断，随后展示意外后果或爽点反转。"
+    target_users:
+      - "剧情向用户"
+      - "短视频重度用户"
+      - "喜欢八卦、反转、道德选择的人群"
+    suited_categories:
+      - "剧情"
+      - "恋爱"
+      - "宫斗"
+      - "SLG"
+      - "模拟经营"
+    emotional_hook: "用选择制造参与感，用后果反转制造继续看的理由。"
+    best_platforms:
+      - "TikTok"
+      - "Facebook"
+    performance:
+      ctr_index: 86
+      cvr_index: 72
+      sample_size: "历史案例 12 条"
+      status: "emerging"
+      note: "点击率好，但转化依赖题材包装和落地页承接。"
+    creative_signals:
+      - "第一个选择必须足够有争议。"
+      - "后果要在 3 秒内给出，不要铺垫太久。"
+      - "适合用于甲方有强剧情卖点的产品。"
+    risks:
+      - "容易擦边或夸大，需要控制平台风险。"
+      - "如果和真实产品关系太弱，后续转化会掉。"
+
+  - id: idea_growth_stack
+    name: "积累升级爆发"
+    creative_type: "成长升级"
+    mechanic: "通过连续点击、合成或收集，把弱小对象快速升级成强结果。"
+    target_users:
+      - "男性用户"
+      - "数值成长兴趣用户"
+      - "喜欢逆袭、战力提升、经营效率的人群"
+    suited_categories:
+      - "SLG"
+      - "RPG"
+      - "放置"
+      - "塔防"
+    emotional_hook: "从弱到强的快速成长，满足战力膨胀和逆袭幻想。"
+    best_platforms:
+      - "Facebook"
+      - "Google UAC"
+      - "YouTube"
+    performance:
+      ctr_index: 80
+      cvr_index: 83
+      sample_size: "历史案例 21 条"
+      status: "saturated"
+      note: "转化稳定但同质化严重，建议只借情绪结构，不照搬合成数字。"
+    creative_signals:
+      - "数值反馈要大、快、明确。"
+      - "升级前后视觉差异要夸张。"
+      - "适合包装经营、军团、角色养成。"
+    risks:
+      - "买量素材疲劳明显。"
+      - "如果只是换皮合成，会显得过时。"

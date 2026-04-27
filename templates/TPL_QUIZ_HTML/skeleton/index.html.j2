@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>{{ slots.title }}</title>
+{%- set bg_assets = assets.by_role.get('background_main', []) %}
+{%- set bg_asset = bg_assets[0] if bg_assets else none %}
+{%- set question_card_assets = assets.by_role.get('question_card', []) %}
+{%- set question_card_asset = question_card_assets[0] if question_card_assets else none %}
+{%- set result_card_assets = assets.by_role.get('result_card', []) %}
+{%- set result_card_asset = result_card_assets[0] if result_card_assets else none %}
+<style>
+/* ============ 全局 ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;color:{{ params.primary_color }};-webkit-tap-highlight-color:transparent;user-select:none}
+
+{%- set bg_style = params.background_style | default('morandi') %}
+body{
+  background:
+  {%- if bg_style == 'dark' -%}
+    radial-gradient(ellipse at center,#2d3748 0%,#1a202c 100%);
+    color:#f7fafc;
+  {%- elif bg_style == 'pastel' -%}
+    linear-gradient(135deg,#fbc2eb 0%,#a6c1ee 100%);
+  {%- elif bg_style == 'mystical' -%}
+    radial-gradient(ellipse at top,#4a148c 0%,#1a1033 70%,#0b0823 100%);
+    color:#e9d5ff;
+  {%- else -%} {# morandi #}
+    linear-gradient(160deg,#e8e4dc 0%,#d6cfc4 50%,#bfb5a8 100%);
+  {%- endif %}
+}
+
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.screen.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+{% if bg_asset %}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.46)),url("{{ bg_asset.data_uri }}") center/cover no-repeat;opacity:.42;pointer-events:none;z-index:0}
+.screen{z-index:1}
+{% endif %}
+
+/* ============ 开场页 ============ */
+#screen-intro .rarity-chip{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.3);backdrop-filter:blur(8px);font-size:12px;letter-spacing:1px;margin-bottom:18px;border:1px solid rgba(255,255,255,.4)}
+#screen-intro h1{font-size:30px;font-weight:800;text-align:center;line-height:1.3;margin-bottom:14px;letter-spacing:.5px}
+#screen-intro .subtitle{font-size:15px;text-align:center;opacity:.75;margin-bottom:44px;line-height:1.6;max-width:280px}
+#screen-intro .orb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),{{ params.accent_color }} 70%);box-shadow:0 8px 40px {{ params.accent_color }}88;margin-bottom:34px;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.btn-primary{padding:14px 48px;border:none;border-radius:999px;background:{{ params.primary_color }};color:#fff;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.15);transition:transform .2s,box-shadow .2s}
+.btn-primary:active{transform:scale(.96);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+
+/* ============ 问答页 ============ */
+#screen-quiz{justify-content:flex-start;padding-top:48px}
+.progress-wrap{width:100%;max-width:340px;height:4px;background:rgba(0,0,0,.08);border-radius:999px;overflow:hidden;margin-bottom:36px}
+.progress-bar{height:100%;background:{{ params.accent_color }};border-radius:999px;transition:width .4s ease;width:0}
+.progress-text{font-size:12px;opacity:.6;margin-bottom:28px;letter-spacing:2px}
+.question{font-size:22px;font-weight:700;text-align:center;line-height:1.5;margin-bottom:40px;max-width:320px;min-height:80px;display:flex;align-items:center}
+{% if question_card_asset %}
+.question{padding:24px 22px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.50)),url("{{ question_card_asset.data_uri }}") center/cover no-repeat;box-shadow:0 18px 44px rgba(15,23,42,.16)}
+{% endif %}
+.options{display:flex;flex-direction:column;gap:14px;width:100%;max-width:320px}
+.option{padding:18px 24px;border:1.5px solid rgba(0,0,0,.1);border-radius:16px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);font-size:15px;text-align:left;cursor:pointer;transition:all .25s ease;color:inherit;font-family:inherit}
+.option:hover{border-color:{{ params.accent_color }}88;transform:translateY(-1px)}
+.option:active{transform:scale(.98)}
+.option.picked{border-color:{{ params.accent_color }};background:{{ params.accent_color }}22;font-weight:600}
+
+/* ============ 结果页 ============ */
+#screen-result .result-card{width:100%;max-width:320px;padding:36px 28px;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-radius:28px;border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(0,0,0,.12);text-align:center;animation:flipIn .8s cubic-bezier(.2,.9,.3,1.2)}
+{% if result_card_asset %}
+#screen-result .result-card{background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.70)),url("{{ result_card_asset.data_uri }}") center/cover no-repeat}
+{% endif %}
+@keyframes flipIn{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
+.rarity-badge{display:inline-block;padding:4px 12px;background:linear-gradient(90deg,{{ params.accent_color }},#f687b3);color:#fff;border-radius:999px;font-size:11px;letter-spacing:1.5px;margin-bottom:14px;font-weight:600}
+.result-name{font-size:30px;font-weight:800;margin-bottom:18px;line-height:1.2;color:{{ params.primary_color }}}
+.result-desc{font-size:14px;line-height:1.75;opacity:.8;margin-bottom:28px;color:{{ params.primary_color }}}
+.cta{display:block;padding:16px;background:linear-gradient(90deg,{{ params.primary_color }},{{ params.accent_color }});color:#fff;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 8px 24px {{ params.accent_color }}55;transition:transform .2s}
+.cta:active{transform:scale(.97)}
+.share-hint{font-size:12px;opacity:.5;margin-top:16px;color:{{ params.primary_color }}}
+
+/* ============ 锁死视口为竖屏广告尺寸（非必须，便于 H5 预览）============ */
+@media (min-width:500px){body::before{content:"";position:fixed;inset:0;background:#0a0a0a;z-index:-1}.screen{max-width:400px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.3)}}
+</style>
+</head>
+<body>
+
+<!-- === 开场 === -->
+<section class="screen active" id="screen-intro">
+  <div class="orb"></div>
+  <span class="rarity-chip">{% if slots.results and slots.results[0].rarity %}{{ slots.results[0].rarity }}{% else %}稀有测试{% endif %}</span>
+  <h1>{{ slots.title }}</h1>
+  <p class="subtitle">{{ slots.subtitle }}</p>
+  <button class="btn-primary" id="btn-start">{{ slots.start_button_text | default('开始测试') }}</button>
+</section>
+
+<!-- === 问答 === -->
+<section class="screen" id="screen-quiz">
+  <div class="progress-text" id="progress-text">1 / {{ slots.questions | length }}</div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+</section>
+
+<!-- === 结果 === -->
+<section class="screen" id="screen-result">
+  <div class="result-card">
+    <div class="rarity-badge" id="result-rarity"></div>
+    <div class="result-name" id="result-name"></div>
+    <div class="result-desc" id="result-desc"></div>
+    <a href="#" class="cta" id="cta-btn">{{ slots.cta.text | default('下载 App 看完整分析') }}</a>
+    <div class="share-hint">📸 截图分享给朋友测测他是什么</div>
+  </div>
+</section>
+
+<script>
+// 数据：slots 整体注入为 JSON
+const QUIZ = {{ slots | tojson }};
+
+// ===== 状态 =====
+const state = {
+  idx: 0,
+  scores: {},   // { tag: count }
+};
+
+// ===== DOM 句柄 =====
+const $ = (id) => document.getElementById(id);
+const screens = {
+  intro: $('screen-intro'),
+  quiz: $('screen-quiz'),
+  result: $('screen-result'),
+};
+
+function showScreen(name) {
+  Object.values(screens).forEach(s => s.classList.remove('active'));
+  screens[name].classList.add('active');
+}
+
+// ===== 题目渲染 =====
+function renderQuestion() {
+  const q = QUIZ.questions[state.idx];
+  $('question').textContent = q.text;
+  $('progress-text').textContent = `${state.idx + 1} / ${QUIZ.questions.length}`;
+  $('progress-bar').style.width = `${(state.idx / QUIZ.questions.length) * 100}%`;
+
+  const optsEl = $('options');
+  optsEl.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt.label;
+    btn.onclick = () => pickOption(opt.tag, btn);
+    optsEl.appendChild(btn);
+  });
+}
+
+function pickOption(tag, btnEl) {
+  btnEl.classList.add('picked');
+  state.scores[tag] = (state.scores[tag] || 0) + 1;
+
+  // 选中后 280ms 推进，留一个确认感
+  setTimeout(() => {
+    state.idx += 1;
+    if (state.idx >= QUIZ.questions.length) {
+      showResult();
+    } else {
+      renderQuestion();
+    }
+  }, 280);
+}
+
+// ===== 结果计算 =====
+function showResult() {
+  // 进度条拉满
+  $('progress-bar').style.width = '100%';
+
+  // 计分：取票数最高的 tag，tie 时取 results 里先声明的
+  let winnerTag = null;
+  let winnerCount = -1;
+  QUIZ.results.forEach(r => {
+    const c = state.scores[r.tag] || 0;
+    if (c > winnerCount) {
+      winnerCount = c;
+      winnerTag = r.tag;
+    }
+  });
+  const result = QUIZ.results.find(r => r.tag === winnerTag) || QUIZ.results[0];
+
+  $('result-rarity').textContent = result.rarity || '';
+  $('result-name').textContent = result.name;
+  $('result-desc').textContent = result.description;
+  $('cta-btn').href = (QUIZ.cta && QUIZ.cta.url) || '#';
+  if (QUIZ.cta && QUIZ.cta.text) $('cta-btn').textContent = QUIZ.cta.text;
+
+  showScreen('result');
+}
+
+// ===== 入口 =====
+$('btn-start').addEventListener('click', () => {
+  showScreen('quiz');
+  renderQuestion();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ slots.title }}</title>
+<style>
+:root{
+  --primary:{{ params.primary_color }};
+  --grass:{{ params.grass_color }};
+  --dirt:{{ params.dirt_color }};
+  --machine:{{ params.machine_color }};
+  --ink:#172033;
+  --cream:#fff8dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Arial Rounded MT Bold","PingFang SC",sans-serif;background:#91cf3d;color:var(--ink)}
+button{font:inherit}
+.ad{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  min-height:520px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 78% 10%,rgba(255,255,255,.28),transparent 18%),
+    linear-gradient(135deg,#9cdb3d 0%,#63b82f 100%);
+}
+.brand{
+  position:absolute;left:18px;top:14px;z-index:5;
+  transform:rotate(-7deg);
+  padding:9px 18px 12px;
+  border-radius:20px 20px 24px 24px;
+  background:#2d8be8;
+  color:#ffd339;
+  font-size:32px;
+  font-weight:950;
+  letter-spacing:.02em;
+  text-shadow:0 3px 0 #b66b10,0 5px 10px rgba(0,0,0,.22);
+  border:4px solid rgba(255,255,255,.42);
+}
+.install{
+  position:absolute;left:24px;top:112px;z-index:6;
+  min-width:168px;height:78px;border:0;border-radius:20px;
+  background:linear-gradient(#39aaf8,#116bdf);
+  color:white;font-size:33px;font-weight:950;
+  box-shadow:0 8px 0 #0751a7,0 14px 20px rgba(0,0,0,.22);
+  text-shadow:0 3px 0 rgba(0,0,0,.28);
+}
+.score{
+  position:absolute;left:50%;top:18px;z-index:5;
+  transform:translateX(-50%);
+  min-width:224px;height:56px;border-radius:28px;
+  background:linear-gradient(#3b4724,#11170d);
+  color:white;display:flex;align-items:center;justify-content:center;gap:14px;
+  box-shadow:inset 0 2px 8px rgba(255,255,255,.18),0 8px 18px rgba(0,0,0,.22);
+  font-size:28px;font-weight:950;
+}
+.score .bill{
+  position:absolute;left:-38px;top:-12px;width:78px;height:58px;
+  border-radius:8px;background:#82d72a;border:5px solid #dfff78;
+  transform:rotate(-8deg);
+}
+.score .bill:after{content:"";position:absolute;inset:13px 18px;border-radius:18px;background:#fff6b2;opacity:.85}
+.hint{
+  position:absolute;left:50%;top:92px;z-index:5;transform:translateX(-50%);
+  padding:12px 20px;border-radius:18px;background:rgba(255,255,255,.88);
+  color:#2d3b29;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.13);
+}
+.scene{
+  position:absolute;left:50%;top:50%;
+  width:720px;height:620px;
+  transform:translate(-50%,-42%) rotateX(58deg) rotateZ(-38deg);
+  transform-style:preserve-3d;
+}
+.ground{
+  position:absolute;inset:0;border-radius:34px;
+  background:
+    linear-gradient(90deg,transparent 0 46%,rgba(255,255,255,.25) 46% 48%,transparent 48%),
+    radial-gradient(circle at 18% 18%,rgba(255,255,255,.24),transparent 18%),
+    var(--grass);
+  box-shadow:0 28px 0 #4f982a,0 44px 50px rgba(30,80,20,.34);
+}
+.road{
+  position:absolute;left:-90px;top:70px;width:880px;height:150px;border-radius:60px;
+  background:var(--dirt);transform:translateZ(3px);
+  box-shadow:inset 0 9px 0 rgba(255,255,255,.18),inset 0 -9px 0 rgba(125,77,18,.18);
+}
+.pen{
+  position:absolute;right:72px;bottom:78px;width:330px;height:258px;
+  transform:translateZ(16px);
+  background:rgba(112,148,158,.42);
+  border:8px solid #a9752d;
+  border-radius:18px;
+  box-shadow:0 8px 0 #704715;
+}
+.fence{position:absolute;background:#c37b2d;border-radius:8px;box-shadow:0 7px 0 #89511c}
+.fence.a{right:48px;bottom:58px;width:370px;height:18px;transform:translateZ(42px)}
+.fence.b{right:48px;bottom:128px;width:370px;height:16px;transform:translateZ(42px)}
+.fence.c{right:48px;bottom:198px;width:370px;height:15px;transform:translateZ(42px)}
+.machine{
+  position:absolute;right:202px;top:154px;width:224px;height:162px;border-radius:24px;
+  background:var(--machine);transform:translateZ(96px);
+  box-shadow:0 24px 0 #9d2d24,0 34px 28px rgba(0,0,0,.26);
+}
+.machine:before{
+  content:"";position:absolute;left:42px;top:34px;width:118px;height:54px;border-radius:16px;
+  background:#222b32;border:10px solid #d5e3cf;
+}
+.machine:after{
+  content:"";position:absolute;right:-18px;top:34px;width:78px;height:92px;border-radius:38px 38px 18px 18px;
+  background:#ed3f31;box-shadow:inset -10px 0 0 rgba(0,0,0,.12);
+}
+.pipe{
+  position:absolute;right:142px;top:242px;width:152px;height:34px;border-radius:18px;
+  background:#40536e;transform:translateZ(52px) rotateZ(25deg);
+  box-shadow:0 10px 0 #27384c;
+}
+.player{
+  position:absolute;left:268px;bottom:42px;width:46px;height:96px;
+  transform:translateZ(74px) rotateZ(38deg);
+}
+.player:before{content:"";position:absolute;left:8px;top:2px;width:30px;height:30px;border-radius:50%;background:#8a4c2c}
+.player:after{content:"";position:absolute;left:5px;top:30px;width:36px;height:54px;border-radius:18px 18px 10px 10px;background:#2fb0ef}
+.arrow{
+  position:absolute;left:280px;bottom:150px;width:78px;height:78px;z-index:4;
+  transform:translateZ(150px) rotateZ(38deg);
+  animation:bob .82s ease-in-out infinite alternate;
+}
+.arrow:before{content:"";position:absolute;left:22px;top:18px;width:34px;height:56px;background:#23dce7;border:4px solid #111;border-radius:9px}
+.arrow:after{content:"";position:absolute;left:4px;top:0;border-left:35px solid transparent;border-right:35px solid transparent;border-bottom:36px solid #23dce7;filter:drop-shadow(0 -3px 0 #111)}
+@keyframes bob{from{margin-bottom:0}to{margin-bottom:18px}}
+.animal{
+  position:absolute;width:42px;height:38px;border-radius:50% 50% 46% 46%;
+  background:#fff3b0;transform:translateZ(54px);
+  box-shadow:0 9px 0 #e0ca7b,0 16px 12px rgba(0,0,0,.22);
+  cursor:pointer;transition:.28s ease;
+}
+.animal:before{content:"";position:absolute;left:11px;top:-12px;width:18px;height:16px;border-radius:10px 10px 3px 3px;background:#df2e1d}
+.animal:after{content:"";position:absolute;right:-6px;top:12px;width:11px;height:10px;border-radius:50%;background:#f18a23}
+.animal.collected{opacity:0;transform:translate(70px,-62px) translateZ(130px) scale(.4);pointer-events:none}
+{% for actor in slots.actors %}
+.animal[data-id="{{ actor.id }}"]{left:{{ 310 + (loop.index0 % 4) * 58 }}px;top:{{ 322 + ((loop.index0 // 4) % 3) * 54 }}px}
+{% endfor %}
+.panel{
+  position:absolute;left:24px;bottom:22px;z-index:6;width:210px;border-radius:20px;
+  background:#18dcc9;color:#fff;padding:14px 18px;
+  box-shadow:0 9px 0 #12a797,0 16px 24px rgba(0,0,0,.22);
+  font-size:28px;font-weight:950;text-shadow:0 2px 0 rgba(0,0,0,.22)
+}
+.tool{position:absolute;left:262px;bottom:42px;z-index:6;width:108px;height:64px;border-radius:14px;background:#4aa5eb;box-shadow:0 8px 0 #2a76b0}
+.tool:before{content:"!!";position:absolute;inset:0;display:grid;place-items:center;color:#fff7a8;font-size:32px;font-weight:950}
+.complete{
+  position:absolute;inset:0;z-index:20;display:none;place-items:center;
+  background:rgba(19,31,17,.45);backdrop-filter:blur(3px);
+}
+.complete.show{display:grid}
+.modal{
+  width:min(420px,86vw);border-radius:28px;background:#fffaf0;padding:28px;text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+.modal h2{margin:0 0 10px;font-size:32px;color:#172033}
+.modal p{margin:0 0 22px;line-height:1.6;color:#52604d}
+.modal a{display:inline-flex;min-height:56px;align-items:center;justify-content:center;padding:0 28px;border-radius:18px;background:var(--primary);color:#fff;text-decoration:none;font-weight:950;font-size:20px}
+@media(max-width:760px){
+  .brand{font-size:24px}.install{top:96px;min-width:140px;height:64px;font-size:26px}
+  .scene{width:620px;height:540px;transform:translate(-50%,-39%) scale(.82) rotateX(58deg) rotateZ(-38deg)}
+  .hint{top:176px;width:78vw;text-align:center}
+}
+</style>
+</head>
+<body>
+<main class="ad">
+  <div class="brand">{{ slots.scene.theme }}</div>
+  <button class="install" onclick="window.location.href='{{ slots.cta.url }}'">INSTALL</button>
+  <div class="score"><div class="bill"></div><span>{{ slots.score_label }}：</span><strong id="score">0</strong>/<span id="goal">{{ slots.collect_goal }}</span></div>
+  <div class="hint">{{ slots.instruction_text }}</div>
+  <section class="scene" aria-label="{{ slots.scene.ground_label }}">
+    <div class="ground"></div>
+    <div class="road"></div>
+    <div class="pen"></div>
+    <div class="fence a"></div><div class="fence b"></div><div class="fence c"></div>
+    <div class="pipe"></div>
+    <div class="machine" title="{{ slots.scene.machine_label }}"></div>
+    <div class="player" title="{{ slots.scene.player_label }}"></div>
+    <div class="arrow"></div>
+    {% for actor in slots.actors %}
+    <button class="animal" type="button" data-id="{{ actor.id }}" aria-label="{{ actor.label }}"></button>
+    {% endfor %}
+  </section>
+  <div class="panel">🔑 10</div>
+  <div class="tool"></div>
+  <section class="complete" id="complete">
+    <div class="modal">
+      <h2>{{ slots.success_state.title }}</h2>
+      <p>{{ slots.success_state.subtitle }}</p>
+      <a href="{{ slots.cta.url }}">{{ slots.cta.text }}</a>
+    </div>
+  </section>
+</main>
+<script>
+const goal = {{ slots.collect_goal }};
+let score = 0;
+document.querySelectorAll('.animal').forEach((animal) => {
+  animal.addEventListener('click', () => {
+    if (animal.classList.contains('collected')) return;
+    animal.classList.add('collected');
+    score += 1;
+    document.getElementById('score').textContent = String(score);
+    if (score >= goal) {
+      document.querySelector('.machine').style.filter = 'drop-shadow(0 0 18px rgba(255,245,126,.92))';
+      setTimeout(() => document.getElementById('complete').classList.add('show'), 420);
+    }
+  });
+});
+setInterval(() => {
+  const animals = [...document.querySelectorAll('.animal:not(.collected)')];
+  if (!animals.length) return;
+  const pick = animals[Math.floor(Math.random() * animals.length)];
+  pick.style.marginTop = (Math.random() > .5 ? -1 : 1) * 5 + 'px';
+}, 680);
+</script>
+</body>
+</html>

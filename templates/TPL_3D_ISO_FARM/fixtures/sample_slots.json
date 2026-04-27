@@ -1,0 +1,33 @@
+{
+  "title": "把小鸡赶回农场",
+  "subtitle": "3 秒入戏，收集小鸡启动农场机器",
+  "instruction_text": "点击小鸡，把它们送进机器",
+  "score_label": "已收集",
+  "collect_goal": 10,
+  "scene": {
+    "theme": "农场经营",
+    "ground_label": "绿地牧场",
+    "machine_label": "饲料机器",
+    "player_label": "农场主"
+  },
+  "actors": [
+    {"id": "CHICK_01", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_02", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_03", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_04", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_05", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_06", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_07", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_08", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_09", "label": "小鸡", "type": "chicken"},
+    {"id": "CHICK_10", "label": "小鸡", "type": "chicken"}
+  ],
+  "success_state": {
+    "title": "机器启动了！",
+    "subtitle": "继续经营农场，解锁更多动物和订单。"
+  },
+  "cta": {
+    "text": "安装继续经营",
+    "url": "#"
+  }
+}

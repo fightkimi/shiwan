@@ -1,0 +1,95 @@
+# TPL_DRAG 模板元信息
+#
+# 用途：拖拽放置 / 匹配 / 分类类试玩广告
+# 特点：纯 HTML/CSS/JS，单文件，自定义 pointer 拖拽；适合救援、整理、归位、修复、分拣等题材
+
+template:
+  id: TPL_DRAG
+  engine: html_css_js
+  version: 0.1.0
+  max_size_mb: 1.5
+  entry_file: skeleton/index.html.j2
+  fixtures_file: fixtures/sample_slots.json
+
+slots:
+  title:
+    type: string
+    required: true
+    max_length: 20
+    description: 开场主标题，直接给出任务钩子
+  subtitle:
+    type: string
+    required: true
+    max_length: 32
+    description: 开场副标题，强调紧迫感或爽点
+  instruction_text:
+    type: string
+    required: true
+    max_length: 28
+    description: 游戏内提示语，例如“把道具拖到正确位置”
+  draggable_items:
+    type: list
+    required: true
+    min_count: 3
+    max_count: 3
+    item_schema:
+      id:
+        type: string
+      label:
+        type: string
+        max_length: 12
+      sublabel:
+        type: string
+        max_length: 20
+      match_key:
+        type: string
+        description: 必须与 target_zones[].match_key 一一对应
+  target_zones:
+    type: list
+    required: true
+    min_count: 3
+    max_count: 3
+    item_schema:
+      id:
+        type: string
+      label:
+        type: string
+        max_length: 14
+      hint:
+        type: string
+        max_length: 22
+      match_key:
+        type: string
+  success_state:
+    type: object
+    required: true
+    item_schema:
+      title:
+        type: string
+        max_length: 18
+      subtitle:
+        type: string
+        max_length: 40
+  cta:
+    type: object
+    required: true
+    item_schema:
+      text:
+        type: string
+        max_length: 18
+        default: "下载继续挑战"
+      url:
+        type: string
+        default: "#"
+
+params:
+  primary_color:
+    type: string
+    default: "#1f2937"
+  accent_color:
+    type: string
+    default: "#f97316"
+  surface_style:
+    type: string
+    default: "soft"
+    enum: [soft, dark, vivid]

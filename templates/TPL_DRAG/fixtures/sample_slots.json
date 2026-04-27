@@ -1,0 +1,53 @@
+{
+  "title": "把灵符拖回神龛",
+  "subtitle": "3 秒入戏，30 秒完成归位，最后揭晓你的守护运势",
+  "instruction_text": "拖动灵符到对应神龛",
+  "draggable_items": [
+    {
+      "id": "item_01",
+      "label": "青木符",
+      "sublabel": "主生长与修复",
+      "match_key": "wood"
+    },
+    {
+      "id": "item_02",
+      "label": "赤炎符",
+      "sublabel": "主爆发与行动",
+      "match_key": "fire"
+    },
+    {
+      "id": "item_03",
+      "label": "玄水符",
+      "sublabel": "主直觉与流动",
+      "match_key": "water"
+    }
+  ],
+  "target_zones": [
+    {
+      "id": "zone_01",
+      "label": "青木神龛",
+      "hint": "枝叶纹路会发光",
+      "match_key": "wood"
+    },
+    {
+      "id": "zone_02",
+      "label": "赤炎神龛",
+      "hint": "烈焰纹路在跳动",
+      "match_key": "fire"
+    },
+    {
+      "id": "zone_03",
+      "label": "玄水神龛",
+      "hint": "水波纹路在流转",
+      "match_key": "water"
+    }
+  ],
+  "success_state": {
+    "title": "归位成功",
+    "subtitle": "三道灵符全部点亮，你的守护运势已经苏醒。"
+  },
+  "cta": {
+    "text": "下载解锁完整守护运势",
+    "url": "https://example.com/download"
+  }
+}

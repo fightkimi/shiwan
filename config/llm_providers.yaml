@@ -1,0 +1,69 @@
+# LLM Provider 配置（Stage B1）
+#
+# 用途：
+#   - 声明所有可用 provider 的接入参数
+#   - 绑定每个 Agent 默认使用哪个 provider
+#   - 控制预算闸门
+#
+# 使用方式：
+#   src/llm_providers/registry.py 会读取本文件，按 agent_name 返回 provider 实例
+#   命令行可通过 --provider / --code-provider 临时覆盖绑定
+#
+# 注意：
+#   - api_key_env 指向环境变量名（.env 文件）；不要把 key 直接写在这里
+#   - capabilities 是能力分级标签，详见 docs/decisions/2026-04-20-multi-provider-llm-strategy.md
+#     * L1：纯文本生成（创意 / 设计文档）
+#     * L2：单轮代码生成
+#     * L3：多轮 agentic 代码修改
+#     * L3_native：Claude Agent SDK 原生（仅 Claude）
+
+providers:
+  minimax:
+    base_url: https://api.minimax.chat/v1
+    api_key_env: MINIMAX_API_KEY
+    default_model: MiniMax-M2.7-highspeed
+    request_timeout_sec: 45
+    capabilities: [L1, L2]
+    strip_think_tags: true  # MiniMax 特有：模型会输出 <think>...</think>，需剥离
+    # 价格（USD per 1M tokens，用于预算估算；实际请以厂商最新定价为准）
+    price_per_m_input: 0.2
+    price_per_m_output: 0.8
+
+  kimi:
+    base_url: https://api.moonshot.cn/v1
+    api_key_env: KIMI_API_KEY
+    default_model: moonshot-v1-32k
+    capabilities: [L1, L2]
+    price_per_m_input: 2.0
+    price_per_m_output: 2.0
+
+  doubao:
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_key_env: DOUBAO_API_KEY
+    model_env: DOUBAO_MODEL
+    default_model: doubao-1-5-pro-32k
+    request_timeout_sec: 0   # 0 表示不设置客户端超时，工作台后台任务会一直等模型返回
+    capabilities: [L1]
+    price_per_m_input: 0.1
+    price_per_m_output: 0.3
+
+  claude:
+    native_sdk: anthropic           # 不走 OpenAI 兼容，直接用 anthropic SDK
+    api_key_env: ANTHROPIC_API_KEY
+    default_model: claude-sonnet-4-5
+    capabilities: [L1, L2, L3, L3_native]
+    price_per_m_input: 3.0
+    price_per_m_output: 15.0
+
+# Agent → Provider 默认绑定（暂时全部默认 MiniMax，按 PM 要求）
+agent_bindings:
+  creative_agent:  minimax   # L1
+  spec_agent:      minimax   # L1
+  preview_agent:   minimax   # L1
+  code_customizer: minimax   # L2（Stage B2 启用）
+  qa_fixer:        minimax   # L3（Stage B5 启用）
+
+# 预算闸门
+budget:
+  per_run_usd: 0.5     # 单次 run 成本上限（超出仅 warn，不 block）
+  per_month_usd: 500   # 单月成本上限（超出 warn + 询问确认）
