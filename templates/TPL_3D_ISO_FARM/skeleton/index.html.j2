@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ slots.title }}</title>
+{% set ui_progress_asset = assets.by_id.get('UI_PROGRESS') if assets and assets.by_id else none %}
 <style>
 :root{
   --primary:{{ params.primary_color }};
@@ -148,6 +149,23 @@ button{font:inherit}
   box-shadow:0 9px 0 #12a797,0 16px 24px rgba(0,0,0,.22);
   font-size:28px;font-weight:950;text-shadow:0 2px 0 rgba(0,0,0,.22)
 }
+.panel.has-art{
+  height:86px;
+  padding:0;
+  overflow:hidden;
+  background:#fff;
+}
+.panel.has-art img{width:100%;height:100%;object-fit:cover;display:block}
+.panel.has-art span{
+  position:absolute;
+  right:12px;
+  bottom:8px;
+  padding:4px 8px;
+  border-radius:999px;
+  background:rgba(0,0,0,.38);
+  color:#fff;
+  font-size:18px;
+}
 .tool{position:absolute;left:262px;bottom:42px;z-index:6;width:108px;height:64px;border-radius:14px;background:#4aa5eb;box-shadow:0 8px 0 #2a76b0}
 .tool:before{content:"!!";position:absolute;inset:0;display:grid;place-items:center;color:#fff7a8;font-size:32px;font-weight:950}
 .complete{
@@ -188,7 +206,14 @@ button{font:inherit}
     <button class="animal" type="button" data-id="{{ actor.id }}" aria-label="{{ actor.label }}"></button>
     {% endfor %}
   </section>
-  <div class="panel">🔑 10</div>
+  <div class="panel{% if ui_progress_asset and ui_progress_asset.data_uri and ui_progress_asset.mime_type.startswith('image/') %} has-art{% endif %}">
+    {% if ui_progress_asset and ui_progress_asset.data_uri and ui_progress_asset.mime_type.startswith('image/') %}
+    <img src="{{ ui_progress_asset.data_uri }}" alt="{{ slots.score_label }}">
+    <span>{{ slots.score_label }}</span>
+    {% else %}
+    🔑 10
+    {% endif %}
+  </div>
   <div class="tool"></div>
   <section class="complete" id="complete">
     <div class="modal">

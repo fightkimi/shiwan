@@ -19,11 +19,18 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import parse_qs, urlparse
 
 from src.main import run_pipeline
-from src.asset_production import generate_candidates_for_asset, select_candidate_for_asset
+from src.asset_production import (
+    available_asset_providers,
+    generate_candidates_for_asset,
+    select_candidate_for_asset,
+    upload_asset_for_manifest,
+)
+from src.builders import build_playable
 from src.builders.template_picker import list_available_templates
 from src.creative_library import summarize_creative_library
 from src.llm_providers.registry import all_instances, list_providers, set_global_override
 from src.playable_pipeline import build_full_playable
+from src.utils import load_yaml, normalize_product_brief
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -135,13 +142,86 @@ def _safe_view_path(raw_path: str) -> Path:
     return path
 
 
-def _list_input_files() -> List[Dict[str, str]]:
+def _join_text_list(value: Any, limit: int = 3) -> str:
     """
-    扫描 inputs/*.yaml，供页面选择产品画像。
+    把 YAML 中的列表/字符串整理成工作台展示用短文本。
+    """
+    if isinstance(value, list):
+        return "、".join(str(item) for item in value[:limit] if item)
+    if value:
+        return str(value)
+    return ""
+
+
+def _audience_summary(audience: Any) -> str:
+    """
+    从 target_audience 中提炼一句目标用户摘要。
+    """
+    if not isinstance(audience, dict):
+        return str(audience or "")
+    parts = [
+        str(audience.get("gender") or audience.get("gender_focus") or "").strip(),
+        str(audience.get("age_range") or "").strip(),
+        _join_text_list(audience.get("tags") or audience.get("player_mindset_tags") or [], limit=2),
+    ]
+    return " · ".join(part for part in parts if part)
+
+
+def _input_file_item(path: Path) -> Dict[str, Any]:
+    """
+    读取单个项目底稿，并提取工作台展示所需的摘要信息。
+    """
+    item: Dict[str, Any] = {
+        "path": _relative_label(path),
+        "label": path.stem.replace("_", " "),
+        "file_name": path.name,
+        "category": "",
+        "audience": "",
+        "platforms": "",
+        "style": "",
+        "size_tier": "",
+        "has_assets_library": False,
+        "notes": "",
+    }
+    try:
+        raw = load_yaml(path) or {}
+        brief = normalize_product_brief(raw) or {}
+    except Exception as exc:
+        item["notes"] = f"读取失败：{exc}"
+        return item
+
+    category = " / ".join(
+        part for part in (
+            str(brief.get("category") or "").strip(),
+            str(brief.get("sub_category") or "").strip(),
+        )
+        if part
+    )
+    item.update(
+        {
+            "label": str(brief.get("game_name") or item["label"]),
+            "category": category,
+            "audience": _audience_summary(brief.get("target_audience")),
+            "platforms": _join_text_list(brief.get("platforms") or [], limit=3),
+            "style": str(brief.get("style_preference") or "").strip(),
+            "size_tier": str(brief.get("size_tier") or "").strip(),
+            "has_assets_library": bool(brief.get("assets_library")),
+            "notes": str(brief.get("additional_notes") or "").strip(),
+        }
+    )
+    return item
+
+
+def _list_input_files() -> List[Dict[str, Any]]:
+    """
+    扫描 inputs/*.yaml，供页面选择项目底稿。
+
+    工作台里“甲方 brief”是最高优先级输入；这里的 YAML 更像起点模板，
+    用来补充默认品类、情绪调性、平台、风格和素材库线索。
     """
     items = []
     for path in sorted((ROOT / "inputs").glob("*.yaml")):
-        items.append({"path": _relative_label(path), "label": path.name})
+        items.append(_input_file_item(path))
     return items
 
 
@@ -185,6 +265,31 @@ def _list_workbench_providers() -> List[Dict[str, str]]:
     return items
 
 
+def _list_asset_generation_providers() -> List[Dict[str, str]]:
+    """
+    列出工作台可选择的素材生成来源。
+
+    config/asset_providers.yaml 负责展示名称；registry 负责真实可调用性。
+    两边都存在且 enabled=true 的 provider 才出现在页面上。
+    """
+    config_path = ROOT / "config" / "asset_providers.yaml"
+    config = load_yaml(config_path) if config_path.exists() else {}
+    config_items = config.get("providers") or {}
+    available = set(available_asset_providers())
+    items: List[Dict[str, str]] = []
+    for name in sorted(available):
+        item = config_items.get(name) or {}
+        if item.get("enabled", True) is False:
+            continue
+        label = item.get("label") or {
+            "local_mock": "系统生成",
+            "image_2d_http": "2D 图像生成服务",
+        }.get(name, name)
+        description = item.get("description") or ""
+        items.append({"path": name, "label": str(label), "description": str(description)})
+    return items
+
+
 def _client_brief_to_direction_text(client_brief: Dict[str, Any]) -> str:
     """
     把工作台表单里的甲方信息转成 Agent 可直接理解的创意约束。
@@ -211,6 +316,39 @@ def _client_brief_to_direction_text(client_brief: Dict[str, Any]) -> str:
             lines.append(f"- {label}：{value}")
 
     return "\n".join(lines) if len(lines) > 1 else ""
+
+
+def _template_preset_direction_text(template_preset: str) -> str:
+    """
+    把工作台里的“玩法模板”选择转成创意 Agent 的硬约束。
+
+    这是为了解决纯依赖输入样例时容易被历史案例锚定的问题：用户明确选了
+    拖拽收纳/3D 农场，就不应再漂回命理、灵符、神龛等玩法语义。
+    """
+    preset = str(template_preset or "auto").strip()
+    mapping = {
+        "quiz": (
+            "玩法模板选择（高优先级）：多题测评。"
+            "必须围绕 3-6 题选择、分数/标签归因、结果页和 CTA 设计；"
+            "不要做单次擦除、翻牌抽签或拖拽归位。"
+        ),
+        "drag_sort": (
+            "玩法模板选择（高优先级）：拖拽整理。"
+            "必须围绕拖拽物品归位、分类整理、错误反馈和完成爽感设计；"
+            "禁止生成命理、灵符、神龛、抽签、占卜等玄学题材，除非甲方 brief 明确要求。"
+        ),
+        "farm_3d": (
+            "玩法模板选择（高优先级）：低模 3D 农场经营。"
+            "必须围绕等距低模场景、动物/机器/围栏/地块、收集与成长反馈设计；"
+            "禁止生成命理、灵符、神龛、抽签、占卜等玄学题材。"
+        ),
+        "slg_emotion": (
+            "玩法模板选择（高优先级）：策略情绪试玩。"
+            "保留压迫感、决策感、翻盘感，但广告玩法可以用救援、拖拽修复、排序、资源调度等非战争载体；"
+            "不要复刻真实战争大地图，也不要生成命理、灵符、神龛题材。"
+        ),
+    }
+    return mapping.get(preset, "")
 
 
 def _json_default(value: Any) -> str:
@@ -425,6 +563,48 @@ def _asset_gallery_from_manifest(manifest_path: Path) -> Dict[str, Any]:
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assets_dir = manifest_path.parent
+
+    def _enrich_candidate(asset_item: Dict[str, Any], candidate: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        把 manifest 中的候选记录转成前端可直接展示的结构。
+
+        manifest 里的候选路径是相对 assets/ 的；工作台预览接口需要项目根目录相对路径。
+        这里集中补齐 path / preview_path / exists，避免前端猜路径。
+        """
+        output_file = candidate.get("output_file")
+        preview_file = candidate.get("preview_file")
+        output_path = (assets_dir / output_file).resolve() if output_file else None
+        preview_path = (assets_dir / preview_file).resolve() if preview_file else None
+        exists = bool(output_path and output_path.exists())
+        preview_exists = bool(preview_path and preview_path.exists())
+        suffix = output_path.suffix.lower() if output_path else ""
+        preview_suffix = preview_path.suffix.lower() if preview_path else ""
+        previewable = (
+            (preview_exists and preview_suffix in {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"})
+            or (exists and suffix in {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"})
+        )
+        size_kb = round(output_path.stat().st_size / 1024, 2) if exists and output_path else None
+        return {
+            "candidate_id": candidate.get("candidate_id") or "",
+            "provider": candidate.get("provider") or "",
+            "status": candidate.get("status") or "",
+            "description": candidate.get("description") or "",
+            "created_at": candidate.get("created_at") or "",
+            "output_file": output_file,
+            "preview_file": preview_file,
+            "path": _relative_label(output_path) if exists and output_path else None,
+            "preview_path": _relative_label(preview_path) if preview_exists and preview_path else (
+                _relative_label(output_path) if previewable and output_path else None
+            ),
+            "exists": exists,
+            "previewable": previewable,
+            "size_kb": size_kb,
+            "quality_status": candidate.get("quality_status") or "",
+            "quality_label": candidate.get("quality_label") or "",
+            "quality_notes": candidate.get("quality_notes") or [],
+            "selected": candidate.get("candidate_id") == asset_item.get("selected_candidate_id"),
+        }
+
     items: List[Dict[str, Any]] = []
     for item in manifest.get("assets", []):
         if not isinstance(item, dict):
@@ -454,7 +634,11 @@ def _asset_gallery_from_manifest(manifest_path: Path) -> Dict[str, Any]:
                 or (exists and suffix in {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"})
             ),
             "is_3d": exists and suffix in {".glb", ".gltf"},
-            "candidates": item.get("candidates") if isinstance(item.get("candidates"), list) else [],
+            "candidates": [
+                _enrich_candidate(item, candidate)
+                for candidate in item.get("candidates", [])
+                if isinstance(candidate, dict)
+            ],
             "selected_candidate_id": item.get("selected_candidate_id"),
         })
 
@@ -481,6 +665,95 @@ def asset_gallery_from_config_path(config_path: Path) -> Dict[str, Any]:
     return gallery
 
 
+def asset_library_summary(limit_projects: int = 80) -> Dict[str, Any]:
+    """
+    聚合 outputs/ 下所有项目的素材清单，形成跨项目资产库。
+
+    单个项目的资产验收仍通过 /api/assets 读取；这里面向“资产库”模块，
+    只做归档、检索和复用入口，不修改项目文件。
+    """
+    outputs_dir = ROOT / "outputs"
+    if not outputs_dir.exists():
+        return {
+            "summary": {
+                "total_assets": 0,
+                "project_count": 0,
+                "previewable_assets": 0,
+                "reusable_assets": 0,
+                "uploaded_assets": 0,
+            },
+            "items": [],
+            "projects": [],
+        }
+
+    manifests: List[Path] = []
+    for config_item in _list_config_files(limit=limit_projects):
+        config_path = ROOT / config_item["path"]
+        manifest_path = config_path.parent / "assets" / "manifest.json"
+        if manifest_path.exists():
+            manifests.append(manifest_path)
+
+    items: List[Dict[str, Any]] = []
+    projects: Dict[str, Dict[str, Any]] = {}
+    type_counts: Dict[str, int] = {}
+    status_counts: Dict[str, int] = {}
+    uploaded_assets = 0
+    previewable_assets = 0
+    reusable_assets = 0
+
+    for manifest_path in manifests:
+        project_dir = manifest_path.parent.parent
+        config_path = project_dir / "playable_config.json"
+        project_key = _relative_label(project_dir)
+        projects[project_key] = {
+            "path": project_key,
+            "config_path": _relative_label(config_path) if config_path.exists() else "",
+            "updated_at": datetime.fromtimestamp(manifest_path.stat().st_mtime).strftime("%Y-%m-%d %H:%M"),
+        }
+        try:
+            gallery = _asset_gallery_from_manifest(manifest_path)
+        except Exception:
+            continue
+
+        for item in gallery.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            asset_type = str(item.get("asset_type") or "unknown")
+            status = str(item.get("status") or "unknown")
+            type_counts[asset_type] = type_counts.get(asset_type, 0) + 1
+            status_counts[status] = status_counts.get(status, 0) + 1
+            if item.get("previewable"):
+                previewable_assets += 1
+            if status == "uploaded_asset":
+                uploaded_assets += 1
+            if item.get("exists") and not status.startswith("missing_") and not status.startswith("pending_"):
+                reusable_assets += 1
+            enriched = dict(item)
+            enriched.update({
+                "asset_key": f"{project_key}::{item.get('asset_id') or 'UNKNOWN'}",
+                "project_path": project_key,
+                "project_label": project_key.replace("outputs/workbench/", "工作台项目 ").replace("outputs/", "历史项目 "),
+                "config_path": _relative_label(config_path) if config_path.exists() else "",
+                "manifest_path": _relative_label(manifest_path),
+                "updated_at": projects[project_key]["updated_at"],
+            })
+            items.append(enriched)
+
+    return {
+        "summary": {
+            "total_assets": len(items),
+            "project_count": len(projects),
+            "previewable_assets": previewable_assets,
+            "reusable_assets": reusable_assets,
+            "uploaded_assets": uploaded_assets,
+            "type_counts": type_counts,
+            "status_counts": status_counts,
+        },
+        "items": items,
+        "projects": list(projects.values()),
+    }
+
+
 def _asset_acceptance_label(item: Dict[str, Any]) -> str:
     """
     面向验收报告的人类可读状态。
@@ -489,9 +762,11 @@ def _asset_acceptance_label(item: Dict[str, Any]) -> str:
     if not item.get("exists") or status.startswith("missing_") or status.startswith("pending_"):
         return "待处理"
     if "generated_placeholder" in status:
-        return "需替换 mock"
+        return "待替换素材"
     if status == "selected_candidate":
         return "已选候选"
+    if status == "uploaded_asset":
+        return "已上传正式素材"
     return "可交付"
 
 
@@ -505,7 +780,7 @@ def asset_acceptance_report_from_config_path(config_path: Path) -> Dict[str, Any
     report_path = output_dir / "asset_acceptance_report.md"
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     total = len(items)
-    mock_count = sum(1 for item in items if _asset_acceptance_label(item) == "需替换 mock")
+    mock_count = sum(1 for item in items if _asset_acceptance_label(item) == "待替换素材")
     pending_count = sum(1 for item in items if _asset_acceptance_label(item) == "待处理")
     model_count = sum(1 for item in items if item.get("is_3d"))
     preview_count = sum(1 for item in items if item.get("previewable"))
@@ -522,7 +797,7 @@ def asset_acceptance_report_from_config_path(config_path: Path) -> Dict[str, Any
         f"- 全部资产：{total}",
         f"- 可直接预览：{preview_count}",
         f"- 3D 模型：{model_count}",
-        f"- 需替换 mock：{mock_count}",
+        f"- 待替换素材：{mock_count}",
         f"- 待处理：{pending_count}",
         "",
         "## 结论",
@@ -531,7 +806,7 @@ def asset_acceptance_report_from_config_path(config_path: Path) -> Dict[str, Any
     if pending_count:
         lines.append("当前仍有待处理素材，建议先补齐后再进行客户演示。")
     elif mock_count:
-        lines.append("当前 playable 可用于玩法和结构验收，但本地 mock 素材需要在正式交付前替换为客户认可的美术资产。")
+        lines.append("当前试玩页面可用于玩法和结构验收，建议在正式交付前替换为客户认可的美术资产。")
     else:
         lines.append("当前素材均来自预设或复用资产，可进入下一轮客户预览。")
 
@@ -544,7 +819,7 @@ def asset_acceptance_report_from_config_path(config_path: Path) -> Dict[str, Any
     ])
     for item in items:
         label = _asset_acceptance_label(item)
-        note = "正式交付前替换" if label == "需替换 mock" else ("需要补齐" if label == "待处理" else "可继续使用")
+        note = "正式交付前替换" if label == "待替换素材" else ("需要补齐" if label == "待处理" else "可继续使用")
         lines.append(
             "| "
             + " | ".join(
@@ -675,6 +950,45 @@ def _result_payload(
     }
 
 
+def _result_payload_from_existing_manifest(
+    *,
+    output_dir: Path,
+    config_path: Path,
+    creative_yaml_path: Optional[Path],
+    build: Dict[str, Any],
+    assets_manifest_path: Path,
+) -> Dict[str, Any]:
+    """
+    已有项目只重建 HTML 时的前端返回结构。
+
+    这个路径不会重新生成 assets/manifest.json，避免覆盖用户在资产验收页上传或选择的正式素材。
+    """
+    gallery = _asset_gallery_from_manifest(assets_manifest_path)
+    status_counts = (gallery.get("summary") or {}).get("status_counts") or {}
+    generation_results_path = output_dir / "assets" / "generation_results.json"
+    embedded = build.get("assets_summary", {}).get("embedded_assets", 0)
+    return {
+        "paths": {
+            "output_dir": _relative_label(output_dir),
+            "creative_yaml": _relative_label(creative_yaml_path) if creative_yaml_path and creative_yaml_path.exists() else None,
+            "config": _relative_label(config_path),
+            "assets_manifest": _relative_label(assets_manifest_path),
+            "generation_results": _relative_label(generation_results_path) if generation_results_path.exists() else None,
+            "playable_html": _relative_label(Path(build["html_path"])),
+        },
+        "summary": {
+            "template_id": build.get("template_id"),
+            "size_kb": build.get("size_kb"),
+            "embedded_assets": embedded,
+            "generated_placeholder_2d": status_counts.get("generated_placeholder_2d", 0),
+            "generated_placeholder_3d": status_counts.get("generated_placeholder_3d", 0),
+            "skipped_generation": build.get("assets_summary", {}).get("skipped_assets", 0),
+        },
+        "asset_gallery": gallery,
+        "session_cost": _session_cost_snapshot(),
+    }
+
+
 def run_full_from_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
     """
     从产品画像开始运行 Stage A，再构建 playable。
@@ -683,8 +997,9 @@ def run_full_from_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
     proposal_id = str(payload.get("proposal_id") or "P001").strip() or "P001"
     creative_direction = str(payload.get("creative_direction") or "").strip()
     client_direction = _client_brief_to_direction_text(payload.get("client_brief") or {})
+    template_direction = _template_preset_direction_text(str(payload.get("template_preset") or "auto"))
     creative_direction = "\n".join(
-        part for part in (client_direction, creative_direction) if part
+        part for part in (client_direction, template_direction, creative_direction) if part
     ) or None
     use_fixtures = bool(payload.get("use_fixtures", True))
     provider = str(payload.get("provider") or "").strip() or None
@@ -745,6 +1060,22 @@ def build_existing_from_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
     out_dir = config_path.parent
     creative_yaml_path = out_dir / "creative_proposals.yaml"
     config_path = _ensure_workbench_buildable_config(config_path)
+    assets_manifest_path = out_dir / "assets" / "manifest.json"
+    if assets_manifest_path.exists():
+        build = build_playable(
+            config_path=str(config_path),
+            creative_yaml_path=str(creative_yaml_path) if creative_yaml_path.exists() else None,
+            output_dir=str(out_dir),
+            use_fixtures=use_fixtures,
+            assets_manifest_path=str(assets_manifest_path),
+        )
+        return _result_payload_from_existing_manifest(
+            output_dir=out_dir,
+            config_path=config_path,
+            creative_yaml_path=creative_yaml_path,
+            build=build,
+            assets_manifest_path=assets_manifest_path,
+        )
     build_result = build_full_playable(
         str(config_path),
         creative_yaml_path=str(creative_yaml_path) if creative_yaml_path.exists() else None,
@@ -803,6 +1134,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 providers = _list_workbench_providers()
                 provider_names = [item["path"] for item in providers]
                 default_provider = "doubao" if "doubao" in provider_names else (provider_names[0] if provider_names else "")
+                asset_providers = _list_asset_generation_providers()
                 self._send_json(
                     {
                         "ok": True,
@@ -810,6 +1142,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                         "configs": _list_config_files(),
                         "providers": providers,
                         "default_provider": default_provider,
+                        "asset_providers": asset_providers,
+                        "default_asset_provider": "local_mock",
                     }
                 )
             elif parsed.path == "/api/creative-library":
@@ -817,6 +1151,13 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                     {
                         "ok": True,
                         "library": summarize_creative_library(),
+                    }
+                )
+            elif parsed.path == "/api/asset-library":
+                self._send_json(
+                    {
+                        "ok": True,
+                        "library": asset_library_summary(),
                     }
                 )
             elif parsed.path == "/api/assets":
@@ -910,6 +1251,24 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                     str(config_path.parent / "assets" / "manifest.json"),
                     asset_id,
                     candidate_id,
+                )
+                self._send_json(
+                    {
+                        "ok": True,
+                        "result": result,
+                        "asset_gallery": asset_gallery_from_config_path(config_path),
+                    }
+                )
+            elif parsed.path == "/api/assets/upload":
+                config_path = _safe_output_config_path(str(payload.get("config_path") or ""))
+                asset_id = str(payload.get("asset_id") or "").strip()
+                file_name = str(payload.get("file_name") or "").strip()
+                content_base64 = str(payload.get("content_base64") or "").strip()
+                result = upload_asset_for_manifest(
+                    str(config_path.parent / "assets" / "manifest.json"),
+                    asset_id,
+                    file_name=file_name,
+                    content_base64=content_base64,
                 )
                 self._send_json(
                     {

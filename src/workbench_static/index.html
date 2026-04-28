@@ -182,26 +182,6 @@ button.ghost{background:#fff}
 .metric span{display:block;color:var(--muted);font-size:12px}
 .metric strong{display:block;margin-top:8px;font-size:24px;color:var(--orange)}
 .metric small{color:#ef6461;margin-left:8px}
-.filters{
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:#fff;
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  padding:12px;
-  margin-bottom:16px;
-}
-.chip{
-  border:0;
-  border-radius:999px;
-  padding:7px 12px;
-  background:#f1eee8;
-  color:#716b64;
-  font-size:12px;
-  font-weight:650;
-}
-.chip.active{background:var(--orange-soft);color:var(--orange-dark)}
 .view{display:none}
 .view.active{display:block}
 .library-summary{
@@ -214,8 +194,8 @@ button.ghost{background:#fff}
 .library-summary strong{color:var(--ink)}
 .library-grid{
   display:grid;
-  grid-template-columns:repeat(5,minmax(180px,1fr));
-  gap:10px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
 }
 .creative-filter-panel{
   border:1px solid var(--line);
@@ -227,7 +207,7 @@ button.ghost{background:#fff}
 }
 .creative-filter-grid{
   display:grid;
-  grid-template-columns:1.2fr repeat(4,minmax(140px,1fr)) auto;
+  grid-template-columns:1.25fr repeat(5,minmax(132px,1fr)) auto;
   gap:10px;
   align-items:end;
 }
@@ -239,23 +219,42 @@ button.ghost{background:#fff}
   font-size:12px;
 }
 .idea-card{
-  min-height:176px;
+  min-height:300px;
   border:1px solid var(--line);
-  border-radius:16px;
+  border-radius:20px;
   background:linear-gradient(180deg,#fff 0%,#fffaf4 100%);
-  padding:13px;
+  padding:18px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 190px;
+  gap:18px;
+  box-shadow:0 16px 34px rgba(53,39,21,.05);
+}
+.idea-card.selected{
+  border-color:#ff8a55;
+  box-shadow:0 14px 34px rgba(255,98,47,.16);
 }
 .idea-card h3{
-  margin:0 0 8px;
-  font-size:15px;
+  margin:0;
+  font-size:17px;
   letter-spacing:-.01em;
+}
+.idea-main{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.idea-side{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 .idea-card header{
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:10px;
-  margin-bottom:8px;
+  margin-bottom:0;
 }
 .idea-card header h3{margin:0}
 .idea-type{
@@ -268,16 +267,80 @@ button.ghost{background:#fff}
   font-weight:800;
 }
 .idea-card p{
-  margin:0 0 10px;
+  margin:0;
   color:#5d564f;
-  font-size:12px;
-  line-height:1.55;
+  font-size:13px;
+  line-height:1.6;
+}
+.idea-desc{
+  min-height:42px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.idea-note{
+  min-height:42px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  color:var(--muted);
 }
 .idea-meta{
   display:flex;
   flex-wrap:wrap;
   gap:6px;
-  margin:8px 0 10px;
+  margin:0;
+}
+.idea-block{
+  display:grid;
+  grid-template-columns:76px 1fr;
+  gap:8px;
+  align-items:flex-start;
+}
+.idea-block-label{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:850;
+  padding-top:3px;
+}
+.idea-data{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  background:#fff;
+}
+.idea-data-item{
+  min-width:0;
+  min-height:72px;
+  padding:11px;
+  border-right:1px solid var(--line);
+}
+.idea-data-item:nth-child(2n){border-right:0}
+.idea-data-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.idea-data-item span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.idea-data-item strong{
+  display:block;
+  margin-top:5px;
+  color:var(--ink);
+  font-size:18px;
+  line-height:1.2;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.idea-data-item.score strong{
+  color:var(--orange);
+  font-size:18px;
 }
 .idea-meta span{
   border-radius:999px;
@@ -286,19 +349,30 @@ button.ghost{background:#fff}
   padding:4px 8px;
   font-size:11px;
 }
-.idea-score{
+.idea-source{
+  border-radius:999px;
+  background:#f2eee7;
+  color:#6d655c;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:800;
+}
+.idea-actions{
   display:flex;
-  align-items:flex-end;
-  gap:10px;
+  gap:8px;
   margin-top:auto;
 }
-.idea-score strong{color:var(--orange);font-size:22px;line-height:1}
-.idea-score span{color:var(--muted);font-size:11px}
+.idea-actions button{
+  width:100%;
+  min-height:34px;
+  padding:0 12px;
+  font-size:13px;
+}
 .idea-platforms{
   display:flex;
   flex-wrap:wrap;
   gap:6px;
-  margin:8px 0 10px;
+  margin:0;
 }
 .idea-platforms span{
   border-radius:999px;
@@ -316,6 +390,106 @@ button.ghost{background:#fff}
   grid-column:1/-1;
 }
 .idea-empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:8px}
+.creative-selection{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border:1px solid #ffd2bd;
+  border-radius:16px;
+  background:#fff7ef;
+  padding:12px 14px;
+  margin-top:12px;
+  color:#6d4530;
+  font-size:13px;
+}
+.creative-selection.active{display:flex}
+.creative-selection strong{display:block;color:var(--ink);margin-bottom:3px}
+.creative-selection button{height:34px;padding:0 12px;font-size:12px}
+.detail-overlay{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  background:rgba(36,28,18,.32);
+  backdrop-filter:blur(10px);
+  z-index:50;
+}
+.detail-overlay.active{display:flex}
+.detail-modal{
+  width:min(1120px,100%);
+  max-height:88vh;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:28px;
+  background:#fffdf9;
+  box-shadow:0 30px 90px rgba(43,31,15,.25);
+  display:flex;
+  flex-direction:column;
+}
+.detail-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  padding:24px 28px 18px;
+  border-bottom:1px solid var(--line);
+}
+.detail-head h2{margin:0 0 8px;font-size:28px}
+.detail-head p{margin:0;color:var(--muted);line-height:1.6}
+.detail-head button{height:38px;padding:0 14px}
+.detail-body{
+  overflow:auto;
+  padding:22px 28px 28px;
+}
+.detail-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);
+  gap:18px;
+}
+.detail-section{
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+  padding:18px;
+}
+.detail-section h3{margin:0 0 12px;font-size:17px}
+.detail-section p{margin:0;color:#5d564f;line-height:1.65}
+.detail-list{
+  margin:0;
+  padding-left:20px;
+  color:#5d564f;
+  line-height:1.7;
+}
+.detail-list li{margin-bottom:6px}
+.asset-table{
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+.asset-row{
+  display:grid;
+  grid-template-columns:80px minmax(120px,1fr) 70px minmax(160px,1.4fr);
+  gap:0;
+  border-bottom:1px solid var(--line);
+}
+.asset-row:last-child{border-bottom:0}
+.asset-row span{
+  padding:10px 12px;
+  color:#5d564f;
+  font-size:12px;
+  border-right:1px solid var(--line);
+}
+.asset-row span:last-child{border-right:0}
+.asset-row.head span{
+  background:#fff8ef;
+  color:var(--muted);
+  font-weight:850;
+}
+.idea-card{cursor:pointer}
+.idea-actions button{cursor:pointer}
 .module-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -371,6 +545,51 @@ button.ghost{background:#fff}
 }
 .card-head h2{margin:0;font-size:18px}
 .card-body{padding:18px}
+.brief-section{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  background:#fff;
+  margin-bottom:14px;
+}
+.brief-section.primary-section{
+  border-color:#f2d2bd;
+  background:linear-gradient(135deg,#fff7ef 0%,#fff 70%);
+}
+.section-title{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.section-title strong{
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+  white-space:nowrap;
+  font-size:15px;
+  line-height:26px;
+}
+.section-title > span:not(.section-index){
+  flex:1 1 auto;
+  min-width:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.45;
+}
+.section-index{
+  display:inline-flex;
+  width:26px;
+  height:26px;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  background:var(--orange);
+  color:#fff!important;
+  font-weight:900;
+  margin-right:8px;
+}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin:0 0 14px}
 .field.full{grid-column:1/-1}
@@ -382,6 +601,62 @@ button.ghost{background:#fff}
   font-size:13px;
 }
 .hint{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.input-insight{
+  margin-top:10px;
+  border:1px solid #f0dcc5;
+  border-radius:14px;
+  background:linear-gradient(135deg,#fffaf4 0%,#fff 100%);
+  padding:12px;
+}
+.input-insight-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.input-insight-title strong{font-size:13px}
+.input-insight-title span{
+  border-radius:999px;
+  background:var(--orange-soft);
+  color:var(--orange-dark);
+  padding:4px 8px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.input-insight-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.input-insight-item{
+  border-radius:10px;
+  background:#fff;
+  border:1px solid var(--line);
+  padding:8px;
+  min-width:0;
+}
+.input-insight-item span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:4px;
+}
+.input-insight-item strong{
+  display:block;
+  color:#3e3934;
+  font-size:12px;
+  line-height:1.4;
+  word-break:break-word;
+}
+.input-insight-note{
+  margin:8px 0 0;
+  color:#7a6b5e;
+  font-size:12px;
+  line-height:1.5;
+}
+.input-insight-note strong{color:var(--orange-dark)}
 select,input,textarea{
   width:100%;
   border:1px solid var(--line-strong);
@@ -413,15 +688,19 @@ details.advanced summary{
   display:flex;
   align-items:center;
   gap:12px;
-  margin:16px 0 18px;
+  margin:4px 0 0;
   flex-wrap:wrap;
+  border:1px solid #f2d2bd;
+  border-radius:16px;
+  background:linear-gradient(135deg,#fff2e8 0%,#fff 78%);
+  padding:14px;
 }
 .form-actions .primary-cta{
-  min-height:46px;
-  min-width:160px;
+  min-height:52px;
+  min-width:176px;
   padding:0 22px;
-  border-radius:12px;
-  font-size:15px;
+  border-radius:14px;
+  font-size:16px;
   white-space:nowrap;
   flex:0 0 auto;
 }
@@ -430,6 +709,32 @@ details.advanced summary{
   font-size:12px;
   line-height:1.45;
   flex:1 1 180px;
+}
+.resume-panel{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(180deg,#fff 0%,#fbf8f2 100%);
+  padding:14px;
+  margin-top:16px;
+}
+.resume-panel-title{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.resume-panel-title strong{display:block;font-size:15px}
+.resume-panel-title span{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.45}
+.resume-panel-title em{
+  flex:0 0 auto;
+  border-radius:999px;
+  background:#f1eee8;
+  color:#716b64;
+  padding:5px 9px;
+  font-style:normal;
+  font-size:11px;
+  font-weight:800;
 }
 .status-mark{
   display:inline-flex;
@@ -515,13 +820,135 @@ details.advanced summary{
 .delivery button{min-height:32px;padding:0 11px;font-size:12px}
 .asset-toolbar{
   display:grid;
-  grid-template-columns:minmax(260px,1fr) auto auto;
+  grid-template-columns:minmax(240px,1fr) minmax(220px,.75fr) auto auto auto;
   gap:10px;
   align-items:end;
   margin-bottom:14px;
 }
 .asset-toolbar .field{margin:0}
 .asset-toolbar button{height:42px}
+.library-toolbar{
+  grid-template-columns:minmax(260px,1.4fr) minmax(160px,.65fr) minmax(160px,.65fr) minmax(220px,.9fr);
+}
+.asset-library-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:16px;
+}
+.library-asset-card{
+  display:grid;
+  grid-template-columns:168px minmax(0,1fr);
+  gap:16px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(180deg,#fff 0%,#fffaf5 100%);
+  padding:14px;
+  box-shadow:0 14px 34px rgba(35,27,17,.05);
+}
+.library-asset-thumb{
+  min-height:150px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:
+    linear-gradient(45deg,#f1ede6 25%,transparent 25%),
+    linear-gradient(-45deg,#f1ede6 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#f1ede6 75%),
+    linear-gradient(-45deg,transparent 75%,#f1ede6 75%);
+  background-size:18px 18px;
+  background-position:0 0,0 9px,9px -9px,-9px 0;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-weight:900;
+}
+.library-asset-thumb img{width:100%;height:100%;object-fit:cover}
+.library-asset-info{min-width:0;display:flex;flex-direction:column;gap:10px}
+.library-asset-info h3{margin:0;font-size:20px;line-height:1.25}
+.library-asset-info p{margin:0;color:#645c53;line-height:1.55}
+.library-asset-meta{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.library-asset-meta span{
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  padding:8px 10px;
+  color:#61584e;
+  font-size:12px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.library-asset-tags{display:flex;flex-wrap:wrap;gap:7px}
+.library-asset-tags span{
+  border-radius:999px;
+  background:#f2eee7;
+  color:#6d655c;
+  padding:5px 9px;
+  font-size:12px;
+}
+.library-asset-tags .ready{background:var(--green-soft);color:var(--green)}
+.library-asset-tags .replace{background:#fff4d6;color:#9a5a00}
+.library-asset-tags .missing{background:var(--red-soft);color:var(--red)}
+.library-asset-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.library-asset-actions button{min-height:34px;padding:0 12px;font-size:12px}
+.asset-readiness{
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff 0%,#fff7ee 100%);
+  padding:15px;
+  margin-bottom:14px;
+}
+.asset-readiness-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:12px;
+}
+.asset-readiness-head strong{display:block;font-size:17px;margin-bottom:5px}
+.asset-readiness-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.asset-readiness-score{
+  flex:0 0 auto;
+  color:var(--orange);
+  font-size:30px;
+  font-weight:950;
+  line-height:1;
+}
+.asset-readiness-bar{
+  height:8px;
+  border-radius:999px;
+  background:#f0e8dc;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.asset-readiness-bar span{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--orange),var(--green));
+}
+.asset-readiness-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.asset-readiness-meta span{
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--line);
+  color:#5e5852;
+  padding:6px 10px;
+  font-size:12px;
+  font-weight:750;
+}
 .asset-summary{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -652,6 +1079,96 @@ details.advanced summary{
   font-size:12px;
   line-height:1.45;
 }
+.asset-candidates{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fffaf4;
+  padding:10px;
+}
+.asset-candidates-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+  color:#5c554e;
+  font-size:12px;
+  font-weight:800;
+}
+.asset-candidates-head span{
+  color:var(--muted);
+  font-weight:650;
+}
+.candidate-list{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.candidate-card{
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  padding:8px;
+}
+.candidate-card.selected{
+  border-color:#a9ddc8;
+  background:var(--green-soft);
+}
+.candidate-thumb{
+  height:74px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#f5f2ed;
+  color:#817970;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:7px;
+}
+.candidate-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:4px;
+}
+.candidate-meta{
+  min-height:32px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.45;
+  word-break:break-word;
+}
+.candidate-quality{
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  margin-top:5px;
+  padding:3px 7px;
+  border-radius:999px;
+  background:var(--green-soft);
+  color:var(--green);
+  font-size:10px;
+  font-weight:850;
+}
+.candidate-quality.warn{
+  background:var(--orange-soft);
+  color:var(--orange-dark);
+}
+.candidate-actions{
+  display:flex;
+  gap:6px;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+.candidate-actions button{
+  flex:1 1 auto;
+  min-height:28px;
+  padding:0 8px;
+  font-size:11px;
+}
 .asset-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
 .asset-actions button{min-height:32px;padding:0 11px;font-size:12px}
 .asset-empty{
@@ -685,11 +1202,12 @@ details.advanced summary{
   .workspace{grid-template-columns:1fr}
   .metrics{grid-template-columns:repeat(2,1fr)}
   .module-grid{grid-template-columns:1fr}
-  .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .library-grid{grid-template-columns:1fr}
   .creative-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .asset-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .asset-list{grid-template-columns:1fr}
   .asset-card{border-right:0}
+  .asset-library-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .topbar{height:auto;align-items:flex-start;flex-direction:column;padding:16px}
@@ -700,9 +1218,18 @@ details.advanced summary{
   .simple-row{grid-template-columns:1fr}
   .library-grid{grid-template-columns:1fr}
   .creative-filter-grid{grid-template-columns:1fr}
+  .input-insight-grid{grid-template-columns:1fr}
+  .idea-block{grid-template-columns:1fr}
+  .idea-card{grid-template-columns:1fr}
+  .detail-overlay{padding:12px}
+  .detail-grid{grid-template-columns:1fr}
+  .asset-row{grid-template-columns:1fr}
+  .asset-row span{border-right:0;border-bottom:1px solid var(--line)}
+  .asset-row span:last-child{border-bottom:0}
   .asset-toolbar{grid-template-columns:1fr}
   .asset-summary{grid-template-columns:1fr}
   .asset-card{grid-template-columns:1fr}
+  .library-asset-card{grid-template-columns:1fr}
   .asset-thumb{height:180px}
   .asset-info{padding:0 14px 14px}
   .delivery{grid-template-columns:1fr}
@@ -726,12 +1253,12 @@ details.advanced summary{
     <button class="nav-item" type="button" data-view="proposals"><span>创意方案</span></button>
     <button class="nav-item" type="button" data-view="history"><span>历史项目</span></button>
     <div class="nav-title">资产与设置</div>
-    <button class="nav-item" type="button" data-view="assets"><span>资产验收</span></button>
+    <button class="nav-item" type="button" data-view="assets"><span>资产库</span></button>
     <button class="nav-item" type="button" data-view="creative"><span>创意管理</span></button>
-    <button class="nav-item" type="button" data-view="templates"><span>模板中心</span></button>
-    <button class="nav-item" type="button" data-view="models"><span>模型设置</span></button>
+    <button class="nav-item" type="button" data-view="templates"><span>试玩形式</span></button>
+    <button class="nav-item" type="button" data-view="models"><span>服务设置</span></button>
     <div class="side-footer">
-      当前为本地演示环境。面向策划和客户评审，隐藏工程细节，仅展示项目、交付物和预览。
+      面向项目评审与创意提案使用，集中管理项目资料、生成结果和预览页面。
     </div>
   </aside>
 
@@ -749,69 +1276,82 @@ details.advanced summary{
       <div class="page-head">
         <div class="page-title">
           <h1>试玩广告生成</h1>
-          <p>输入甲方项目 brief，生成可给策划和客户评审的买量试玩广告。</p>
+          <p>填写项目资料，生成适合评审和提案展示的试玩广告方案。</p>
         </div>
       </div>
 
       <div class="metrics">
-        <div class="metric"><span>已接入产品资料</span><strong id="metricInputs">--</strong></div>
+        <div class="metric"><span>可用试玩形式</span><strong id="metricInputs">--</strong></div>
         <div class="metric"><span>可继续项目</span><strong id="metricConfigs">--</strong></div>
-        <div class="metric"><span>可用文本模型</span><strong id="metricProviders">--</strong></div>
+        <div class="metric"><span>可用生成服务</span><strong id="metricProviders">--</strong></div>
         <div class="metric"><span>当前状态</span><strong id="metricStatus">就绪</strong></div>
-      </div>
-
-      <div class="filters">
-        <span class="chip active">买量试玩</span>
-        <span class="chip">客户预览</span>
-        <span class="chip">创意脚本</span>
-        <span class="chip">素材 mock</span>
-        <span class="chip">本地生成</span>
       </div>
 
       <div class="workspace">
         <section class="card">
           <div class="card-head">
             <h2>项目简报</h2>
-            <span class="status-mark">Brief</span>
+            <span class="status-mark">项目资料</span>
           </div>
           <div class="card-body">
-            <div class="form-grid">
-              <div class="field">
-                <label for="clientName">甲方/项目名称</label>
-                <input id="clientName" placeholder="例如：某 SLG 新游">
-              </div>
-              <div class="field">
-                <label for="productCategory">产品品类</label>
-                <input id="productCategory" placeholder="SLG / 命理 / 休闲">
+            <div class="brief-section primary-section">
+              <div class="section-title">
+                <strong><span class="section-index">1</span>试玩形式</strong>
               </div>
               <div class="field full">
-                <label for="targetAudience">目标用户</label>
-                <textarea id="targetAudience" class="compact-textarea" placeholder="例如：25-40 岁男性，喜欢策略、逆袭、经营成长。"></textarea>
+                <label for="templatePresetSelect">试玩创意</label>
+                <select id="templatePresetSelect"></select>
+                <select id="inputSelect" hidden></select>
+                <div id="templateInsight" class="input-insight"></div>
               </div>
-              <div class="field">
-                <label for="campaignGoal">买量目标</label>
-                <input id="campaignGoal" placeholder="拉新下载 / 预约转化">
+            </div>
+
+            <div class="brief-section">
+              <div class="section-title">
+                <strong><span class="section-index">2</span>甲方项目</strong>
               </div>
-              <div class="field">
-                <label for="platforms">投放平台</label>
-                <input id="platforms" placeholder="TikTok / Facebook / YouTube">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="clientName">甲方/项目名称</label>
+                  <input id="clientName" placeholder="例如：某 SLG 新游">
+                </div>
+                <div class="field">
+                  <label for="productCategory">产品品类</label>
+                  <input id="productCategory" placeholder="SLG / 休闲 / 模拟经营 / 命理">
+                </div>
+                <div class="field full">
+                  <label for="targetAudience">目标用户</label>
+                  <textarea id="targetAudience" class="compact-textarea" placeholder="例如：25-40 岁男性，喜欢策略、逆袭、经营成长。"></textarea>
+                </div>
+                <div class="field">
+                  <label for="campaignGoal">买量目标</label>
+                  <input id="campaignGoal" placeholder="拉新下载 / 预约转化 / 试玩留资">
+                </div>
+                <div class="field">
+                  <label for="platforms">投放平台</label>
+                  <input id="platforms" placeholder="TikTok / Facebook / YouTube">
+                </div>
               </div>
-              <div class="field full">
-                <label for="mustInclude">必须体现</label>
-                <textarea id="mustInclude" class="compact-textarea" placeholder="例如：突出 30 秒内出结果；保留东方玄学感；要有强 CTA。"></textarea>
+            </div>
+
+            <div class="brief-section">
+              <div class="section-title">
+                <strong><span class="section-index">3</span>创意约束</strong>
               </div>
-              <div class="field full">
-                <label for="avoid">不要出现</label>
-                <textarea id="avoid" class="compact-textarea" placeholder="例如：不要血腥、不要擦边、不要过度像真实游戏。"></textarea>
-              </div>
-              <div class="field full">
-                <label for="inputSelect">产品资料</label>
-                <select id="inputSelect"></select>
-                <p class="hint">产品资料用于补充背景；上方甲方 brief 会作为最高优先级输入。</p>
-              </div>
-              <div class="field full">
-                <label for="creativeDirection">补充创意方向</label>
-                <textarea id="creativeDirection" placeholder="例如：更像命理测评，少做擦除和翻牌，多做 6 题选择；整体更高级。"></textarea>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="mustInclude">必须体现</label>
+                  <textarea id="mustInclude" class="compact-textarea" placeholder="例如：突出 30 秒内出结果；保留东方玄学感；要有强 CTA。"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="avoid">不要出现</label>
+                  <textarea id="avoid" class="compact-textarea" placeholder="例如：不要血腥、不要擦边、不要过度像真实游戏。"></textarea>
+                </div>
+                <div class="field full">
+                  <label for="creativeDirection">补充创意方向</label>
+                  <textarea id="creativeDirection" placeholder="例如：做 30 秒收纳拖拽，目标用户是轻度休闲女性；整体更高级。"></textarea>
+                  <div id="selectedCreativeHint" class="creative-selection"></div>
+                </div>
               </div>
             </div>
             <input id="proposalId" type="hidden" value="P001">
@@ -819,30 +1359,38 @@ details.advanced summary{
               <summary>生成选项</summary>
               <div class="advanced-body">
                 <div class="field">
-                  <label for="providerSelect">文本模型</label>
+                  <label for="providerSelect">生成服务</label>
                   <select id="providerSelect"></select>
-                  <p class="hint">这里只显示已经接入并可运行的模型。</p>
+                  <p class="hint">选择本次生成使用的服务。</p>
                 </div>
-                <label class="toggle"><input type="checkbox" id="fullUseFixtures" checked><span>快速生成页面文案（省费用，适合预览流程）</span></label>
+                <label class="toggle"><input type="checkbox" id="fullUseFixtures" checked><span>优先生成稳定预览稿</span></label>
               </div>
             </details>
             <div class="form-actions">
-              <button class="primary primary-cta" id="runFullBtn">生成试玩广告</button>
-              <span>填写完成后从这里开始生成，右侧会自动展示客户预览页。</span>
+              <button class="primary primary-cta" id="runFullBtn">生成新试玩</button>
+              <span>生成创意方案、试玩脚本、素材清单和客户预览页。</span>
             </div>
             <div class="section-divider"></div>
-            <div class="field">
-              <label for="configSelect">继续历史项目</label>
-              <select id="configSelect"></select>
-              <p class="hint">快速打开已生成的试玩页面，不必重新跑创意。</p>
-            </div>
-            <details class="advanced">
-              <summary>打开选项</summary>
-              <div class="advanced-body">
-                <label class="toggle"><input type="checkbox" id="existingUseFixtures" checked><span>快速生成页面文案（省费用，适合预览流程）</span></label>
+            <div class="resume-panel">
+              <div class="resume-panel-title">
+                <div>
+                  <strong>继续已有项目</strong>
+                  <span>打开已生成项目，查看预览页面和交付文件。</span>
+                </div>
+                <em>历史项目</em>
               </div>
-            </details>
-            <button class="ghost" id="buildExistingBtn">打开上次项目</button>
+              <div class="field">
+                <label for="configSelect">选择历史项目</label>
+                <select id="configSelect"></select>
+              </div>
+              <details class="advanced">
+                <summary>打开选项</summary>
+                <div class="advanced-body">
+                  <label class="toggle"><input type="checkbox" id="existingUseFixtures" checked><span>优先打开稳定预览稿</span></label>
+                </div>
+              </details>
+              <button class="ghost" id="buildExistingBtn">打开已有项目</button>
+            </div>
           </div>
         </section>
 
@@ -852,7 +1400,7 @@ details.advanced summary{
             <button id="openPreviewBtn" disabled>新窗口演示</button>
           </div>
           <div class="preview-shell">
-            <div id="previewEmpty" class="empty-preview"><span>生成完成后，这里会展示完整试玩页面。你可以直接把这一屏拿给策划或甲方过第一轮创意方向。</span></div>
+            <div id="previewEmpty" class="empty-preview"><span>完成生成后可查看试玩广告预览页。</span></div>
             <iframe id="previewFrame" class="preview-frame" style="display:none"></iframe>
           </div>
         </section>
@@ -865,8 +1413,8 @@ details.advanced summary{
           <div class="card-body">
             <div id="costBanner" class="cost-banner"></div>
             <div class="status-card">
-              <strong id="statusTitle">准备生成试玩广告</strong>
-              <p id="status">填写项目 brief 后，点击“生成试玩广告”。完成后右侧会直接出现可给客户看的试玩页面。</p>
+              <strong id="statusTitle">准备生成</strong>
+              <p id="status">填写项目资料并选择试玩形式后，即可生成预览方案。</p>
             </div>
             <div class="steps">
               <div class="step" data-step="idea"><strong>创意方向</strong><span>待生成</span></div>
@@ -886,19 +1434,19 @@ details.advanced summary{
         <div class="page-head">
           <div class="page-title">
             <h1>项目简报</h1>
-            <p>集中说明甲方 brief 的录入规则，后续可扩展为上传客户文档和自动解析入口。</p>
+            <p>管理客户项目资料，为试玩广告生成提供基础信息。</p>
           </div>
           <button class="primary" type="button" data-jump="generate">去填写并生成</button>
         </div>
         <div class="module-grid">
-          <div class="module-card"><h3>甲方信息</h3><p>项目名称、产品品类、目标用户和买量目标会作为创意生成的最高优先级约束。</p></div>
-          <div class="module-card"><h3>投放约束</h3><p>投放平台、必须体现和不要出现，用来减少不符合平台或客户预期的创意。</p></div>
-          <div class="module-card"><h3>产品资料</h3><p>当前读取 `inputs/*.yaml`，用于补充基础品类、风格、包体预算等背景信息。</p></div>
+          <div class="module-card"><h3>甲方信息</h3><p>记录项目名称、产品品类、目标用户和买量目标。</p></div>
+          <div class="module-card"><h3>投放要求</h3><p>沉淀投放平台、必须呈现内容和规避内容。</p></div>
+          <div class="module-card"><h3>试玩形式</h3><p>选择拖拽整理、测评、3D 农场或策略情绪等互动形式。</p></div>
         </div>
         <section class="card">
-          <div class="card-head"><h2>简报填写入口</h2><span class="status-mark">Brief</span></div>
+          <div class="card-head"><h2>项目资料入口</h2><span class="status-mark">资料</span></div>
           <div class="card-body">
-            <p class="hint">为了避免同一份 brief 在多个页面重复编辑，正式填写入口仍在“试玩生成”页左侧表单。这里承担项目简报说明和后续上传入口的位置。</p>
+            <p class="hint">项目资料与生成入口合并在“试玩生成”页面，便于填写后立即生成预览方案。</p>
             <button class="primary" type="button" data-jump="generate">打开项目简报表单</button>
           </div>
         </section>
@@ -908,7 +1456,7 @@ details.advanced summary{
         <div class="page-head">
           <div class="page-title">
             <h1>创意方案</h1>
-            <p>生成完成后，这里汇总创意方向、试玩脚本和可查看的方案文件。</p>
+            <p>查看已生成的创意方向、试玩脚本和方案文件。</p>
           </div>
           <button type="button" data-jump="generate">返回生成</button>
         </div>
@@ -916,7 +1464,7 @@ details.advanced summary{
           <div class="card-head"><h2>当前交付物</h2><span class="status-mark">Proposal</span></div>
           <div class="card-body">
             <div id="proposalMirror" class="deliveries"></div>
-            <p class="hint">暂无内容时，请先在“试玩生成”页完成一次生成。生成后本页会同步展示可查看文件。</p>
+            <p class="hint">暂无内容时，可先创建一个新的试玩广告项目。</p>
           </div>
         </section>
       </section>
@@ -925,7 +1473,7 @@ details.advanced summary{
         <div class="page-head">
           <div class="page-title">
             <h1>历史项目</h1>
-            <p>快速打开已经生成过的 playable 配置，不必重新跑创意。</p>
+            <p>打开已生成项目，复看预览页面和交付文件。</p>
           </div>
           <button id="historyRefreshBtn" type="button">刷新历史</button>
         </div>
@@ -935,25 +1483,40 @@ details.advanced summary{
       <section class="view" id="view-assets">
         <div class="page-head">
           <div class="page-title">
-            <h1>资产验收</h1>
-            <p>查看本次试玩页面用到的美术、3D 模型和占位素材，方便判断哪些需要替换成正式资产。</p>
+            <h1>资产库</h1>
+            <p>归档跨项目可复用的美术、音频、动效和 3D 模型资产。</p>
           </div>
-          <button type="button" data-jump="history">查看历史项目</button>
+          <button id="assetLibraryRefreshBtn" type="button">刷新资产库</button>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span>资产总量</span><strong id="assetMetricTotal">--</strong></div>
+          <div class="metric"><span>可复用资产</span><strong id="assetMetricReusable">--</strong></div>
+          <div class="metric"><span>可预览资产</span><strong id="assetMetricPreviewable">--</strong></div>
+          <div class="metric"><span>项目来源</span><strong id="assetMetricProjects">--</strong></div>
         </div>
         <section class="card">
-          <div class="card-head"><h2>当前项目资产</h2><span class="status-mark">Assets</span></div>
+          <div class="card-head"><h2>资产列表</h2><span class="status-mark">Assets</span></div>
           <div class="card-body">
-            <div class="asset-toolbar">
+            <div class="asset-toolbar library-toolbar">
               <div class="field">
-                <label for="assetProjectSelect">选择要验收的项目</label>
-                <select id="assetProjectSelect"></select>
+                <label for="assetLibrarySearchInput">搜索资产</label>
+                <input id="assetLibrarySearchInput" type="search" placeholder="资产名称、项目、用途">
               </div>
-              <button id="assetRefreshBtn" type="button">刷新资产</button>
-              <button id="assetReportBtn" type="button">生成验收清单</button>
-              <button class="primary" id="assetOpenProjectBtn" type="button">打开并预览</button>
+              <div class="field">
+                <label for="assetLibraryTypeFilter">资产类型</label>
+                <select id="assetLibraryTypeFilter"></select>
+              </div>
+              <div class="field">
+                <label for="assetLibraryStatusFilter">交付状态</label>
+                <select id="assetLibraryStatusFilter"></select>
+              </div>
+              <div class="field">
+                <label for="assetLibraryProjectFilter">项目来源</label>
+                <select id="assetLibraryProjectFilter"></select>
+              </div>
             </div>
-            <div id="assetSummary" class="asset-summary"></div>
-            <div id="assetMirror" class="asset-board"></div>
+            <div class="creative-filter-note" id="assetLibraryFilterNote">资产库会自动汇总历史项目中的素材，后续可用于新项目复用。</div>
+            <div id="assetLibraryList" class="asset-library-grid"></div>
           </div>
         </section>
       </section>
@@ -968,9 +1531,9 @@ details.advanced summary{
         </div>
         <div class="metrics">
           <div class="metric"><span>玩法创意</span><strong id="metricIdeas">--</strong></div>
-          <div class="metric"><span>高点击创意</span><strong id="metricTopIdea">--</strong></div>
+          <div class="metric"><span>高参考创意</span><strong id="metricTopIdea">--</strong></div>
           <div class="metric"><span>主要人群</span><strong id="metricTopUser">--</strong></div>
-          <div class="metric"><span>数据状态</span><strong>本地</strong></div>
+          <div class="metric"><span>数据口径</span><strong id="metricDataSource">样例参考</strong></div>
         </div>
         <div class="creative-filter-panel">
           <div class="creative-filter-grid">
@@ -994,9 +1557,20 @@ details.advanced summary{
               <label for="creativePlatformFilter">广告平台</label>
               <select id="creativePlatformFilter"></select>
             </div>
+            <div class="field">
+              <label for="creativeSortSelect">排序规则</label>
+              <select id="creativeSortSelect">
+                <option value="ctr_desc">参考指数高到低</option>
+                <option value="cvr_desc">转化参考高到低</option>
+                <option value="rpg_first">RPG / 策略优先</option>
+                <option value="status_trending">上升创意优先</option>
+                <option value="name_asc">名称 A-Z</option>
+              </select>
+            </div>
             <button id="creativeResetBtn" type="button">重置筛选</button>
           </div>
           <div class="creative-filter-note" id="creativeFilterNote">可按用户类型、游戏品类、创意类型和广告平台筛选玩法创意。</div>
+          <div class="creative-selection" id="creativeSelectedPanel"></div>
         </div>
         <section class="card">
           <div class="card-head"><h2>玩法创意库</h2><span class="status-mark">Creative</span></div>
@@ -1004,7 +1578,7 @@ details.advanced summary{
             <div class="library-grid" id="creativeLibraryList">
               <div class="idea-card">
                 <h3>正在加载</h3>
-                <p>这里会展示玩法创意、适配目标用户和历史表现，用来辅助策划选择方向。</p>
+                <p>玩法创意、适配目标用户和历史表现将在此展示。</p>
               </div>
             </div>
           </div>
@@ -1014,29 +1588,42 @@ details.advanced summary{
       <section class="view" id="view-templates">
         <div class="page-head">
           <div class="page-title">
-            <h1>模板中心</h1>
-            <p>查看当前已经落地、可稳定生成 playable 的互动模板。</p>
+            <h1>试玩形式</h1>
+            <p>查看当前可选的试玩广告互动形式。</p>
           </div>
         </div>
         <div class="module-grid">
-          <div class="module-card"><h3>TPL_DRAG</h3><p><strong>已可用</strong><br>拖拽归位、救援、分类整理等泛用互动。</p></div>
-          <div class="module-card"><h3>TPL_QUIZ_HTML</h3><p><strong>已可用</strong><br>命理、MBTI、星座、人格测试等多题测评。</p></div>
-          <div class="module-card"><h3>TPL_3D_ISO_FARM</h3><p><strong>实验可用</strong><br>等距农场、小动物收集、机器加工类 3D playable 壳。</p></div>
-          <div class="module-card"><h3>后续模板</h3><p>点击、滑动、绘制、选择等模板仍在路线图中；工作台会自动兜底到已实现模板。</p></div>
+          <div class="module-card"><h3>拖拽整理</h3><p><strong>可用</strong><br>适合归位、救援、分类整理等互动。</p></div>
+          <div class="module-card"><h3>多题测评</h3><p><strong>可用</strong><br>适合命理、MBTI、星座、人格测试等结果型互动。</p></div>
+          <div class="module-card"><h3>低模 3D 农场</h3><p><strong>可用</strong><br>适合小动物收集、机器加工和经营成长类互动。</p></div>
+          <div class="module-card"><h3>更多形式</h3><p>点击、滑动、绘制、选择等互动形式将持续补充。</p></div>
         </div>
       </section>
 
       <section class="view" id="view-models">
         <div class="page-head">
           <div class="page-title">
-            <h1>模型设置</h1>
-            <p>查看当前工作台可用的文本模型。生成页会使用这里已接入且可运行的模型。</p>
+            <h1>生成服务</h1>
+            <p>查看当前可用于内容生成的服务配置。</p>
           </div>
         </div>
         <div class="simple-list" id="modelList"></div>
       </section>
     </div>
   </main>
+</div>
+
+<div class="detail-overlay" id="creativeDetailOverlay" aria-hidden="true">
+  <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="creativeDetailTitle">
+    <div class="detail-head">
+      <div>
+        <h2 id="creativeDetailTitle">创意详情</h2>
+        <p id="creativeDetailSubtitle">玩法结构、界面规则与美术资源拆解。</p>
+      </div>
+      <button type="button" data-close-creative-detail>关闭</button>
+    </div>
+    <div class="detail-body" id="creativeDetailBody"></div>
+  </section>
 </div>
 
 <script>
@@ -1046,7 +1633,62 @@ let latestState = {inputs: [], configs: [], providers: []};
 let latestDeliveriesHtml = '';
 let latestAssetsHtml = '';
 let latestCreativeLibrary = {summary: {}, ideas: []};
+let latestAssetLibrary = {summary: {}, items: [], projects: []};
+let selectedCreativeIdeaId = '';
 let currentAssetConfigPath = '';
+const TEMPLATE_PRESETS = [
+  {
+    id: 'drag_sort',
+    title: '拖拽整理 · 休闲解压',
+    inputFile: 'example_casual_sort.yaml',
+    badge: '推荐',
+    summary: '适合收纳、修复、分类、归位、清洁治愈类买量试玩。',
+    shortSummary: '收纳、修复、分类、归位',
+    userShort: '女性为主 · 解压放松',
+    platformShort: 'TikTok / Reels / Shorts',
+    detail: '拖拽物品到正确位置，制造轻微错误反馈，最后给出完成反馈。',
+  },
+  {
+    id: 'farm_3d',
+    title: '低模 3D 农场 · 经营收集',
+    inputFile: 'example_farm_3d.yaml',
+    badge: '3D',
+    summary: '适合 Township 类小动物、机器、围栏、地块、资源收集广告。',
+    shortSummary: '低模农场、收集、加工',
+    userShort: '经营成长用户',
+    platformShort: 'Facebook / TikTok',
+    detail: '等距低模场景、动物与机器资产、收集成长反馈。',
+  },
+  {
+    id: 'quiz',
+    title: '多题测评 · 结果分享',
+    inputFile: 'example_quiz.yaml',
+    badge: '测评',
+    summary: '适合命理、MBTI、星座、人格测试、恋爱测试等多题结果型试玩。',
+    shortSummary: '多题选择、结果分享',
+    userShort: '泛娱乐兴趣用户',
+    platformShort: 'TikTok / 小红书 / Reels',
+    detail: '3-6 道选择题、标签计分、结果页和截图分享 CTA。',
+  },
+  {
+    id: 'slg_emotion',
+    title: '策略情绪 · 决策翻盘',
+    inputFile: 'example_slg.yaml',
+    badge: 'SLG',
+    summary: '适合 SLG、策略、经营成长类项目，但广告玩法不必复刻真实游戏。',
+    shortSummary: '决策、翻盘、资源调度',
+    userShort: '策略/成长用户',
+    platformShort: 'YouTube / Facebook',
+    detail: '压迫感、决策感、翻盘感，可用救援、修复、排序、资源调度承载。',
+  },
+];
+const CREATIVE_STATUS_LABELS = {
+  stable: '稳定',
+  trending: '上升',
+  emerging: '观察',
+  saturated: '饱和',
+  unknown: '待确认',
+};
 const API_BASE = (window.location.origin && /^https?:/i.test(window.location.origin))
   ? window.location.origin
   : 'http://127.0.0.1:8765';
@@ -1056,10 +1698,10 @@ const VIEW_TITLES = {
   brief: '项目简报',
   proposals: '创意方案',
   history: '历史项目',
-  assets: '资产验收',
+  assets: '资产库',
   creative: '创意管理',
-  templates: '模板中心',
-  models: '模型设置',
+  templates: '试玩形式',
+  models: '服务设置',
 };
 
 function escapeHtml(value) {
@@ -1129,7 +1771,7 @@ function renderCostBanner(sessionCost) {
     el.innerHTML = `<strong>${sessionCost.warning}</strong><br>本次会话累计 $${total} / 预算 $${budget}。`;
   } else {
     el.className = 'cost-banner active';
-    el.innerHTML = `本次会话模型开销 <strong>$${total}</strong> / 预算 $${budget}`;
+    el.innerHTML = `本次生成费用 <strong>$${total}</strong> / 预算 $${budget}`;
   }
 }
 
@@ -1188,6 +1830,7 @@ async function pollJob(jobId) {
 }
 
 function fillSelect(el, items, emptyText, formatter=(item) => item.label || item.path) {
+  if (!el) return;
   el.innerHTML = '';
   if (!items.length) {
     const opt = document.createElement('option');
@@ -1210,15 +1853,107 @@ function providerLabel(item) {
   return labels[name] || name;
 }
 
-function productLabel(item) {
+function assetProviderLabel(item) {
   const name = item.label || item.path;
-  const labels = {
-    'example_quiz.yaml': '命理测评示例',
-    'example_quiz_assets.yaml': '命理测评示例（含素材）',
-    'example_slg.yaml': '策略游戏示例',
-    'example_slg_legacy.yaml': '策略游戏旧版示例',
-  };
-  return labels[name] || name.replace(/\.ya?ml$/i, '');
+  const labels = {local_mock: '系统生成', image_2d_http: '2D 图像生成服务'};
+  return labels[name] || name;
+}
+
+function productLabel(item) {
+  const name = item.label || item.file_name || item.path;
+  const category = item.category ? ` · ${item.category}` : '';
+  const assets = item.has_assets_library ? ' · 含素材库' : '';
+  return `${name}${category}${assets}`;
+}
+
+function inputByFileName(fileName) {
+  return (latestState.inputs || []).find(item => item.file_name === fileName || (item.path || '').endsWith('/' + fileName)) || null;
+}
+
+function selectedTemplatePreset() {
+  const value = $('templatePresetSelect')?.value || TEMPLATE_PRESETS[0].id;
+  const idea = (latestCreativeLibrary.ideas || []).find(item => item.id === value);
+  if (idea) {
+    const presetId = creativeTemplatePresetId(idea);
+    const base = TEMPLATE_PRESETS.find(item => item.id === presetId) || TEMPLATE_PRESETS[0];
+    return {
+      ...base,
+      id: idea.id,
+      title: idea.name,
+      badge: idea.creative_type || base.badge,
+      summary: idea.emotional_hook || idea.mechanic || base.summary,
+      shortSummary: idea.creative_type || base.shortSummary,
+      userShort: (idea.target_users || []).slice(0, 2).join(' · ') || base.userShort,
+      platformShort: (idea.best_platforms || []).slice(0, 3).join(' / ') || base.platformShort,
+      detail: idea.mechanic || base.detail,
+      inputFile: base.inputFile,
+      ideaId: idea.id,
+    };
+  }
+  return TEMPLATE_PRESETS.find(item => item.id === value) || TEMPLATE_PRESETS[0];
+}
+
+function fillTemplatePresetSelect() {
+  const el = $('templatePresetSelect');
+  if (!el) return;
+  const current = el.value || TEMPLATE_PRESETS[0].id;
+  const ideas = latestCreativeLibrary.ideas || [];
+  if (ideas.length) {
+    el.innerHTML = ideas.map(item => (
+      `<option value="${escapeHtml(item.id)}">${escapeHtml(item.name)} · ${escapeHtml(item.creative_type || '玩法创意')}</option>`
+    )).join('');
+    el.value = ideas.some(item => item.id === current) ? current : ideas[0].id;
+    return;
+  }
+  el.innerHTML = TEMPLATE_PRESETS.map(item => (
+    `<option value="${escapeHtml(item.id)}">${escapeHtml(item.title)}</option>`
+  )).join('');
+  el.value = TEMPLATE_PRESETS.some(item => item.id === current) ? current : TEMPLATE_PRESETS[0].id;
+}
+
+function applyTemplatePreset() {
+  const preset = selectedTemplatePreset();
+  const inputItem = inputByFileName(preset.inputFile);
+  if (inputItem && $('inputSelect')) {
+    $('inputSelect').value = inputItem.path;
+  }
+  if (preset.ideaId) {
+    selectedCreativeIdeaId = preset.ideaId;
+    const idea = selectedCreativeIdea();
+    if (idea && !$('creativeDirection').value.trim()) {
+      $('creativeDirection').value = creativeDirectionTextFromIdea(idea);
+    }
+    renderSelectedCreativePanels();
+  } else if (selectedCreativeIdeaId) {
+    selectedCreativeIdeaId = '';
+    renderSelectedCreativePanels();
+  }
+  renderTemplateInsight();
+}
+
+function renderTemplateInsight() {
+  const el = $('templateInsight');
+  if (!el) return;
+  const preset = selectedTemplatePreset();
+  const item = inputByFileName(preset.inputFile);
+  if (!item) {
+    el.innerHTML = `<div class="input-insight-title"><strong>${escapeHtml(preset.title)}</strong><span>底稿缺失</span></div>
+      <p class="input-insight-note">该试玩形式暂不可用，请刷新列表后重试。</p>`;
+    return;
+  }
+  const fields = [
+    ['适用场景', preset.shortSummary || preset.summary],
+    ['默认品类', item.category || '未声明'],
+    ['参考用户', preset.userShort || item.audience || '未声明'],
+    ['投放平台', preset.platformShort || item.platforms || '未声明'],
+  ];
+  el.innerHTML = `<div class="input-insight-title">
+    <strong>${escapeHtml(preset.title)}</strong>
+    <span>${escapeHtml(preset.badge)}</span>
+  </div>
+  <div class="input-insight-grid">
+    ${fields.map(([label, value]) => `<div class="input-insight-item"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}
+  </div>`;
 }
 
 function projectLabel(item) {
@@ -1234,18 +1969,33 @@ function projectLabel(item) {
 async function refreshState() {
   const data = await api('/api/state');
   latestState = data;
-  fillSelect($('inputSelect'), data.inputs, '未找到产品资料', productLabel);
+  fillSelect($('inputSelect'), data.inputs, '未找到试玩形式', productLabel);
+  fillTemplatePresetSelect();
   fillSelect($('configSelect'), data.configs, '暂无历史项目', projectLabel);
   fillSelect($('assetProjectSelect'), data.configs, '暂无可验收项目', projectLabel);
-  fillSelect($('providerSelect'), data.providers, '未找到模型', providerLabel);
+  fillSelect($('providerSelect'), data.providers, '未找到服务', providerLabel);
+  fillSelect($('assetProviderSelect'), data.asset_providers || [], '暂无生成方式', assetProviderLabel);
   if (data.default_provider) $('providerSelect').value = data.default_provider;
-  $('metricInputs').textContent = data.inputs.length;
+  if (data.default_asset_provider && $('assetProviderSelect')) $('assetProviderSelect').value = data.default_asset_provider;
+  $('metricInputs').textContent = TEMPLATE_PRESETS.length;
   $('metricConfigs').textContent = data.configs.length;
   $('metricProviders').textContent = data.providers.length;
   $('runFullBtn').disabled = !data.inputs.length;
   $('buildExistingBtn').disabled = !data.configs.length;
+  applyTemplatePreset();
   renderHistoryList(data.configs || []);
   renderModelList(data.providers || [], data.default_provider || '');
+}
+
+function refreshTemplateOptionsFromCreativeLibrary() {
+  const current = $('templatePresetSelect')?.value || '';
+  fillTemplatePresetSelect();
+  if (current && $('templatePresetSelect')) {
+    const exists = (latestCreativeLibrary.ideas || []).some(item => item.id === current);
+    if (exists) $('templatePresetSelect').value = current;
+  }
+  applyTemplatePreset();
+  $('metricInputs').textContent = (latestCreativeLibrary.ideas || []).length || TEMPLATE_PRESETS.length;
 }
 
 function uniqueSorted(values) {
@@ -1275,6 +2025,7 @@ function getCreativeFilters() {
     category: $('creativeCategoryFilter')?.value || '',
     type: $('creativeTypeFilter')?.value || '',
     platform: $('creativePlatformFilter')?.value || '',
+    sort: $('creativeSortSelect')?.value || 'ctr_desc',
   };
 }
 
@@ -1299,6 +2050,178 @@ function ideaMatchesFilters(idea, filters) {
   return true;
 }
 
+function ideaStrategyScore(idea) {
+  const text = [
+    idea.name,
+    idea.creative_type,
+    idea.mechanic,
+    ...(idea.suited_categories || []),
+    ...(idea.target_users || []),
+  ].join(' ');
+  let score = 0;
+  if (/RPG|战力|装备|Boss|冒险/.test(text)) score += 3;
+  if (/策略|经营|SLG|资源|商路|扩张|基地/.test(text)) score += 2;
+  return score;
+}
+
+function sortCreativeIdeas(ideas, sortKey) {
+  const list = [...ideas];
+  const statusRank = {trending: 4, emerging: 3, stable: 2, saturated: 1};
+  return list.sort((a, b) => {
+    const ap = a.performance || {};
+    const bp = b.performance || {};
+    if (sortKey === 'cvr_desc') return (bp.cvr_index || 0) - (ap.cvr_index || 0);
+    if (sortKey === 'rpg_first') {
+      const diff = ideaStrategyScore(b) - ideaStrategyScore(a);
+      return diff || (bp.ctr_index || 0) - (ap.ctr_index || 0);
+    }
+    if (sortKey === 'status_trending') {
+      const diff = (statusRank[bp.status] || 0) - (statusRank[ap.status] || 0);
+      return diff || (bp.ctr_index || 0) - (ap.ctr_index || 0);
+    }
+    if (sortKey === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN');
+    return (bp.ctr_index || 0) - (ap.ctr_index || 0);
+  });
+}
+
+function creativeSortLabel(sortKey) {
+  return {
+    ctr_desc: '参考指数高到低',
+    cvr_desc: '转化参考高到低',
+    rpg_first: 'RPG / 策略优先',
+    status_trending: '上升创意优先',
+    name_asc: '名称 A-Z',
+  }[sortKey] || '参考指数高到低';
+}
+
+function creativeTemplatePresetId(idea) {
+  const text = [
+    idea.creative_type,
+    idea.name,
+    idea.mechanic,
+    ...(idea.suited_categories || []),
+  ].join(' ');
+  if (/测评|MBTI|命理|星座|塔罗|人格/.test(text)) return 'quiz';
+  if (/3D|农场|经营|收集|机器|围栏|低模/.test(text)) return 'farm_3d';
+  if (/SLG|策略|成长|升级|战力|逆袭|RPG|装备|Boss|经营/.test(text)) return 'slg_emotion';
+  return 'drag_sort';
+}
+
+function creativeDirectionTextFromIdea(idea) {
+  const perf = idea.performance || {};
+  const parts = [
+    `采用创意库玩法：${idea.name}`,
+    idea.creative_type ? `创意类型：${idea.creative_type}` : '',
+    idea.mechanic ? `玩法机制：${idea.mechanic}` : '',
+    idea.emotional_hook ? `情绪钩子：${idea.emotional_hook}` : '',
+    (idea.target_users || []).length ? `适配用户：${idea.target_users.join('、')}` : '',
+    (idea.suited_categories || []).length ? `适配品类：${idea.suited_categories.join('、')}` : '',
+    (idea.best_platforms || []).length ? `适配平台：${idea.best_platforms.join('、')}` : '',
+    (idea.creative_signals || []).length ? `执行要点：${idea.creative_signals.join('；')}` : '',
+    (idea.risks || []).length ? `规避风险：${idea.risks.join('；')}` : '',
+    perf.note ? `参考表现备注：参考指数 ${perf.ctr_index || '--'}，${perf.note}` : '',
+  ].filter(Boolean);
+  return parts.join('\n');
+}
+
+function selectedCreativeIdea() {
+  return (latestCreativeLibrary.ideas || []).find(idea => idea.id === selectedCreativeIdeaId) || null;
+}
+
+function renderSelectedCreativePanels() {
+  const idea = selectedCreativeIdea();
+  const html = idea
+    ? `<div><strong>已选择：${escapeHtml(idea.name)}</strong><span>${escapeHtml(idea.creative_type || '玩法创意')} · 参考指数 ${escapeHtml(idea.performance?.ctr_index || '--')} · ${escapeHtml(idea.performance?.data_source_label || '样例参考')}</span></div><button type="button" data-clear-creative>取消选择</button>`
+    : '';
+  ['creativeSelectedPanel', 'selectedCreativeHint'].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    el.classList.toggle('active', Boolean(idea));
+    el.innerHTML = html;
+  });
+}
+
+function assetRowsHtml(assets) {
+  const rows = assets || [];
+  if (!rows.length) {
+    return '<p>暂无美术资源拆解。</p>';
+  }
+  return `<div class="asset-table">
+    <div class="asset-row head"><span>模块</span><span>资源</span><span>数量</span><span>说明</span></div>
+    ${rows.map(asset => `<div class="asset-row">
+      <span>${escapeHtml(asset.module || '-')}</span>
+      <span>${escapeHtml(asset.asset_type || '-')}</span>
+      <span>${escapeHtml(asset.quantity || '-')}</span>
+      <span>${escapeHtml(asset.notes || '-')}</span>
+    </div>`).join('')}
+  </div>`;
+}
+
+function detailListHtml(items) {
+  const list = (items || []).filter(Boolean);
+  if (!list.length) return '<p>暂无补充说明。</p>';
+  return `<ol class="detail-list">${list.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ol>`;
+}
+
+function openCreativeDetail(ideaId) {
+  const idea = (latestCreativeLibrary.ideas || []).find(item => item.id === ideaId);
+  if (!idea) return;
+  const detail = idea.detail || {};
+  const perf = idea.performance || {};
+  $('creativeDetailTitle').textContent = idea.name || '创意详情';
+  $('creativeDetailSubtitle').textContent = `${idea.creative_type || '玩法创意'} · ${detail.production_format || '制作形式待定'} · 参考指数 ${perf.ctr_index || '--'} / 转化参考 ${perf.cvr_index || '--'}`;
+  $('creativeDetailBody').innerHTML = `<div class="detail-grid">
+    <div class="detail-section">
+      <h3>玩法简介</h3>
+      <p>${escapeHtml(detail.gameplay_intro || idea.mechanic || idea.emotional_hook || '暂无玩法简介。')}</p>
+    </div>
+    <div class="detail-section">
+      <h3>玩法参考（样例）</h3>
+      ${detailListHtml(detail.gameplay_reference || [])}
+    </div>
+    <div class="detail-section">
+      <h3>规则简介</h3>
+      ${detailListHtml(detail.rule_points || [])}
+    </div>
+    <div class="detail-section">
+      <h3>界面详解</h3>
+      ${detailListHtml(detail.interface_details || [])}
+    </div>
+    <div class="detail-section" style="grid-column:1/-1">
+      <h3>美术资源拆解</h3>
+      ${assetRowsHtml(detail.art_assets || [])}
+    </div>
+  </div>`;
+  $('creativeDetailOverlay').classList.add('active');
+  $('creativeDetailOverlay').setAttribute('aria-hidden', 'false');
+}
+
+function closeCreativeDetail() {
+  $('creativeDetailOverlay').classList.remove('active');
+  $('creativeDetailOverlay').setAttribute('aria-hidden', 'true');
+}
+
+function applyCreativeIdeaToGenerate(ideaId) {
+  const idea = (latestCreativeLibrary.ideas || []).find(item => item.id === ideaId);
+  if (!idea) return;
+  selectedCreativeIdeaId = idea.id;
+  if ($('templatePresetSelect')) {
+    $('templatePresetSelect').value = idea.id;
+    applyTemplatePreset();
+  }
+  $('creativeDirection').value = creativeDirectionTextFromIdea(idea);
+  renderSelectedCreativePanels();
+  applyCreativeFilters();
+  switchView('generate');
+  setStatus('已应用创意', `已将“${idea.name}”带入本次试玩生成。`);
+}
+
+function clearSelectedCreative() {
+  selectedCreativeIdeaId = '';
+  renderSelectedCreativePanels();
+  applyCreativeFilters();
+}
+
 function renderCreativeCards(ideas) {
   if (!ideas.length) {
     $('creativeLibraryList').innerHTML = '<div class="idea-empty"><strong>没有匹配的创意</strong><p>可以减少筛选条件，或在创意库里补充新的玩法创意。</p></div>';
@@ -1307,21 +2230,34 @@ function renderCreativeCards(ideas) {
   $('creativeLibraryList').innerHTML = ideas.map((idea) => {
     const perf = idea.performance || {};
     const users = (idea.target_users || []).slice(0, 2).map(user => `<span>${escapeHtml(user)}</span>`).join('');
-    const categories = (idea.suited_categories || []).slice(0, 2).map(item => `<span>${escapeHtml(item)}</span>`).join('');
+    const categories = (idea.suited_categories || []).slice(0, 3).map(item => `<span>${escapeHtml(item)}</span>`).join('');
     const platforms = (idea.best_platforms || []).slice(0, 3).map(item => `<span>${escapeHtml(item)}</span>`).join('');
     const note = perf.note || idea.emotional_hook || '暂无历史备注。';
-    return `<article class="idea-card">
-      <header>
-        <h3>${escapeHtml(idea.name)}</h3>
-        <span class="idea-type">${escapeHtml(idea.creative_type || '未分类')}</span>
-      </header>
-      <p>${escapeHtml(idea.emotional_hook || idea.mechanic || '玩法机制待补充。')}</p>
-      <div class="idea-meta">${users}${categories}</div>
-      <div class="idea-platforms">${platforms}</div>
-      <p>${escapeHtml(note)}</p>
-      <div class="idea-score">
-        <strong>${escapeHtml(perf.ctr_index || '--')}</strong>
-        <span>点击指数<br>${escapeHtml(perf.status || 'unknown')}</span>
+    const isSelected = idea.id === selectedCreativeIdeaId;
+    const sourceLabel = perf.data_source_label || '样例参考';
+    const statusLabel = CREATIVE_STATUS_LABELS[perf.status] || perf.status || '待确认';
+    return `<article class="idea-card ${isSelected ? 'selected' : ''}" data-open-creative-detail="${escapeHtml(idea.id)}" title="点击查看创意详情">
+      <div class="idea-main">
+        <header>
+          <h3>${escapeHtml(idea.name)}</h3>
+          <span class="idea-type">${escapeHtml(idea.creative_type || '未分类')}</span>
+        </header>
+        <p class="idea-desc">${escapeHtml(idea.emotional_hook || idea.mechanic || '玩法机制待补充。')}</p>
+        <div class="idea-block"><span class="idea-block-label">目标用户</span><div class="idea-meta">${users}</div></div>
+        <div class="idea-block"><span class="idea-block-label">适用品类</span><div class="idea-meta">${categories}</div></div>
+        <div class="idea-block"><span class="idea-block-label">投放平台</span><div class="idea-platforms">${platforms}</div></div>
+        <p class="idea-note">${escapeHtml(note)}</p>
+      </div>
+      <div class="idea-side">
+        <div class="idea-data">
+          <div class="idea-data-item score"><span>参考指数</span><strong>${escapeHtml(perf.ctr_index || '--')}</strong></div>
+          <div class="idea-data-item"><span>转化参考</span><strong>${escapeHtml(perf.cvr_index || '--')}</strong></div>
+          <div class="idea-data-item"><span>状态</span><strong>${escapeHtml(statusLabel)}</strong></div>
+          <div class="idea-data-item"><span>${escapeHtml(sourceLabel)}</span><strong title="${escapeHtml(perf.sample_size || '样本待补充')}">${escapeHtml(perf.sample_size || '样本待补充')}</strong></div>
+        </div>
+        <div class="idea-actions">
+          <button class="${isSelected ? '' : 'primary'}" type="button" data-apply-creative="${escapeHtml(idea.id)}">${isSelected ? '已应用' : '用于生成'}</button>
+        </div>
       </div>
     </article>`;
   }).join('');
@@ -1330,13 +2266,15 @@ function renderCreativeCards(ideas) {
 function applyCreativeFilters() {
   const ideas = latestCreativeLibrary.ideas || [];
   const filters = getCreativeFilters();
-  const filtered = ideas.filter(idea => ideaMatchesFilters(idea, filters));
+  const filtered = sortCreativeIdeas(ideas.filter(idea => ideaMatchesFilters(idea, filters)), filters.sort);
   const top = filtered[0];
   const topUser = uniqueSorted(filtered.flatMap(idea => idea.target_users || []))[0] || '--';
+  const sourceLabel = uniqueSorted(filtered.map(idea => idea.performance?.data_source_label || '样例参考'))[0] || '样例参考';
   $('metricIdeas').textContent = filtered.length;
   $('metricTopIdea').textContent = top?.performance?.ctr_index || '--';
   $('metricTopUser').textContent = topUser;
-  $('creativeFilterNote').textContent = `当前显示 ${filtered.length} / ${ideas.length} 个玩法创意。`;
+  $('metricDataSource').textContent = sourceLabel;
+  $('creativeFilterNote').textContent = `当前显示 ${filtered.length} / ${ideas.length} 个玩法创意，排序：${creativeSortLabel(filters.sort)}。`;
   renderCreativeCards(filtered);
 }
 
@@ -1350,6 +2288,8 @@ function renderCreativeLibrary(library) {
     (summary.top_users || []).slice(0, 2).map(item => `<span>${escapeHtml(item[0])}</span>`).join(''),
   ].filter(Boolean).join('');
   setupCreativeFilters(ideas);
+  renderSelectedCreativePanels();
+  refreshTemplateOptionsFromCreativeLibrary();
   applyCreativeFilters();
 }
 
@@ -1357,7 +2297,7 @@ function renderHistoryList(configs) {
   const list = $('historyList');
   if (!list) return;
   if (!configs.length) {
-    list.innerHTML = '<div class="simple-row"><strong>暂无历史项目</strong><p>完成一次生成后，这里会出现可继续打开的项目。</p><span></span></div>';
+    list.innerHTML = '<div class="simple-row"><strong>暂无历史项目</strong><p>创建新项目后，可在此查看历史记录。</p><span></span></div>';
     return;
   }
   list.innerHTML = configs.map((item) => {
@@ -1374,11 +2314,11 @@ function renderModelList(providers, defaultProvider) {
   const list = $('modelList');
   if (!list) return;
   if (!providers.length) {
-    list.innerHTML = '<div class="simple-row"><strong>暂无可用模型</strong><p>请先配置模型 API Key。</p><span></span></div>';
+    list.innerHTML = '<div class="simple-row"><strong>暂无可用服务</strong><p>请先完成生成服务配置。</p><span></span></div>';
     return;
   }
   list.innerHTML = providers.map((item) => {
-    const isDefault = item.path === defaultProvider ? '默认模型' : '可选模型';
+    const isDefault = item.path === defaultProvider ? '默认服务' : '可选服务';
     return `<div class="simple-row">
       <div><strong>${escapeHtml(providerLabel(item))}</strong><p>${escapeHtml(item.path)}</p></div>
       <p>${isDefault}，可在试玩生成页的“生成选项”里切换。</p>
@@ -1392,6 +2332,40 @@ async function refreshCreativeLibrary() {
   renderCreativeLibrary(data.library || {});
 }
 
+function setupAssetLibraryFilters(library) {
+  const items = library.items || [];
+  const types = [...new Set(items.map(item => item.asset_type).filter(Boolean))].sort();
+  const statuses = [...new Set(items.map(item => item.status).filter(Boolean))].sort();
+  const projects = library.projects || [];
+  fillSelect(
+    $('assetLibraryTypeFilter'),
+    [{path: '', label: '全部类型'}].concat(types.map(type => ({path: type, label: assetTypeLabel(type)}))),
+    '全部类型',
+    item => item.label
+  );
+  fillSelect(
+    $('assetLibraryStatusFilter'),
+    [{path: '', label: '全部状态'}].concat(statuses.map(status => ({path: status, label: assetStatusLabel(status)}))),
+    '全部状态',
+    item => item.label
+  );
+  fillSelect(
+    $('assetLibraryProjectFilter'),
+    [{path: '', label: '全部项目'}].concat(projects.map(project => ({path: project.path, label: projectLabel(project)}))),
+    '全部项目',
+    item => item.label
+  );
+}
+
+async function loadAssetLibrary() {
+  const list = $('assetLibraryList');
+  if (list) list.innerHTML = '<div class="asset-empty"><strong>正在读取资产库</strong><p>正在汇总历史项目中的素材。</p></div>';
+  const data = await api('/api/asset-library');
+  latestAssetLibrary = data.library || {summary: {}, items: [], projects: []};
+  setupAssetLibraryFilters(latestAssetLibrary);
+  renderAssetLibrary();
+}
+
 async function loadAssetsForSelectedProject() {
   const configPath = $('assetProjectSelect')?.value || $('configSelect')?.value;
   if (!configPath) {
@@ -1399,7 +2373,7 @@ async function loadAssetsForSelectedProject() {
     return;
   }
   currentAssetConfigPath = configPath;
-  $('assetMirror').innerHTML = '<div class="asset-empty"><strong>正在读取资产</strong><p>正在从当前项目读取素材清单和缩略图。</p></div>';
+  if ($('assetMirror')) $('assetMirror').innerHTML = '<div class="asset-empty"><strong>正在读取资产</strong><p>正在从当前项目读取素材清单和缩略图。</p></div>';
   const data = await api('/api/assets?config_path=' + encodeURIComponent(configPath));
   renderAssetGallery(data.asset_gallery || {});
 }
@@ -1407,23 +2381,26 @@ async function loadAssetsForSelectedProject() {
 async function generateAssetCandidates(assetId) {
   const configPath = currentAssetConfigPath || $('assetProjectSelect')?.value || $('configSelect')?.value;
   if (!configPath || !assetId) return;
-  setStatus('正在生成候选', `正在为 ${assetId} 生成 3 个本地候选素材。`);
+  const provider = $('assetProviderSelect')?.value || 'local_mock';
+  const providerName = assetProviderLabel({path: provider});
+  setStatus('正在生成候选', `正在使用“${providerName}”为 ${assetId} 生成 3 个候选素材。`);
   const data = await api('/api/assets/generate-candidates', {
     method: 'POST',
     body: JSON.stringify({
       config_path: configPath,
       asset_id: assetId,
-      provider: 'local_mock',
+      provider,
       count: 3,
     }),
   });
   renderAssetGallery(data.asset_gallery || {});
-  setStatus('候选已生成', `${assetId} 已生成候选素材，可点击“使用最新候选”写回项目。`);
+  setStatus('候选已生成', `${assetId} 已生成候选素材，可选择合适候选写回项目。`);
 }
 
 async function selectLatestAssetCandidate(assetId, candidateId) {
   const configPath = currentAssetConfigPath || $('assetProjectSelect')?.value || $('configSelect')?.value;
   if (!configPath || !assetId || !candidateId) return;
+  setStatus('正在使用候选', `正在更新 ${assetId} 并刷新预览。`);
   const data = await api('/api/assets/select-candidate', {
     method: 'POST',
     body: JSON.stringify({
@@ -1433,7 +2410,52 @@ async function selectLatestAssetCandidate(assetId, candidateId) {
     }),
   });
   renderAssetGallery(data.asset_gallery || {});
-  setStatus('候选已使用', `${assetId} 已切换为候选素材。需要刷新 playable 时，可点击“打开并预览”。`);
+  await rebuildPreviewAfterAssetChange(configPath, `${assetId} 已切换为候选素材，预览已刷新。`);
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('读取文件失败，请重新选择素材。'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadOfficialAsset(assetId) {
+  const configPath = currentAssetConfigPath || $('assetProjectSelect')?.value || $('configSelect')?.value;
+  if (!configPath || !assetId) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.svg,.png,.jpg,.jpeg,.webp,.gif,.mp3,.wav,.ogg,.glb,.gltf,.json';
+  input.onchange = async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    try {
+      setStatus('正在上传素材', `正在替换 ${assetId}。`);
+      const content = await readFileAsDataUrl(file);
+      const data = await api('/api/assets/upload', {
+        method: 'POST',
+        body: JSON.stringify({
+          config_path: configPath,
+          asset_id: assetId,
+          file_name: file.name,
+          content_base64: content,
+        }),
+      });
+      renderAssetGallery(data.asset_gallery || {});
+      await rebuildPreviewAfterAssetChange(configPath, `${assetId} 已使用上传素材，预览已刷新。`);
+    } catch (err) {
+      setStatus('上传失败', err.message, true);
+    }
+  };
+  input.click();
+}
+
+async function rebuildPreviewAfterAssetChange(configPath, successMessage) {
+  if (!configPath) return;
+  await buildExisting(configPath);
+  setStatus('预览已刷新', successMessage || '素材已更新，预览已刷新。');
 }
 
 async function generateAssetReportForSelectedProject() {
@@ -1477,7 +2499,7 @@ function renderOutputs(result) {
   latestDeliveriesHtml = [
     delivery('创意方案', '3 套试玩创意方向，适合策划评审。', p.creative_yaml),
     delivery('试玩脚本', '页面结构、互动节奏和素材安排。', p.config),
-    delivery('素材清单', '本次试玩页面使用到的素材与占位图。', p.assets_manifest),
+    delivery('素材清单', '本次试玩页面使用到的素材文件。', p.assets_manifest),
     delivery('素材结果', '素材生成和复用结果。', p.generation_results),
     delivery('客户预览页', '可直接演示的试玩广告页面。', p.playable_html, 'html'),
   ].join('');
@@ -1488,8 +2510,9 @@ function renderOutputs(result) {
 
 function assetStatusLabel(status) {
   const labels = {
-    generated_placeholder_2d: '需替换 · 2D 占位',
-    generated_placeholder_3d: '需替换 · 3D 占位',
+    generated_placeholder_2d: '待替换 · 2D 素材',
+    generated_placeholder_3d: '待替换 · 3D 素材',
+    uploaded_asset: '可交付 · 上传素材',
     resolved_preset: '可交付 · 预设素材',
     resolved_reuse: '可交付 · 复用素材',
     pending_generate_3d: '待生成 3D',
@@ -1503,7 +2526,13 @@ function assetAcceptanceState(asset) {
     return {className: 'missing', label: '待处理', note: '该素材还没有可用文件，需要先补齐或重新生成。'};
   }
   if (status.includes('generated_placeholder')) {
-    return {className: 'replace', label: '需替换', note: '当前为本地 mock，占位验收通过后需替换为正式美术素材。'};
+    return {className: 'replace', label: '待替换', note: '建议替换为正式美术素材。'};
+  }
+  if (status === 'selected_candidate') {
+    return {className: 'ready', label: '已选候选', note: '当前资产已切换为候选素材，可继续生成更多候选或刷新预览页。'};
+  }
+  if (status === 'uploaded_asset') {
+    return {className: 'ready', label: '已上传', note: '当前资产已使用上传素材。'};
   }
   return {className: 'ready', label: '可交付', note: ''};
 }
@@ -1537,18 +2566,63 @@ function assetTypeLabel(type) {
   return labels[type] || type || '未知类型';
 }
 
-function renderAssetSummary(items) {
+function assetReadinessStats(items) {
   const total = items.length;
-  const models = items.filter(item => item.is_3d).length;
+  const uploaded = items.filter(item => String(item.status || '') === 'uploaded_asset').length;
+  const selected = items.filter(item => String(item.status || '') === 'selected_candidate').length;
+  const ready = items.filter(item => assetAcceptanceState(item).className === 'ready').length;
   const replace = items.filter(item => assetAcceptanceState(item).className === 'replace').length;
   const missing = items.filter(item => !item.exists || String(item.status || '').startsWith('missing_') || String(item.status || '').startsWith('pending_')).length;
+  const percent = total ? Math.round((ready / total) * 100) : 0;
+  const needsAction = replace + missing;
+  return {total, uploaded, selected, ready, replace, missing, percent, needsAction};
+}
+
+function renderAssetReadiness(items) {
+  const el = $('assetReadiness');
+  if (!el) return;
+  if (!items.length) {
+    el.innerHTML = `<div class="asset-readiness-head">
+      <div><strong>交付状态</strong><p>选择项目后，可查看素材完成度和下一步建议。</p></div>
+      <div class="asset-readiness-score">--</div>
+    </div>
+    <div class="asset-readiness-bar"><span style="width:0%"></span></div>`;
+    return;
+  }
+  const stats = assetReadinessStats(items);
+  const title = stats.needsAction ? '素材仍需处理' : '素材已可进入预览评审';
+  const message = stats.needsAction
+    ? `还有 ${stats.needsAction} 个素材建议上传正式文件或生成候选。`
+    : '当前素材已可用于客户预览，仍可继续替换为更高质量版本。';
+  el.innerHTML = `<div class="asset-readiness-head">
+    <div><strong>${escapeHtml(title)}</strong><p>${escapeHtml(message)}</p></div>
+    <div class="asset-readiness-score">${stats.percent}%</div>
+  </div>
+  <div class="asset-readiness-bar"><span style="width:${stats.percent}%"></span></div>
+  <div class="asset-readiness-meta">
+    <span>全部 ${stats.total}</span>
+    <span>可交付 ${stats.ready}</span>
+    <span>已上传 ${stats.uploaded}</span>
+    <span>已选候选 ${stats.selected}</span>
+    <span>待替换 ${stats.replace}</span>
+    <span>待处理 ${stats.missing}</span>
+  </div>`;
+}
+
+function renderAssetSummary(items) {
+  const stats = assetReadinessStats(items);
+  const total = stats.total;
+  const models = items.filter(item => item.is_3d).length;
+  const replace = stats.replace;
+  const missing = stats.missing;
   const html = [
     ['全部资产', total],
-    ['需替换 mock', replace],
+    ['待替换素材', replace],
     ['3D 模型', models],
     ['待处理', missing],
   ].map(([label, value]) => `<div class="asset-summary-card"><span>${label}</span><strong>${value}</strong></div>`).join('');
-  $('assetSummary').innerHTML = html;
+  renderAssetReadiness(items);
+  if ($('assetSummary')) $('assetSummary').innerHTML = html;
 }
 
 function renderAssetSection(title, description, items) {
@@ -1558,6 +2632,49 @@ function renderAssetSection(title, description, items) {
     <div class="asset-section-head"><h3>${escapeHtml(title)}</h3><span>${escapeHtml(description)} · ${items.length} 项</span></div>
     <div class="asset-list">${cards}</div>
   </section>`;
+}
+
+function candidatePreview(candidate) {
+  const previewPath = candidate.preview_path || (candidate.previewable ? candidate.path : '');
+  if (candidate.previewable && previewPath) {
+    return `<img src="${API_BASE}/view?path=${encodeURIComponent(previewPath)}" alt="${escapeHtml(candidate.candidate_id)}">`;
+  }
+  return `<span>${escapeHtml(candidate.output_file ? candidate.output_file.split('.').pop().toUpperCase() : '候选')}</span>`;
+}
+
+function renderAssetCandidates(asset) {
+  const candidates = asset.candidates || [];
+  if (!candidates.length) return '';
+  return `<div class="asset-candidates">
+    <div class="asset-candidates-head">
+      <strong>候选素材</strong>
+      <span>可对比后选择，不再只能使用最新候选</span>
+    </div>
+    <div class="candidate-list">
+      ${candidates.slice(0, 6).map((candidate, index) => {
+        const previewPath = candidate.preview_path || (candidate.previewable ? candidate.path : '');
+        const openButton = previewPath
+          ? `<button data-open-asset="${encodeURIComponent(previewPath)}">预览</button>`
+          : '';
+        const selectButton = candidate.exists
+          ? `<button class="${candidate.selected ? '' : 'primary'}" data-select-candidate="${encodeURIComponent(asset.asset_id)}" data-candidate-id="${encodeURIComponent(candidate.candidate_id)}">${candidate.selected ? '已使用' : '使用'}</button>`
+          : '';
+        const qualityLabel = candidate.quality_label || (candidate.quality_status === 'ready' ? '可用' : '待确认');
+        const qualityClass = candidate.quality_status && candidate.quality_status !== 'ready' ? ' warn' : '';
+        const qualityTitle = (candidate.quality_notes || []).join('；');
+        const providerText = assetProviderLabel({path: candidate.provider, label: candidate.provider});
+        return `<div class="candidate-card ${candidate.selected ? 'selected' : ''}">
+          <div class="candidate-thumb">${candidatePreview(candidate)}</div>
+          <div class="candidate-meta">
+            候选 ${index + 1}<br>
+            ${escapeHtml(providerText)} · ${escapeHtml(candidate.size_kb ? candidate.size_kb + ' KB' : '待确认')}
+            <br><span class="candidate-quality${qualityClass}" title="${escapeHtml(qualityTitle)}">${escapeHtml(qualityLabel)}</span>
+          </div>
+          <div class="candidate-actions">${openButton}${selectButton}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
 }
 
 function renderAssetCard(asset) {
@@ -1577,7 +2694,8 @@ function renderAssetCard(asset) {
     : '';
   const candidates = asset.candidates || [];
   const latestCandidate = candidates[0];
-  const candidateButton = `<button data-generate-candidates="${encodeURIComponent(asset.asset_id)}">生成候选</button>`;
+  const candidateButton = `<button data-generate-candidates="${encodeURIComponent(asset.asset_id)}">生成 3 个候选</button>`;
+  const uploadButton = `<button data-upload-asset="${encodeURIComponent(asset.asset_id)}">上传正式素材</button>`;
   const selectButton = latestCandidate
     ? `<button data-select-candidate="${encodeURIComponent(asset.asset_id)}" data-candidate-id="${encodeURIComponent(latestCandidate.candidate_id)}">使用最新候选</button>`
     : '';
@@ -1597,7 +2715,8 @@ function renderAssetCard(asset) {
         ${candidateTag}
       </div>
       ${acceptance.note ? `<div class="asset-review-note">${escapeHtml(acceptance.note)}</div>` : ''}
-      <div class="asset-actions">${previewButton}${sourceButton}${candidateButton}${selectButton}</div>
+      ${renderAssetCandidates(asset)}
+      <div class="asset-actions">${previewButton}${sourceButton}${uploadButton}${candidateButton}${selectButton}</div>
     </div>
   </article>`;
 }
@@ -1607,8 +2726,8 @@ function renderAssetGallery(gallery) {
   renderAssetSummary(items);
   if (!items.length) {
     latestAssetsHtml = '<div class="asset-empty"><strong>暂无可验收资产</strong><p>请先在“试玩生成”完成一次生成，或在上方选择一个历史项目后点击“刷新资产”。</p></div>';
-    $('assetGallery').innerHTML = latestAssetsHtml;
-    $('assetMirror').innerHTML = latestAssetsHtml;
+    if ($('assetGallery')) $('assetGallery').innerHTML = latestAssetsHtml;
+    if ($('assetMirror')) $('assetMirror').innerHTML = latestAssetsHtml;
     return;
   }
 
@@ -1617,13 +2736,90 @@ function renderAssetGallery(gallery) {
   const visuals = items.filter(item => !item.is_3d && item.previewable && !unresolved.includes(item));
   const others = items.filter(item => !unresolved.includes(item) && !models.includes(item) && !visuals.includes(item));
   latestAssetsHtml = [
-    renderAssetSection('可预览素材', '背景、UI、音频占位图等可直接查看的素材', visuals),
-    renderAssetSection('3D 模型资产', 'GLB 主文件与对应工作台缩略图', models),
+    renderAssetSection('可预览素材', '背景、UI、音频等可直接查看的素材', visuals),
+    renderAssetSection('3D 模型资产', 'GLB 主文件与预览缩略图', models),
     renderAssetSection('其他文件', '已生成但暂不支持缩略预览的文件', others),
     renderAssetSection('待处理资产', '缺失、未生成或需要补正式资源的资产', unresolved),
   ].filter(Boolean).join('');
-  $('assetGallery').innerHTML = latestAssetsHtml;
-  $('assetMirror').innerHTML = latestAssetsHtml;
+  if ($('assetGallery')) $('assetGallery').innerHTML = latestAssetsHtml;
+  if ($('assetMirror')) $('assetMirror').innerHTML = latestAssetsHtml;
+}
+
+function renderLibraryAssetCard(asset) {
+  const path = asset.path || '';
+  const previewPath = asset.preview_path || (asset.previewable ? path : '');
+  const thumb = asset.previewable && previewPath
+    ? `<img src="${API_BASE}/view?path=${encodeURIComponent(previewPath)}" alt="${escapeHtml(asset.asset_id)}">`
+    : `<span>${asset.is_3d ? 'GLB 3D' : escapeHtml(assetTypeLabel(asset.asset_type).toUpperCase())}</span>`;
+  const previewButton = previewPath
+    ? `<button data-open-asset="${encodeURIComponent(previewPath)}">预览素材</button>`
+    : '';
+  const sourceButton = path && path !== previewPath
+    ? `<button data-open-asset="${encodeURIComponent(path)}">${asset.is_3d ? '打开模型' : '查看文件'}</button>`
+    : '';
+  const projectButton = asset.config_path
+    ? `<button data-open-config="${encodeURIComponent(asset.config_path)}">打开项目</button>`
+    : '';
+  const acceptance = assetAcceptanceState(asset);
+  return `<article class="library-asset-card">
+    <div class="library-asset-thumb">${thumb}</div>
+    <div class="library-asset-info">
+      <div class="asset-kicker">${escapeHtml(assetRoleLabel(asset.asset_role))} · ${escapeHtml(assetTypeLabel(asset.asset_type))}</div>
+      <h3>${escapeHtml(asset.asset_id)}</h3>
+      <p>${escapeHtml(asset.description || '暂无资产描述')}</p>
+      <div class="library-asset-meta">
+        <span>项目：${escapeHtml(projectLabel({path: asset.project_path || ''}))}</span>
+        <span>更新：${escapeHtml(asset.updated_at || '未知')}</span>
+        <span>大小：${escapeHtml(asset.actual_size_kb ? asset.actual_size_kb + ' KB' : (asset.exists ? '已生成' : '未生成'))}</span>
+        <span>状态：${escapeHtml(assetStatusLabel(asset.status))}</span>
+      </div>
+      <div class="library-asset-tags">
+        <span>${escapeHtml(assetRoleLabel(asset.asset_role))}</span>
+        <span>${escapeHtml(assetTypeLabel(asset.asset_type))}</span>
+        <span class="${acceptance.className}">${escapeHtml(acceptance.label)}</span>
+      </div>
+      <div class="library-asset-actions">${previewButton}${sourceButton}${projectButton}</div>
+    </div>
+  </article>`;
+}
+
+function renderAssetLibrary() {
+  const library = latestAssetLibrary || {summary: {}, items: [], projects: []};
+  const summary = library.summary || {};
+  const items = library.items || [];
+  if ($('assetMetricTotal')) $('assetMetricTotal').textContent = summary.total_assets ?? items.length;
+  if ($('assetMetricReusable')) $('assetMetricReusable').textContent = summary.reusable_assets ?? 0;
+  if ($('assetMetricPreviewable')) $('assetMetricPreviewable').textContent = summary.previewable_assets ?? 0;
+  if ($('assetMetricProjects')) $('assetMetricProjects').textContent = summary.project_count ?? 0;
+
+  const keyword = ($('assetLibrarySearchInput')?.value || '').trim().toLowerCase();
+  const type = $('assetLibraryTypeFilter')?.value || '';
+  const status = $('assetLibraryStatusFilter')?.value || '';
+  const project = $('assetLibraryProjectFilter')?.value || '';
+  const filtered = items.filter((asset) => {
+    const haystack = [
+      asset.asset_id,
+      asset.asset_role,
+      asset.asset_type,
+      asset.description,
+      asset.project_path,
+      asset.status,
+    ].join(' ').toLowerCase();
+    return (!keyword || haystack.includes(keyword))
+      && (!type || asset.asset_type === type)
+      && (!status || asset.status === status)
+      && (!project || asset.project_path === project);
+  });
+  if ($('assetLibraryFilterNote')) {
+    $('assetLibraryFilterNote').textContent = `当前显示 ${filtered.length} / ${items.length} 个资产，按更新时间倒序排列。`;
+  }
+  const list = $('assetLibraryList');
+  if (!list) return;
+  if (!filtered.length) {
+    list.innerHTML = '<div class="asset-empty"><strong>暂无匹配资产</strong><p>请调整筛选条件，或先在“试玩生成”完成一次项目生成。</p></div>';
+    return;
+  }
+  list.innerHTML = filtered.map(renderLibraryAssetCard).join('');
 }
 
 async function loadFile(path) {
@@ -1642,13 +2838,13 @@ function switchView(name) {
   });
   $('currentViewTitle').textContent = VIEW_TITLES[target] || '试玩生成';
   if (target === 'proposals' && !latestDeliveriesHtml) {
-    $('proposalMirror').innerHTML = '<div class="delivery"><strong>暂无创意方案</strong><p>完成一次生成后，这里会展示创意方案、试玩脚本和客户预览页。</p><div></div></div>';
+    $('proposalMirror').innerHTML = '<div class="delivery"><strong>暂无创意方案</strong><p>创建新项目后，可在此查看创意方案、试玩脚本和客户预览页。</p><div></div></div>';
   }
   if (target === 'history') renderHistoryList(latestState.configs || []);
-  if (target === 'assets' && !latestAssetsHtml) {
-    loadAssetsForSelectedProject().catch(err => {
-      renderAssetGallery({});
-      setStatus('读取资产失败', err.message, true);
+  if (target === 'assets' && !(latestAssetLibrary.items || []).length) {
+    loadAssetLibrary().catch(err => {
+      if ($('assetLibraryList')) $('assetLibraryList').innerHTML = `<div class="asset-empty"><strong>读取失败</strong><p>${escapeHtml(err.message)}</p></div>`;
+      setStatus('读取资产库失败', err.message, true);
     });
   }
   if (target === 'models') renderModelList(latestState.providers || [], latestState.default_provider || '');
@@ -1663,17 +2859,19 @@ function showPreview(path) {
 }
 
 async function runFull() {
+  applyTemplatePreset();
   const inputPath = $('inputSelect').value;
   if (!inputPath) {
-    setStatus('需要产品资料', '请先选择一个产品项目。没有可选项时，请先准备产品资料后点击“刷新列表”。', true);
+    setStatus('需要试玩形式', '请先选择一个可用的试玩形式。', true);
     return;
   }
-  setBusy(true, '正在生成创意方案、试玩脚本、素材和客户预览页。这一步可能需要几分钟。', '生成中');
+  setBusy(true, '正在生成创意方案、试玩脚本、素材和客户预览页。', '生成中');
   setSteps('queue');
   try {
     const jobId = await startJob('/api/run-full', {
       input_path: inputPath,
       proposal_id: $('proposalId').value || 'P001',
+      template_preset: creativeTemplatePresetId(selectedCreativeIdea()) || selectedTemplatePreset().id || 'drag_sort',
       client_brief: {
         client_name: $('clientName').value,
         product_category: $('productCategory').value,
@@ -1687,7 +2885,7 @@ async function runFull() {
       use_fixtures: $('fullUseFixtures').checked,
       provider: $('providerSelect').value,
     });
-    setStatus('生成中', '任务已提交，正在等待模型和构建流程完成。\n任务编号：' + jobId);
+    setStatus('生成中', '任务已提交，正在生成预览方案。');
     const result = await pollJob(jobId);
     renderOutputs(result);
     renderCostBanner(result.session_cost);
@@ -1716,7 +2914,7 @@ async function buildExisting(configPathOverride='') {
       config_path: configPath,
       use_fixtures: $('existingUseFixtures').checked,
     });
-    setStatus('打开项目中', '任务已提交，正在准备客户预览页。\n任务编号：' + jobId);
+    setStatus('打开项目中', '正在准备客户预览页。');
     const result = await pollJob(jobId);
     renderOutputs(result);
     renderCostBanner(result.session_cost);
@@ -1739,9 +2937,14 @@ document.addEventListener('click', async (event) => {
   const jumpName = event.target.closest('[data-jump]')?.dataset.jump;
   const configPath = event.target.closest('[data-open-config]')?.dataset.openConfig;
   const assetPath = event.target.closest('[data-open-asset]')?.dataset.openAsset;
+  const uploadAsset = event.target.closest('[data-upload-asset]')?.dataset.uploadAsset;
   const generateCandidateAsset = event.target.closest('[data-generate-candidates]')?.dataset.generateCandidates;
   const selectCandidateAsset = event.target.closest('[data-select-candidate]')?.dataset.selectCandidate;
   const candidateId = event.target.closest('[data-select-candidate]')?.dataset.candidateId;
+  const applyCreative = event.target.closest('[data-apply-creative]')?.dataset.applyCreative;
+  const clearCreative = event.target.closest('[data-clear-creative]');
+  const openCreativeDetailId = event.target.closest('[data-open-creative-detail]')?.dataset.openCreativeDetail;
+  const closeCreativeDetailBtn = event.target.closest('[data-close-creative-detail]');
   if (viewName) {
     switchView(viewName);
     return;
@@ -1759,12 +2962,33 @@ document.addEventListener('click', async (event) => {
     window.open(API_BASE + '/view?path=' + encodeURIComponent(decodeURIComponent(assetPath)), '_blank');
     return;
   }
+  if (uploadAsset) {
+    await uploadOfficialAsset(decodeURIComponent(uploadAsset));
+    return;
+  }
   if (generateCandidateAsset) {
     await generateAssetCandidates(decodeURIComponent(generateCandidateAsset));
     return;
   }
   if (selectCandidateAsset && candidateId) {
     await selectLatestAssetCandidate(decodeURIComponent(selectCandidateAsset), decodeURIComponent(candidateId));
+    return;
+  }
+  if (applyCreative) {
+    applyCreativeIdeaToGenerate(decodeURIComponent(applyCreative));
+    return;
+  }
+  if (clearCreative) {
+    clearSelectedCreative();
+    setStatus('已取消创意', '本次生成不再绑定创意库玩法。');
+    return;
+  }
+  if (closeCreativeDetailBtn || event.target.id === 'creativeDetailOverlay') {
+    closeCreativeDetail();
+    return;
+  }
+  if (openCreativeDetailId) {
+    openCreativeDetail(decodeURIComponent(openCreativeDetailId));
     return;
   }
   if (filePath) {
@@ -1778,25 +3002,34 @@ $('runFullBtn').addEventListener('click', runFull);
 $('buildExistingBtn').addEventListener('click', () => buildExisting());
 $('refreshBtn').addEventListener('click', () => refreshState().catch(err => setStatus('刷新失败', err.message, true)));
 $('historyRefreshBtn').addEventListener('click', () => refreshState().catch(err => setStatus('刷新失败', err.message, true)));
-$('assetRefreshBtn').addEventListener('click', () => loadAssetsForSelectedProject().catch(err => setStatus('读取资产失败', err.message, true)));
-$('assetReportBtn').addEventListener('click', () => generateAssetReportForSelectedProject().catch(err => setStatus('生成验收清单失败', err.message, true)));
-$('assetOpenProjectBtn').addEventListener('click', async () => {
-  const configPath = $('assetProjectSelect').value;
+if ($('assetRefreshBtn')) $('assetRefreshBtn').addEventListener('click', () => loadAssetsForSelectedProject().catch(err => setStatus('读取资产失败', err.message, true)));
+if ($('assetReportBtn')) $('assetReportBtn').addEventListener('click', () => generateAssetReportForSelectedProject().catch(err => setStatus('生成验收清单失败', err.message, true)));
+if ($('assetOpenProjectBtn')) $('assetOpenProjectBtn').addEventListener('click', async () => {
+  const configPath = $('assetProjectSelect')?.value;
   if (configPath) {
     $('configSelect').value = configPath;
     switchView('generate');
     await buildExisting(configPath);
   }
 });
-$('assetProjectSelect').addEventListener('change', () => {
+if ($('assetProjectSelect')) $('assetProjectSelect').addEventListener('change', () => {
   if ($('assetProjectSelect').value) $('configSelect').value = $('assetProjectSelect').value;
   loadAssetsForSelectedProject().catch(err => setStatus('读取资产失败', err.message, true));
 });
+if ($('assetLibraryRefreshBtn')) $('assetLibraryRefreshBtn').addEventListener('click', () => loadAssetLibrary().catch(err => setStatus('刷新资产库失败', err.message, true)));
+[
+  'assetLibraryTypeFilter',
+  'assetLibraryStatusFilter',
+  'assetLibraryProjectFilter',
+].forEach((id) => { if ($(id)) $(id).addEventListener('change', renderAssetLibrary); });
+if ($('assetLibrarySearchInput')) $('assetLibrarySearchInput').addEventListener('input', renderAssetLibrary);
+$('templatePresetSelect').addEventListener('change', applyTemplatePreset);
 [
   'creativeUserFilter',
   'creativeCategoryFilter',
   'creativeTypeFilter',
   'creativePlatformFilter',
+  'creativeSortSelect',
 ].forEach((id) => $(id).addEventListener('change', applyCreativeFilters));
 $('creativeSearchInput').addEventListener('input', applyCreativeFilters);
 $('creativeResetBtn').addEventListener('click', () => {
@@ -1805,10 +3038,14 @@ $('creativeResetBtn').addEventListener('click', () => {
   $('creativeCategoryFilter').value = '';
   $('creativeTypeFilter').value = '';
   $('creativePlatformFilter').value = '';
+  $('creativeSortSelect').value = 'ctr_desc';
   applyCreativeFilters();
 });
 $('openPreviewBtn').addEventListener('click', () => {
   if (currentPreviewUrl) window.open(currentPreviewUrl, '_blank');
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeCreativeDetail();
 });
 
 refreshState().catch(err => setStatus('加载失败', err.message, true));

@@ -1,0 +1,55 @@
+# 项目底稿示例：低模 3D 农场 / 经营收集类
+# 用于验证 TPL_3D_ISO_FARM 等距 3D playable 路径
+
+game_name: "小镇农场经营"
+category: 模拟经营
+sub_category: 农场收集
+
+target_audience:
+  age_range: "20-45"
+  gender: "泛休闲用户"
+  tags:
+    - "轻经营"
+    - "动物收集"
+    - "治愈画风"
+    - "低压力成长"
+  market_region: "欧美 + 东南亚"
+
+emotion_tone:
+  - "照顾欲"
+  - "成长反馈"
+  - "收集满足"
+  - "轻策略"
+
+conversion_goal: "下载安装"
+
+style_preference: "低多边形 3D"
+
+size_tier: "premium_8mb"
+
+brand_colors:
+  - "#7BC950"
+  - "#F4C86A"
+  - "#2E86AB"
+
+prohibited_elements:
+  - "血腥"
+  - "动物伤害"
+  - "真实屠宰"
+
+platforms:
+  - "Facebook"
+  - "TikTok"
+  - "YouTube"
+
+core_gameplay_tags:
+  - "动物收集"
+  - "机器加工"
+  - "农场扩建"
+  - "订单交付"
+
+references:
+  - "Township 小鸡机器"
+  - "低模农场围栏"
+
+additional_notes: "适合做低模等距 3D 试玩：用户拖拽或点击机器收集小动物/资源，快速看到数量增长和区域升级，不追求真实游戏复刻。"

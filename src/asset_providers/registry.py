@@ -3,10 +3,12 @@
 """
 
 from src.asset_providers.base import AssetProvider
+from src.asset_providers.image_2d_http import Image2DHTTPAssetProvider
 from src.asset_providers.local_mock import LocalMockAssetProvider
 
 
 _PROVIDERS = {
+    "image_2d_http": Image2DHTTPAssetProvider,
     "local_mock": LocalMockAssetProvider,
 }
 

@@ -1,0 +1,54 @@
+# 项目底稿示例：休闲整理 / 拖拽解压类
+# 用于验证 TPL_DRAG 通用拖拽模板路径
+
+game_name: "收纳治愈馆"
+category: 休闲
+sub_category: 收纳整理
+
+target_audience:
+  age_range: "18-35"
+  gender: "女性为主"
+  tags:
+    - "解压放松"
+    - "ASMR 兴趣"
+    - "轻度休闲"
+    - "喜欢整洁秩序"
+  market_region: "东亚 + 北美"
+
+emotion_tone:
+  - "解压爽感"
+  - "秩序恢复"
+  - "轻松治愈"
+  - "即时反馈"
+
+conversion_goal: "下载安装"
+
+style_preference: "柔和低饱和 2D"
+
+size_tier: "standard_5mb"
+
+brand_colors:
+  - "#F2A65A"
+  - "#F7E7D4"
+  - "#5F8D7E"
+
+prohibited_elements:
+  - "脏污恶心"
+  - "惊吓"
+  - "强惩罚失败"
+
+platforms:
+  - "TikTok"
+  - "Instagram Reels"
+  - "YouTube Shorts"
+
+core_gameplay_tags:
+  - "拖拽归位"
+  - "分类整理"
+  - "进度条反馈"
+
+references:
+  - "抽屉收纳"
+  - "化妆包整理"
+
+additional_notes: "适合做 15-30 秒拖拽整理 playable：先制造一点混乱，再让用户拖拽物品归位，最后给出清爽完成反馈和下载 CTA。"

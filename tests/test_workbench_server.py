@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from src.creative_library import summarize_creative_library
 from src.utils import dump_yaml
 from src.workbench_server import (
     JOBS,
@@ -19,13 +20,16 @@ from src.workbench_server import (
     _asset_gallery_from_manifest,
     asset_acceptance_report_from_config_path,
     asset_gallery_from_config_path,
+    asset_library_summary,
     _client_brief_to_direction_text,
     _job_snapshot,
     _list_input_files,
+    _list_asset_generation_providers,
     _list_workbench_providers,
     _safe_project_path,
     _safe_view_path,
     _start_job,
+    _template_preset_direction_text,
     run_full_from_payload,
     build_existing_from_payload,
 )
@@ -45,11 +49,31 @@ class WorkbenchServerTests(unittest.TestCase):
         self.assertIn("run-full", WORKBENCH_HTML)
         self.assertIn("build-existing", WORKBENCH_HTML)
         self.assertIn("providerSelect", WORKBENCH_HTML)
-        self.assertIn("生成试玩广告", WORKBENCH_HTML)
-        self.assertIn("打开上次项目", WORKBENCH_HTML)
+        self.assertIn("试玩创意", WORKBENCH_HTML)
+        self.assertIn("templatePresetSelect", WORKBENCH_HTML)
+        self.assertIn("甲方项目", WORKBENCH_HTML)
+        self.assertIn("创意约束", WORKBENCH_HTML)
+        self.assertIn("生成创意方案、试玩脚本、素材清单和客户预览页", WORKBENCH_HTML)
+        self.assertIn("生成新试玩", WORKBENCH_HTML)
+        self.assertIn("打开已有项目", WORKBENCH_HTML)
+        self.assertIn("继续已有项目", WORKBENCH_HTML)
         self.assertIn("生成选项", WORKBENCH_HTML)
         self.assertIn("生成进度与交付物", WORKBENCH_HTML)
-        self.assertIn("快速生成页面文案", WORKBENCH_HTML)
+        self.assertIn("优先生成稳定预览稿", WORKBENCH_HTML)
+        self.assertIn("template_preset", WORKBENCH_HTML)
+        self.assertIn("refreshTemplateOptionsFromCreativeLibrary", WORKBENCH_HTML)
+        self.assertIn("idea.name", WORKBENCH_HTML)
+        self.assertNotIn("产品资料", WORKBENCH_HTML)
+        self.assertNotIn("打开上次项目", WORKBENCH_HTML)
+        self.assertNotIn("素材 mock", WORKBENCH_HTML)
+        self.assertNotIn("本地生成", WORKBENCH_HTML)
+        self.assertNotIn("这不是客户资料选择", WORKBENCH_HTML)
+        self.assertNotIn("不消耗创意模型", WORKBENCH_HTML)
+        self.assertNotIn("固定填槽", WORKBENCH_HTML)
+        self.assertNotIn("选择本次广告的核心互动形式", WORKBENCH_HTML)
+        self.assertNotIn("用于匹配品类、人群与投放平台", WORKBENCH_HTML)
+        self.assertNotIn("补充必须呈现和需要规避的内容", WORKBENCH_HTML)
+        self.assertNotIn("玩法说明：", WORKBENCH_HTML)
         self.assertIn("客户预览", WORKBENCH_HTML)
         self.assertIn("买量试玩生成平台", WORKBENCH_HTML)
         self.assertIn("项目简报", WORKBENCH_HTML)
@@ -58,25 +82,86 @@ class WorkbenchServerTests(unittest.TestCase):
         self.assertIn("creativeCategoryFilter", WORKBENCH_HTML)
         self.assertIn("creativeTypeFilter", WORKBENCH_HTML)
         self.assertIn("creativePlatformFilter", WORKBENCH_HTML)
+        self.assertIn("creativeSortSelect", WORKBENCH_HTML)
+        self.assertIn("排序规则", WORKBENCH_HTML)
+        self.assertIn("RPG / 策略优先", WORKBENCH_HTML)
+        self.assertIn("sortCreativeIdeas", WORKBENCH_HTML)
+        self.assertIn("转化参考", WORKBENCH_HTML)
+        self.assertIn("目标用户", WORKBENCH_HTML)
+        self.assertIn("适用品类", WORKBENCH_HTML)
         self.assertIn("重置筛选", WORKBENCH_HTML)
-        self.assertIn("资产验收", WORKBENCH_HTML)
+        self.assertIn("creativeSelectedPanel", WORKBENCH_HTML)
+        self.assertIn("selectedCreativeHint", WORKBENCH_HTML)
+        self.assertIn("data-apply-creative", WORKBENCH_HTML)
+        self.assertIn("用于生成", WORKBENCH_HTML)
+        self.assertIn("applyCreativeIdeaToGenerate", WORKBENCH_HTML)
+        self.assertIn("creativeDirectionTextFromIdea", WORKBENCH_HTML)
+        self.assertIn("已应用创意", WORKBENCH_HTML)
+        self.assertIn("creativeDetailOverlay", WORKBENCH_HTML)
+        self.assertIn("openCreativeDetail", WORKBENCH_HTML)
+        self.assertIn("美术资源拆解", WORKBENCH_HTML)
+        self.assertIn("玩法参考（样例）", WORKBENCH_HTML)
+        self.assertIn("data-open-creative-detail", WORKBENCH_HTML)
+        self.assertIn("参考指数", WORKBENCH_HTML)
+        self.assertIn("样例参考", WORKBENCH_HTML)
+        self.assertIn("idea-source", WORKBENCH_HTML)
+        self.assertIn("idea-desc", WORKBENCH_HTML)
+        self.assertNotIn("点击指数", WORKBENCH_HTML)
+        self.assertIn("资产库", WORKBENCH_HTML)
+        self.assertIn("assetLibraryList", WORKBENCH_HTML)
+        self.assertIn("assetLibrarySearchInput", WORKBENCH_HTML)
+        self.assertIn("assetLibraryTypeFilter", WORKBENCH_HTML)
+        self.assertIn("assetLibraryStatusFilter", WORKBENCH_HTML)
+        self.assertIn("assetLibraryProjectFilter", WORKBENCH_HTML)
+        self.assertIn("/api/asset-library", WORKBENCH_HTML)
+        self.assertIn("跨项目可复用", WORKBENCH_HTML)
         self.assertIn("assetGallery", WORKBENCH_HTML)
-        self.assertIn("assetProjectSelect", WORKBENCH_HTML)
+        self.assertIn("assetReadiness", WORKBENCH_HTML)
+        self.assertIn("交付状态", WORKBENCH_HTML)
+        self.assertIn("素材仍需处理", WORKBENCH_HTML)
+        self.assertIn("素材已可进入预览评审", WORKBENCH_HTML)
+        self.assertIn("assetProviderLabel", WORKBENCH_HTML)
+        self.assertIn("2D 图像生成服务", WORKBENCH_HTML)
+        self.assertIn("candidate-quality", WORKBENCH_HTML)
         self.assertIn("可预览素材", WORKBENCH_HTML)
-        self.assertIn("打开并预览", WORKBENCH_HTML)
         self.assertIn("生成验收清单", WORKBENCH_HTML)
         self.assertIn("/api/assets-report", WORKBENCH_HTML)
         self.assertIn("生成候选", WORKBENCH_HTML)
+        self.assertIn("生成 3 个候选", WORKBENCH_HTML)
+        self.assertIn("上传正式素材", WORKBENCH_HTML)
+        self.assertIn("rebuildPreviewAfterAssetChange", WORKBENCH_HTML)
+        self.assertIn("预览已刷新", WORKBENCH_HTML)
         self.assertIn("使用最新候选", WORKBENCH_HTML)
+        self.assertIn("候选素材", WORKBENCH_HTML)
+        self.assertIn("不再只能使用最新候选", WORKBENCH_HTML)
         self.assertIn("/api/assets/generate-candidates", WORKBENCH_HTML)
-        self.assertIn("需替换 mock", WORKBENCH_HTML)
-        self.assertIn("当前为本地 mock", WORKBENCH_HTML)
+        self.assertIn("/api/assets/upload", WORKBENCH_HTML)
+        self.assertIn("待替换素材", WORKBENCH_HTML)
+        self.assertIn("建议替换为正式美术素材", WORKBENCH_HTML)
         self.assertIn('data-view="creative"', WORKBENCH_HTML)
         self.assertIn('data-view="assets"', WORKBENCH_HTML)
         self.assertIn("creativeLibraryList", WORKBENCH_HTML)
         self.assertNotIn("<span>素材库</span>", WORKBENCH_HTML)
         self.assertIn("买量目标", WORKBENCH_HTML)
         self.assertIn("client_brief", WORKBENCH_HTML)
+
+    def test_template_preset_direction_blocks_mystic_anchor_for_drag(self):
+        text = _template_preset_direction_text("drag_sort")
+        self.assertIn("拖拽整理", text)
+        self.assertIn("禁止生成命理、灵符、神龛", text)
+
+    def test_creative_library_contains_detail_schema_and_uploaded_excel_ideas(self):
+        library = summarize_creative_library()
+        ideas = {item["id"]: item for item in library["ideas"]}
+        self.assertIn("idea_wool_factory", ideas)
+        self.assertIn("idea_beast_battlefield", ideas)
+        self.assertIn("idea_recruit_plunder", ideas)
+        detail = ideas["idea_recruit_plunder"]["detail"]
+        self.assertIn("rule_points", detail)
+        self.assertIn("interface_details", detail)
+        self.assertIn("art_assets", detail)
+        self.assertGreaterEqual(len(detail["art_assets"]), 6)
+        self.assertIn("招募", detail["gameplay_intro"])
 
     def test_safe_project_path_rejects_outside_project(self):
         with self.assertRaises(ValueError):
@@ -90,6 +175,13 @@ class WorkbenchServerTests(unittest.TestCase):
         items = _list_input_files()
         paths = [item["path"] for item in items]
         self.assertIn("inputs/example_quiz.yaml", paths)
+        self.assertIn("inputs/example_casual_sort.yaml", paths)
+        self.assertIn("inputs/example_farm_3d.yaml", paths)
+        farm = next(item for item in items if item["path"] == "inputs/example_farm_3d.yaml")
+        self.assertEqual(farm["label"], "小镇农场经营")
+        self.assertIn("模拟经营", farm["category"])
+        self.assertIn("泛休闲用户", farm["audience"])
+        self.assertIn("低多边形 3D", farm["style"])
 
     def test_workbench_provider_list_hides_unimplemented_adapters(self):
         providers = _list_workbench_providers()
@@ -98,6 +190,15 @@ class WorkbenchServerTests(unittest.TestCase):
         self.assertIn("doubao", names)
         self.assertNotIn("kimi", names)
         self.assertNotIn("claude", names)
+
+    def test_asset_generation_provider_list_has_mock_and_2d_http(self):
+        providers = _list_asset_generation_providers()
+        names = [item["path"] for item in providers]
+        self.assertIn("local_mock", names)
+        self.assertIn("image_2d_http", names)
+        labels = {item["path"]: item["label"] for item in providers}
+        self.assertEqual(labels["local_mock"], "系统生成")
+        self.assertEqual(labels["image_2d_http"], "2D 图像生成服务")
 
     def test_client_brief_to_direction_text_formats_high_priority_context(self):
         text = _client_brief_to_direction_text(
@@ -287,6 +388,90 @@ class WorkbenchServerTests(unittest.TestCase):
             self.assertEqual(gallery["items"][0]["asset_id"], "BG")
             self.assertTrue(gallery["items"][0]["previewable"])
 
+    def test_asset_library_summary_collects_project_assets(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "outputs") as tmpdir:
+            run_dir = Path(tmpdir)
+            config_path = run_dir / "playable_config.json"
+            config_path.write_text('{"template_id":"TPL_3D_ISO_FARM"}', encoding="utf-8")
+            assets_dir = run_dir / "assets"
+            (assets_dir / "images").mkdir(parents=True)
+            (assets_dir / "images" / "library_bg.svg").write_text("<svg></svg>", encoding="utf-8")
+            (assets_dir / "manifest.json").write_text(
+                json.dumps(
+                    {
+                        "summary": {"total_assets": 1},
+                        "assets": [
+                            {
+                                "asset_id": "LIBRARY_BG_TEST",
+                                "asset_role": "background_main",
+                                "asset_type": "2d_image",
+                                "source": "upload",
+                                "status": "uploaded_asset",
+                                "output_file": "images/library_bg.svg",
+                                "actual_size_kb": 0.1,
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            library = asset_library_summary()
+            item = next((asset for asset in library["items"] if asset["asset_id"] == "LIBRARY_BG_TEST"), None)
+
+            self.assertIsNotNone(item)
+            self.assertTrue(item["previewable"])
+            self.assertEqual(item["config_path"], str(config_path.relative_to(ROOT)))
+            self.assertGreaterEqual(library["summary"]["total_assets"], 1)
+            self.assertGreaterEqual(library["summary"]["reusable_assets"], 1)
+
+    def test_asset_gallery_enriches_candidate_preview_paths(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "outputs") as tmpdir:
+            assets_dir = Path(tmpdir) / "assets"
+            candidate_dir = assets_dir / "candidates" / "bg"
+            candidate_dir.mkdir(parents=True)
+            (candidate_dir / "bg_cand_01.svg").write_text("<svg></svg>", encoding="utf-8")
+            manifest_path = assets_dir / "manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "summary": {"total_assets": 1},
+                        "assets": [
+                            {
+                                "asset_id": "BG",
+                                "asset_role": "background_main",
+                                "asset_type": "2d_image",
+                                "source": "generate_2d",
+                                "status": "selected_candidate",
+                                "output_file": "candidates/bg/bg_cand_01.svg",
+                                "selected_candidate_id": "bg_cand_01",
+                                "candidates": [
+                                    {
+                                        "candidate_id": "bg_cand_01",
+                                        "provider": "local_mock",
+                                        "output_file": "candidates/bg/bg_cand_01.svg",
+                                        "preview_file": "candidates/bg/bg_cand_01.svg",
+                                        "status": "candidate_ready",
+                                    }
+                                ],
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            gallery = _asset_gallery_from_manifest(manifest_path)
+
+            candidate = gallery["items"][0]["candidates"][0]
+            self.assertTrue(candidate["exists"])
+            self.assertTrue(candidate["previewable"])
+            self.assertTrue(candidate["selected"])
+            self.assertIn("quality_status", candidate)
+            self.assertTrue(candidate["preview_path"].endswith("candidates/bg/bg_cand_01.svg"))
+
     def test_asset_acceptance_report_writes_markdown(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "outputs") as tmpdir:
             run_dir = Path(tmpdir)
@@ -322,7 +507,7 @@ class WorkbenchServerTests(unittest.TestCase):
             report_path = run_dir / "asset_acceptance_report.md"
             self.assertTrue(report_path.exists())
             self.assertIn("# 资产验收清单", report["content"])
-            self.assertIn("需替换 mock", report["content"])
+            self.assertIn("待替换素材", report["content"])
             self.assertEqual(report["summary"]["mock_assets"], 1)
 
     def test_build_existing_from_payload_falls_back_from_unimplemented_template(self):

@@ -141,6 +141,61 @@ def _build_generation_prompt(
     )
 
 
+def _preset_match_score(asset: Dict[str, Any], preset: Dict[str, Any]) -> int:
+    """
+    给一个资产和预设素材打匹配分。
+
+    目标不是做复杂推荐，而是在 LLM 忘记填 asset_ref 时给出一个稳定兜底：
+    - 类型一致是硬前提
+    - asset_id / role / description 命中 preset tags 或 description 时加分
+    """
+    asset_type = str(asset.get("asset_type") or "").lower()
+    preset_type = str(preset.get("type") or "").lower()
+    if asset_type != preset_type:
+        return -1
+
+    haystack = " ".join(
+        str(value or "").lower()
+        for value in (
+            asset.get("asset_id"),
+            asset.get("asset_role"),
+            asset.get("description"),
+        )
+    )
+    preset_text = " ".join(
+        [
+            str(preset.get("id") or "").lower(),
+            str(preset.get("description") or "").lower(),
+            " ".join(str(tag).lower() for tag in preset.get("tags", []) or []),
+        ]
+    )
+
+    score = 10
+    for token in ("drag", "drop", "confirm", "click", "success", "ui", "cta", "loop", "ambient", "mystic"):
+        if token in haystack and token in preset_text:
+            score += 4
+    for token in asset_type.split("_"):
+        if token and token in preset_text:
+            score += 1
+    return score
+
+
+def _auto_match_preset(asset: Dict[str, Any], presets_index: Dict[str, Dict[str, Any]]) -> Optional[str]:
+    """
+    source=preset 但没有 asset_ref 时自动选择一个最接近的预设 id。
+    """
+    best_ref = None
+    best_score = -1
+    for preset_id, preset in presets_index.items():
+        if preset_id == "_manifest_path" or not isinstance(preset, dict):
+            continue
+        score = _preset_match_score(asset, preset)
+        if score > best_score:
+            best_score = score
+            best_ref = preset_id
+    return best_ref if best_score >= 10 else None
+
+
 def prepare_assets(
     config_path: str,
     *,
@@ -252,11 +307,23 @@ def prepare_assets(
             status = "pending_generate_3d"
         elif source == "preset":
             if not asset_ref:
-                ext = _default_extension(asset_type)
-                output_rel = f"{subdir}/{_safe_slug(asset_id)}{ext}"
-                status = "pending_preset"
+                asset_ref = _auto_match_preset(asset, presets_index)
+                if not asset_ref:
+                    ext = _default_extension(asset_type)
+                    output_rel = f"{subdir}/{_safe_slug(asset_id)}{ext}"
+                    status = "missing_preset_ref"
+                    preset_item = None
+                else:
+                    preset_item = presets_index.get(asset_ref)
             else:
                 preset_item = presets_index.get(asset_ref)
+                if not preset_item:
+                    auto_asset_ref = _auto_match_preset(asset, presets_index)
+                    if auto_asset_ref:
+                        asset_ref = auto_asset_ref
+                        preset_item = presets_index.get(asset_ref)
+
+            if asset_ref:
                 if not preset_item:
                     status = "missing_preset_ref"
                 else:

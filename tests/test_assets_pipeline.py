@@ -143,6 +143,117 @@ assets:
             self.assertEqual(statuses["QUIZ_CARD"], "pending_generate_2d")
             self.assertEqual(statuses["BGM_MAIN"], "resolved_preset")
 
+    def test_prepare_assets_auto_matches_preset_when_ref_missing(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            presets_dir = root / "presets"
+            (presets_dir / "audio").mkdir(parents=True, exist_ok=True)
+            preset_file = presets_dir / "audio" / "drag_confirm.mp3"
+            preset_file.write_bytes(b"fake-drag-mp3")
+            presets_manifest_path = presets_dir / "manifest.yaml"
+            presets_manifest_path.write_text(
+                """
+manifest_version: "1.0"
+assets:
+  - id: SFX_DRAG_CONFIRM
+    type: sfx
+    file: audio/drag_confirm.mp3
+    description: "drag drop ui confirm sound"
+    tags: [drag, drop, ui, confirm]
+""".strip(),
+                encoding="utf-8",
+            )
+            config_path = root / "playable_config.json"
+            config_path.write_text(
+                json.dumps(
+                    {
+                        "template_id": "TPL_DRAG",
+                        "params": {},
+                        "slots": {},
+                        "asset_plan": {
+                            "assets": [
+                                {
+                                    "asset_id": "SFX_DRAG",
+                                    "asset_role": "sfx_event",
+                                    "asset_type": "sfx",
+                                    "source": "preset",
+                                    "asset_ref": None,
+                                    "description": "soft drag drop confirm sound",
+                                }
+                            ]
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            result = prepare_assets(
+                str(config_path),
+                presets_manifest_path=str(presets_manifest_path),
+                output_dir=str(root / "assets"),
+            )
+
+            manifest = json.loads(result["manifest_path"].read_text(encoding="utf-8"))
+            item = manifest["assets"][0]
+            self.assertEqual(item["status"], "resolved_preset")
+            self.assertEqual(item["asset_ref"], "SFX_DRAG_CONFIRM")
+            self.assertTrue((root / "assets" / "audio" / "drag_confirm.mp3").exists())
+
+    def test_prepare_assets_auto_matches_preset_when_ref_invalid(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            presets_dir = root / "presets"
+            (presets_dir / "audio").mkdir(parents=True, exist_ok=True)
+            preset_file = presets_dir / "audio" / "confirm.mp3"
+            preset_file.write_bytes(b"fake-confirm-mp3")
+            presets_manifest_path = presets_dir / "manifest.yaml"
+            presets_manifest_path.write_text(
+                """
+manifest_version: "1.0"
+assets:
+  - id: SFX_UI_CONFIRM
+    type: sfx
+    file: audio/confirm.mp3
+    description: "ui confirm click sound"
+    tags: [ui, click, confirm]
+""".strip(),
+                encoding="utf-8",
+            )
+            config_path = root / "playable_config.json"
+            config_path.write_text(
+                json.dumps(
+                    {
+                        "template_id": "TPL_DRAG",
+                        "asset_plan": {
+                            "assets": [
+                                {
+                                    "asset_id": "SFX_DRAG",
+                                    "asset_role": "sfx_event",
+                                    "asset_type": "sfx",
+                                    "source": "preset",
+                                    "asset_ref": "SFX_02",
+                                    "description": "ui confirm sound after drag placement",
+                                }
+                            ]
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            result = prepare_assets(
+                str(config_path),
+                presets_manifest_path=str(presets_manifest_path),
+                output_dir=str(root / "assets"),
+            )
+
+            manifest = json.loads(result["manifest_path"].read_text(encoding="utf-8"))
+            item = manifest["assets"][0]
+            self.assertEqual(item["status"], "resolved_preset")
+            self.assertEqual(item["asset_ref"], "SFX_UI_CONFIRM")
+
 
 if __name__ == "__main__":
     unittest.main()

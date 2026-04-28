@@ -1,5 +1,5 @@
 version: "1.0"
-updated_at: "2026-04-24"
+updated_at: "2026-04-28"
 description: "Playable 玩法创意库：沉淀玩法机制、适配人群、投放表现和复用建议。"
 
 ideas:
@@ -163,3 +163,884 @@ ideas:
     risks:
       - "买量素材疲劳明显。"
       - "如果只是换皮合成，会显得过时。"
+
+  - id: idea_pin_pull_trap
+    name: "拔栓解谜救援"
+    creative_type: "解谜救援"
+    mechanic: "用户按顺序拔出机关，让水、金币、角色或怪物走向正确区域。"
+    target_users:
+      - "泛休闲用户"
+      - "解谜兴趣用户"
+      - "喜欢低门槛判断的人群"
+    suited_categories:
+      - "休闲解谜"
+      - "SLG"
+      - "RPG"
+      - "放置"
+    emotional_hook: "一眼看懂危机，只差用户一步操作就能救下角色。"
+    best_platforms:
+      - "Facebook"
+      - "TikTok"
+      - "Google UAC"
+    performance:
+      ctr_index: 87
+      cvr_index: 77
+      sample_size: "历史案例 19 条"
+      status: "stable"
+      note: "理解成本极低，适合冷启动，但需要避免过度复刻老素材。"
+    creative_signals:
+      - "前 2 秒必须让危险关系清楚。"
+      - "错误顺序要有轻微后果，但不要惩罚过重。"
+      - "适合包装救援、夺宝、逃脱、避险。"
+    risks:
+      - "同质化严重，需要换题材和视觉包装。"
+      - "机关太复杂会降低试玩完成率。"
+
+  - id: idea_path_draw_escape
+    name: "画线规划路径"
+    creative_type: "路径规划"
+    mechanic: "用户画出路线，让角色避开危险、收集奖励或到达目标点。"
+    target_users:
+      - "泛休闲用户"
+      - "解谜兴趣用户"
+      - "亲子/轻度游戏用户"
+    suited_categories:
+      - "休闲"
+      - "冒险"
+      - "宠物"
+      - "模拟经营"
+    emotional_hook: "用户会自然想证明“我能画出更聪明的路线”。"
+    best_platforms:
+      - "TikTok"
+      - "YouTube Shorts"
+      - "Facebook"
+    performance:
+      ctr_index: 84
+      cvr_index: 75
+      sample_size: "历史案例 13 条"
+      status: "stable"
+      note: "适合做 10-20 秒短闭环，最好用可爱角色降低失败挫败。"
+    creative_signals:
+      - "路线目标必须明确，障碍数量不要超过 3 个。"
+      - "画线反馈要顺滑，有预览轨迹。"
+      - "失败后立刻给二次尝试机会。"
+    risks:
+      - "手机端画线区域过小时体验差。"
+      - "路径判断太严会让用户误以为广告坏了。"
+
+  - id: idea_merge_upgrade
+    name: "合成升级变强"
+    creative_type: "合成升级"
+    mechanic: "拖拽两个相同或相邻等级的对象合成更高等级，快速形成战力或价值提升。"
+    target_users:
+      - "数值成长兴趣用户"
+      - "放置用户"
+      - "喜欢收集和养成的人群"
+    suited_categories:
+      - "放置"
+      - "RPG"
+      - "塔防"
+      - "模拟经营"
+    emotional_hook: "小单位不断变强，给用户连续升级和占有感。"
+    best_platforms:
+      - "Facebook"
+      - "Google UAC"
+      - "YouTube"
+    performance:
+      ctr_index: 78
+      cvr_index: 82
+      sample_size: "历史案例 27 条"
+      status: "saturated"
+      note: "转化稳定但视觉疲劳明显，建议和题材目标强绑定。"
+    creative_signals:
+      - "每次合成必须有明显形态变化。"
+      - "最多 3 次合成就要出现大结果。"
+      - "适合接经营效率、战力提升、宠物进化。"
+    risks:
+      - "纯数字合成容易显旧。"
+      - "如果目标不清楚，用户只会机械操作。"
+
+  - id: idea_resource_route
+    name: "资源调度增益"
+    creative_type: "策略调度"
+    mechanic: "用户把有限资源分配给不同设施、角色或路线，观察收益变化。"
+    target_users:
+      - "策略用户"
+      - "经营成长用户"
+      - "男性用户"
+    suited_categories:
+      - "SLG"
+      - "模拟经营"
+      - "放置"
+      - "塔防"
+    emotional_hook: "一次选择影响全局收益，强化掌控感和聪明决策感。"
+    best_platforms:
+      - "YouTube"
+      - "Facebook"
+      - "Google UAC"
+    performance:
+      ctr_index: 79
+      cvr_index: 85
+      sample_size: "历史案例 11 条"
+      status: "emerging"
+      note: "点击不一定最高，但和策略/经营品类承接更自然。"
+    creative_signals:
+      - "收益变化要立刻可见。"
+      - "不要做复杂数值面板，用颜色和增长动画表达。"
+      - "适合包装资源、产能、兵力、路线效率。"
+    risks:
+      - "过于理性会缺少短视频吸引力。"
+      - "数值规则不清楚会显得像假交互。"
+
+  - id: idea_wrong_fix
+    name: "错误修正爽感"
+    creative_type: "失败修正"
+    mechanic: "开局展示一个明显做错的局面，让用户拖拽、点击或选择完成修正。"
+    target_users:
+      - "泛休闲用户"
+      - "强迫症/秩序感用户"
+      - "解压兴趣用户"
+    suited_categories:
+      - "休闲"
+      - "家装"
+      - "模拟经营"
+      - "工具类"
+    emotional_hook: "用户看到错误就想改，天然形成互动冲动。"
+    best_platforms:
+      - "TikTok"
+      - "Instagram Reels"
+      - "YouTube Shorts"
+    performance:
+      ctr_index: 89
+      cvr_index: 74
+      sample_size: "历史案例 16 条"
+      status: "trending"
+      note: "适合做短视频开头钩子，停留较好。"
+    creative_signals:
+      - "错误必须一眼明显。"
+      - "修正动作要少，最好 1-3 步完成。"
+      - "完成后给强对比的前后变化。"
+    risks:
+      - "错误太离谱会像低质广告。"
+      - "只靠纠错没有 CTA 时转化弱。"
+
+  - id: idea_find_hidden
+    name: "找出隐藏异常"
+    creative_type: "观察找茬"
+    mechanic: "用户在画面中找出不合理物件、隐藏线索或异常角色。"
+    target_users:
+      - "短视频重度用户"
+      - "解谜兴趣用户"
+      - "剧情向用户"
+    suited_categories:
+      - "剧情"
+      - "悬疑"
+      - "恋爱"
+      - "休闲解谜"
+    emotional_hook: "用户会想证明自己比别人更快发现隐藏信息。"
+    best_platforms:
+      - "TikTok"
+      - "YouTube Shorts"
+      - "Facebook"
+    performance:
+      ctr_index: 83
+      cvr_index: 70
+      sample_size: "历史案例 10 条"
+      status: "emerging"
+      note: "点击不错，但需要和后续剧情或产品卖点承接。"
+    creative_signals:
+      - "隐藏点不要太小，移动端要能点中。"
+      - "每次点击要有明确反馈。"
+      - "适合做悬疑、背叛、房间异常、线索收集。"
+    risks:
+      - "过难会降低完成率。"
+      - "题材不当容易触碰平台审核风险。"
+
+  - id: idea_before_after_makeover
+    name: "前后对比改造"
+    creative_type: "改造焕新"
+    mechanic: "用户选择或拖拽改造项，让角色、房间、车辆或基地从糟糕变高级。"
+    target_users:
+      - "女性用户"
+      - "家装/换装兴趣用户"
+      - "喜欢审美反馈的人群"
+    suited_categories:
+      - "换装"
+      - "家装"
+      - "模拟经营"
+      - "休闲"
+    emotional_hook: "从破败到精致的强对比，提供审美满足和拯救感。"
+    best_platforms:
+      - "TikTok"
+      - "Instagram Reels"
+      - "Facebook"
+    performance:
+      ctr_index: 85
+      cvr_index: 81
+      sample_size: "历史案例 22 条"
+      status: "stable"
+      note: "女性向和家装换装品类承接好，适合做系列化素材。"
+    creative_signals:
+      - "改造前要足够糟糕但不恶心。"
+      - "改造后画面必须有质感。"
+      - "选择项不要超过 3 个。"
+    risks:
+      - "过度夸张容易显廉价。"
+      - "素材质量不够时反而拉低品牌感。"
+
+  - id: idea_queue_sort
+    name: "队列排序过关"
+    creative_type: "排序决策"
+    mechanic: "用户调整角色、道具或资源的顺序，让队伍通过关卡或获得最大收益。"
+    target_users:
+      - "策略用户"
+      - "轻度解谜用户"
+      - "喜欢效率优化的人群"
+    suited_categories:
+      - "SLG"
+      - "塔防"
+      - "RPG"
+      - "模拟经营"
+    emotional_hook: "顺序一变结果不同，给用户小规模策略掌控感。"
+    best_platforms:
+      - "Facebook"
+      - "YouTube"
+      - "TikTok"
+    performance:
+      ctr_index: 81
+      cvr_index: 80
+      sample_size: "历史案例 9 条"
+      status: "emerging"
+      note: "适合策略情绪表达，比大地图更轻更可控。"
+    creative_signals:
+      - "顺序影响要直观，比如克制、加成、产能。"
+      - "最多 4 个对象，避免理解负担。"
+      - "完成后给胜利或收益翻倍反馈。"
+    risks:
+      - "规则太抽象会让用户看不懂。"
+      - "视觉信息过多会显得拥挤。"
+
+  - id: idea_claim_reward
+    name: "开箱奖励刺激"
+    creative_type: "奖励反馈"
+    mechanic: "用户点击、拖拽或选择打开宝箱/礼包/盲盒，逐步接近大奖。"
+    target_users:
+      - "泛休闲用户"
+      - "收集兴趣用户"
+      - "喜欢惊喜反馈的人群"
+    suited_categories:
+      - "RPG"
+      - "放置"
+      - "卡牌"
+      - "休闲"
+    emotional_hook: "不确定奖励驱动继续点击，适合制造短时期待。"
+    best_platforms:
+      - "Facebook"
+      - "TikTok"
+      - "Google UAC"
+    performance:
+      ctr_index: 76
+      cvr_index: 78
+      sample_size: "历史案例 14 条"
+      status: "stable"
+      note: "适合作为 CTA 前的奖励刺激，但不能暗示真实付费概率。"
+    creative_signals:
+      - "奖励必须逐级变好。"
+      - "大奖出现前要有短暂悬念。"
+      - "适合接下载领取、预约礼包、首日福利。"
+    risks:
+      - "涉及概率表达时要谨慎。"
+      - "如果奖励和产品无关，转化承接会弱。"
+
+  - id: idea_protect_base
+    name: "防守布阵守家"
+    creative_type: "防守布阵"
+    mechanic: "用户把防御单位、障碍或资源点放到合适位置，抵挡一波简单威胁。"
+    target_users:
+      - "男性用户"
+      - "策略用户"
+      - "塔防兴趣用户"
+    suited_categories:
+      - "SLG"
+      - "塔防"
+      - "RPG"
+      - "策略经营"
+    emotional_hook: "守住家园/基地的压力，带来明确目标和胜利反馈。"
+    best_platforms:
+      - "Facebook"
+      - "YouTube"
+      - "Google UAC"
+    performance:
+      ctr_index: 82
+      cvr_index: 84
+      sample_size: "历史案例 17 条"
+      status: "stable"
+      note: "和策略品类承接自然，适合表现压迫感和防守反击。"
+    creative_signals:
+      - "威胁路径必须清晰。"
+      - "布阵单位差异要明显。"
+      - "一波敌人即可，不要做完整塔防关卡。"
+    risks:
+      - "太像真实战斗会增加包体和实现成本。"
+      - "单位太多会让画面混乱。"
+
+  - id: idea_harvest_loop
+    name: "收获加工循环"
+    creative_type: "经营循环"
+    mechanic: "用户收集原料、投入机器、产出成品，快速看到收益增长。"
+    target_users:
+      - "经营成长用户"
+      - "泛休闲用户"
+      - "喜欢轻度规划的人群"
+    suited_categories:
+      - "模拟经营"
+      - "农场"
+      - "放置"
+      - "休闲"
+    emotional_hook: "从原料到成品的闭环给用户稳定成长和掌控感。"
+    best_platforms:
+      - "Facebook"
+      - "TikTok"
+      - "YouTube"
+    performance:
+      ctr_index: 83
+      cvr_index: 86
+      sample_size: "历史案例 15 条"
+      status: "trending"
+      note: "适合 Township / 农场经营 / 餐厅类素材，转化承接好。"
+    creative_signals:
+      - "产出物要可爱或有价值感。"
+      - "机器反馈要清楚，最好有进度条。"
+      - "30 秒内完成一次完整循环。"
+    risks:
+      - "节奏太慢会像教程。"
+      - "素材不精致时经营感会变廉价。"
+
+  - id: idea_crowd_count
+    name: "人数倍增闯关"
+    creative_type: "数量增长"
+    mechanic: "用户选择加减乘除门，让队伍人数增长并通过终点挑战。"
+    target_users:
+      - "泛休闲用户"
+      - "数字反馈兴趣用户"
+      - "喜欢快节奏闯关的人群"
+    suited_categories:
+      - "休闲"
+      - "SLG"
+      - "放置"
+      - "跑酷"
+    emotional_hook: "人数快速膨胀带来直观爽感，终点挑战制造压力。"
+    best_platforms:
+      - "TikTok"
+      - "Facebook"
+      - "Google UAC"
+    performance:
+      ctr_index: 77
+      cvr_index: 73
+      sample_size: "历史案例 26 条"
+      status: "saturated"
+      note: "素材疲劳明显，建议只保留倍增爽感，避免照搬跑酷门。"
+    creative_signals:
+      - "数字变化要大且醒目。"
+      - "选择门最多 2 次。"
+      - "适合改造成资源、居民、军团、宠物数量增长。"
+    risks:
+      - "同质化非常高。"
+      - "和中重度产品承接弱时会拉低质量用户。"
+
+  - id: idea_timed_pressure
+    name: "限时倒计时选择"
+    creative_type: "时间压力"
+    mechanic: "用户在倒计时内做出 1-3 个关键选择，决定角色、安全或收益结果。"
+    target_users:
+      - "短视频重度用户"
+      - "剧情向用户"
+      - "喜欢紧张刺激的人群"
+    suited_categories:
+      - "剧情"
+      - "SLG"
+      - "RPG"
+      - "休闲解谜"
+    emotional_hook: "倒计时制造紧迫感，用户会下意识想赶快操作。"
+    best_platforms:
+      - "TikTok"
+      - "YouTube Shorts"
+      - "Facebook"
+    performance:
+      ctr_index: 84
+      cvr_index: 76
+      sample_size: "历史案例 8 条"
+      status: "emerging"
+      note: "适合增强前 5 秒吸引力，但不能让用户觉得被催促到看不懂。"
+    creative_signals:
+      - "倒计时只做气氛，不要真的让用户来不及。"
+      - "选项文字要短。"
+      - "结果反馈必须立刻出现。"
+    risks:
+      - "压力过大容易造成跳出。"
+      - "选择过多会显得混乱。"
+
+  - id: idea_memory_match
+    name: "记忆翻牌配对"
+    creative_type: "记忆配对"
+    mechanic: "用户翻开卡片、道具或符号，找到相同或对应关系完成配对。"
+    target_users:
+      - "泛休闲用户"
+      - "亲子/轻度游戏用户"
+      - "喜欢低压力挑战的人群"
+    suited_categories:
+      - "休闲"
+      - "宠物"
+      - "教育"
+      - "命理"
+    emotional_hook: "轻挑战和小成功感稳定，适合温和转化。"
+    best_platforms:
+      - "Facebook"
+      - "TikTok"
+      - "YouTube Shorts"
+    performance:
+      ctr_index: 72
+      cvr_index: 74
+      sample_size: "历史案例 7 条"
+      status: "stable"
+      note: "不适合强刺激，但适合低龄、亲子、温和休闲项目。"
+    creative_signals:
+      - "卡片数量控制在 4-6 张。"
+      - "配对关系要容易理解。"
+      - "可以用角色、宠物、命格、道具做包装。"
+    risks:
+      - "节奏偏慢。"
+      - "如果只是普通翻牌，会缺少差异化。"
+
+  - id: idea_heat_cool_balance
+    name: "冷热平衡调节"
+    creative_type: "状态调节"
+    mechanic: "用户拖拽或点击调节温度、情绪、能量或颜色，让对象回到安全区间。"
+    target_users:
+      - "泛休闲用户"
+      - "解压兴趣用户"
+      - "喜欢状态反馈的人群"
+    suited_categories:
+      - "休闲"
+      - "工具类"
+      - "模拟经营"
+      - "健康生活"
+    emotional_hook: "看到状态失衡就想拉回安全区，过程有治愈感。"
+    best_platforms:
+      - "TikTok"
+      - "Instagram Reels"
+      - "Facebook"
+    performance:
+      ctr_index: 75
+      cvr_index: 71
+      sample_size: "历史案例 6 条"
+      status: "emerging"
+      note: "适合做新鲜题材包装，例如情绪疗愈、能量修复、机器维护。"
+    creative_signals:
+      - "状态条必须视觉化。"
+      - "目标区间要明确。"
+      - "完成时给舒缓反馈。"
+    risks:
+      - "过于抽象会看不懂。"
+      - "缺少结果奖励时点击动力弱。"
+
+  - id: idea_pick_best_tool
+    name: "选对工具解决问题"
+    creative_type: "工具选择"
+    mechanic: "用户从多个工具中选一个解决眼前问题，例如修桥、灭火、清洁、开门。"
+    target_users:
+      - "泛休闲用户"
+      - "实用主义用户"
+      - "喜欢快速判断的人群"
+    suited_categories:
+      - "休闲"
+      - "模拟经营"
+      - "SLG"
+      - "家装"
+    emotional_hook: "问题明确、工具明确，用户会想立刻选出正确答案。"
+    best_platforms:
+      - "Facebook"
+      - "TikTok"
+      - "Google UAC"
+    performance:
+      ctr_index: 86
+      cvr_index: 78
+      sample_size: "历史案例 18 条"
+      status: "trending"
+      note: "适合多数品类做轻互动包装，开发成本也低。"
+    creative_signals:
+      - "错误工具要有幽默反馈。"
+      - "正确工具使用后要立刻改变场景。"
+      - "适合接修复、建设、救援、清理。"
+    risks:
+      - "工具太多会变成猜谜。"
+      - "如果反馈不明显，用户感受不到参与。"
+
+  - id: idea_fill_missing_piece
+    name: "补齐缺失拼块"
+    creative_type: "拼合修复"
+    mechanic: "用户把缺失的拼块、道路、零件或图案拖到正确位置，让系统恢复完整。"
+    target_users:
+      - "强迫症/秩序感用户"
+      - "解谜兴趣用户"
+      - "泛休闲用户"
+    suited_categories:
+      - "休闲解谜"
+      - "家装"
+      - "模拟经营"
+      - "工具类"
+    emotional_hook: "缺一块的画面天然让人想补完，完成后有完整性爽感。"
+    best_platforms:
+      - "TikTok"
+      - "Instagram Reels"
+      - "Facebook"
+    performance:
+      ctr_index: 88
+      cvr_index: 79
+      sample_size: "历史案例 12 条"
+      status: "stable"
+      note: "适合做高完成率试玩，视觉表达比文字更重要。"
+    creative_signals:
+      - "缺失位置要非常明显。"
+      - "拼块形状要有唯一性。"
+      - "完成后最好触发连锁变化。"
+    risks:
+      - "过于简单会缺少停留。"
+      - "拼块太小会影响移动端操作。"
+
+  - id: idea_collect_set
+    name: "收集套装完成"
+    creative_type: "收集完成"
+    mechanic: "用户收集散落的部件、角色或卡片，凑齐套装后触发奖励或形态变化。"
+    target_users:
+      - "收集兴趣用户"
+      - "女性用户"
+      - "宠物/换装兴趣用户"
+    suited_categories:
+      - "换装"
+      - "宠物"
+      - "卡牌"
+      - "休闲"
+    emotional_hook: "收集进度不断接近完成，驱动用户看完最后奖励。"
+    best_platforms:
+      - "TikTok"
+      - "Facebook"
+      - "Instagram Reels"
+    performance:
+      ctr_index: 79
+      cvr_index: 80
+      sample_size: "历史案例 9 条"
+      status: "stable"
+      note: "适合和角色、宠物、服装、图鉴等产品卖点承接。"
+    creative_signals:
+      - "进度条或套装轮廓要清楚。"
+      - "最后奖励要有惊喜感。"
+      - "收集数量控制在 3-5 个。"
+    risks:
+      - "收集物价值感不足会无聊。"
+      - "奖励和真实产品不一致会影响转化。"
+
+  - id: idea_wool_factory
+    name: "薅羊毛工厂经营"
+    creative_type: "3D 经营循环"
+    mechanic: "操控主角收集羊毛，羊毛进入机器制成衣服，衣服卖给难民顾客获得金币，再用金币解锁新设备。"
+    target_users:
+      - "经营成长用户"
+      - "泛休闲用户"
+      - "喜欢自动化产线的人群"
+    suited_categories:
+      - "模拟经营"
+      - "农场"
+      - "放置"
+      - "休闲"
+    emotional_hook: "从羊毛到衣服再到金币的完整产线闭环，用户能持续看到效率提升。"
+    best_platforms:
+      - "Facebook"
+      - "TikTok"
+      - "YouTube"
+    performance:
+      ctr_index: 87
+      cvr_index: 88
+      sample_size: "表格样例：广告-薅羊毛"
+      status: "trending"
+      note: "经营循环清晰，适合展示设备解锁、自动化和金币增长。"
+    creative_signals:
+      - "先让玩家手动收集羊毛，再逐步解锁自动化设备。"
+      - "羊毛、衣服、金币三个物品要有清晰流向。"
+      - "每次解锁都要让场景效率明显提升。"
+    risks:
+      - "设备太多会让 30 秒试玩理解成本变高。"
+      - "需要控制难民顾客表现，避免不适合对外演示的表达。"
+    detail:
+      production_format: "3D"
+      gameplay_intro: "操控主角行动收集羊毛；羊毛通过安检/制衣机器变成衣服；衣服出售给顾客获得金币；金币用于解锁机器、自动开关和传送带。"
+      gameplay_reference:
+        - "Township-2026-02-04-7ad177a25f3cb81df6a1ccfd3fc4424d-0 (7).html"
+        - "场景参考：Bilibili BV1tf2kY4EgF"
+      rule_points:
+        - "初始携带 200 金币，先解锁安检机器和制衣机器。"
+        - "羊毛、衣服、金币均有单次携带上限，羊毛和衣服上限为 20。"
+        - "解锁顺序：安检机器 → 制衣机器 → 自动安检 → 自动制衣 → 羊毛传送带 → 衣服传送带。"
+        - "每件衣服价值 10 金币，金币携带上限 300。"
+      interface_details:
+        - "主界面展示货币、移动轮盘、羊毛/衣服放置栏和设备解锁按钮。"
+        - "场景中需要区分羊毛拾取区、羊毛放置区、衣服拾取区、衣服放置区和售卖前台。"
+        - "解锁按钮可用摇杆/开关表现，传送带解锁后需要展示物品自动流转。"
+      art_assets:
+        - { module: "UI", asset_type: "货币展示", quantity: "2", notes: "货币图标及展示栏" }
+        - { module: "UI", asset_type: "移动轮盘", quantity: "1", notes: "主角移动控制" }
+        - { module: "UI", asset_type: "产出物品放置栏", quantity: "2", notes: "羊毛放置栏、衣服放置栏" }
+        - { module: "UI", asset_type: "设备解锁栏", quantity: "2", notes: "解锁按钮 / 摇杆" }
+        - { module: "3D", asset_type: "主角", quantity: "1", notes: "欧美粗犷男性主角" }
+        - { module: "3D", asset_type: "顾客 NPC", quantity: "10", notes: "5 个待换装、5 个已换装" }
+        - { module: "3D", asset_type: "绵羊", quantity: "2", notes: "常规绵羊与无毛绵羊" }
+        - { module: "3D", asset_type: "安检机 / 制衣机", quantity: "2", notes: "包含机器及轨道" }
+        - { module: "3D", asset_type: "轨道 / 传送带", quantity: "2", notes: "连接羊毛、制衣机和售卖区域" }
+        - { module: "动效", asset_type: "羊待机 / 物品流转 / 解锁反馈", quantity: "1 套", notes: "包含羊毛产出、制衣、售卖金币反馈" }
+
+  - id: idea_beast_battlefield
+    name: "猛兽战场升级打怪"
+    creative_type: "RPG 战力成长"
+    mechanic: "操控主角在草地大地图探索战斗，击败低等级怪物获得经验和掉落，道具改变攻击方式并推动继续挑战高等级怪物。"
+    target_users:
+      - "RPG 用户"
+      - "男性用户"
+      - "数值成长兴趣用户"
+      - "喜欢打怪升级的人群"
+    suited_categories:
+      - "RPG"
+      - "冒险"
+      - "放置"
+      - "SLG"
+    emotional_hook: "等级、体型、装备和攻击方式不断变化，给用户直接的成长爽感。"
+    best_platforms:
+      - "Facebook"
+      - "YouTube"
+      - "Google UAC"
+    performance:
+      ctr_index: 89
+      cvr_index: 86
+      sample_size: "表格样例：广告-猛兽战场"
+      status: "trending"
+      note: "RPG 成长链路完整，适合强化打怪升级与装备变化。"
+    creative_signals:
+      - "主角等级低于怪物时必败，高于或等于门槛时可战胜。"
+      - "每 5 级体型放大一次，10/15/20/25/30 形成阶段感。"
+      - "拾取刀、盾、恢复道具后攻击动作和模型需要变化。"
+    risks:
+      - "地图怪物数量多，Playable 版本需要裁剪到 3-5 个关键目标。"
+      - "怪物外观抽象时要保证识别度。"
+    detail:
+      production_format: "3D"
+      gameplay_intro: "玩家摇杆操控主角在草地地图探索，接触怪物自动战斗；击败怪物获得经验，概率掉落药品和装备；升级后体型变大，装备后攻击方式改变。"
+      gameplay_reference:
+        - "玩法参考：Bilibili BV19qphetEY7"
+        - "场景方向：草地大地图"
+      rule_points:
+        - "主角初始 10 级，可击败 10 级以下怪物，10 级以上怪物初期一定打不过。"
+        - "主角每 5 级体型变大一次，等级上限 30。"
+        - "主角触碰怪物即可发起攻击，拾取武器后使用武器攻击。"
+        - "地图含普通小人、萝卜纸巾猫、三轮车二哈、战损牛、拄拐机器猫等怪物类型。"
+      interface_details:
+        - "主界面展示主角等级、经验进度条、移动轮盘和道具展示框。"
+        - "地图中怪物头顶展示等级，主角低等级时需要明显提示危险。"
+        - "死亡弹窗需要动画，升级、获得刀盾和使用恢复道具需要特效反馈。"
+      art_assets:
+        - { module: "UI", asset_type: "主角等级 / 经验进度条", quantity: "2", notes: "主界面与头顶等级展示" }
+        - { module: "UI", asset_type: "移动轮盘", quantity: "1", notes: "主角移动控制" }
+        - { module: "UI", asset_type: "道具展示框", quantity: "1", notes: "展示刀、盾、恢复道具" }
+        - { module: "UI", asset_type: "死亡弹窗", quantity: "1", notes: "需要动画弹出" }
+        - { module: "3D", asset_type: "草地大地图", quantity: "1", notes: "含石头、树木、草丛等装饰" }
+        - { module: "3D", asset_type: "主角", quantity: "1", notes: "刀盾形态可切换" }
+        - { module: "3D", asset_type: "道具", quantity: "3", notes: "刀、盾、恢复道具" }
+        - { module: "3D", asset_type: "怪物", quantity: "5", notes: "普通小人、萝卜纸巾猫、三轮车二哈、战损牛、拄拐机器猫" }
+        - { module: "动效", asset_type: "主角动作", quantity: "5", notes: "移动、普通攻击、刀攻击、盾后攻击、死亡" }
+        - { module: "动效", asset_type: "升级 / 装备 / 死亡特效", quantity: "1 套", notes: "升级、使用道具、装备切换、怪物死亡" }
+
+  - id: idea_recruit_plunder
+    name: "招募与掠夺扩军"
+    creative_type: "策略招募"
+    mechanic: "操控主角在地图行动，击败野怪获得金币，招募难民和中立部队，最终与敌军进行兵力对抗。"
+    target_users:
+      - "策略用户"
+      - "SLG 用户"
+      - "男性用户"
+      - "喜欢扩军和掠夺的人群"
+    suited_categories:
+      - "SLG"
+      - "策略经营"
+      - "RPG"
+      - "模拟经营"
+    emotional_hook: "从 0 兵力开始，通过招募和战斗快速扩军，最终吞并敌军形成翻盘爽感。"
+    best_platforms:
+      - "Facebook"
+      - "YouTube"
+      - "Google UAC"
+    performance:
+      ctr_index: 88
+      cvr_index: 87
+      sample_size: "表格样例：广告-招募与掠夺"
+      status: "trending"
+      note: "策略扩军和兵力对比明确，适合 SLG / 策略经营类产品承接。"
+    creative_signals:
+      - "主角初始兵力和金钱均为 0，先打野怪获得金币。"
+      - "难民用金币招募，中立单位可招募或战斗，敌军只可战斗。"
+      - "兵力超过 1 和 30 时主角模型发生阶段变化。"
+    risks:
+      - "NPC 表达需要合规，避免过度擦边或不适合客户演示的角色设定。"
+      - "战斗人数过多时可能增加性能和视觉复杂度。"
+    detail:
+      production_format: "3D"
+      gameplay_intro: "玩家摇杆操控主角移动，击败野怪获得金币；靠近不同 NPC 弹出交互，招募难民和中立部队；兵力壮大后挑战敌军，胜利则收编敌方兵力，失败则死亡。"
+      gameplay_reference:
+        - "玩法参考：Bilibili BV1qT411Y7GV"
+      rule_points:
+        - "主角初始兵力 0、金钱 0，摇杆控制移动。"
+        - "NPC 类型分为野怪、难民、中立、敌军；野怪击败后掉落 200 金币。"
+        - "难民可花金币招募；中立单位可招募或战斗；敌军直接战斗。"
+        - "战斗时双方士兵自动互选最近目标，3-5 秒内按兵力判断胜负。"
+        - "兵力超过 1 和 30 时主角形象阶段变化。"
+      interface_details:
+        - "主界面展示移动轮盘、金币、兵力数量和交互选项栏。"
+        - "靠近 NPC 弹出招募 / 战斗 / 对话选项，金币不足时提示招募失败。"
+        - "战斗胜利、失败和阵营变更都需要动画反馈。"
+      art_assets:
+        - { module: "UI", asset_type: "移动轮盘", quantity: "1", notes: "主角移动控制" }
+        - { module: "UI", asset_type: "金币展示", quantity: "2", notes: "主界面金币栏和金币 icon" }
+        - { module: "UI", asset_type: "兵力展示", quantity: "1", notes: "当前兵力数量" }
+        - { module: "UI", asset_type: "选项栏 / 对话框", quantity: "2", notes: "NPC 交互与对话" }
+        - { module: "3D", asset_type: "主角", quantity: "3", notes: "初始、铠甲持刀、国王铠甲三阶段" }
+        - { module: "3D", asset_type: "NPC", quantity: "6", notes: "野怪、难民、中立、敌军等，需合规表达" }
+        - { module: "3D", asset_type: "己方 / 敌方小兵", quantity: "2", notes: "蓝色己方、红色敌方" }
+        - { module: "3D", asset_type: "大场景地图", quantity: "1", notes: "野外城镇地图" }
+        - { module: "3D", asset_type: "地图场景建筑", quantity: "8", notes: "房子、树、栅栏、石头、草地等" }
+        - { module: "动效", asset_type: "移动 / 战斗 / 死亡 / 阵营变更", quantity: "1 套", notes: "主角、小兵、NPC、金币、胜负弹窗" }
+
+  - id: idea_rpg_power_zero
+    name: "零战力捡装逆袭"
+    creative_type: "RPG 战力成长"
+    mechanic: "角色出生战力为 0，捡到武器后战力提升，击败同战力怪物后继续升级并换上更强装备。"
+    target_users:
+      - "RPG 用户"
+      - "男性用户"
+      - "数值成长兴趣用户"
+      - "喜欢逆袭和装备变化的人群"
+    suited_categories:
+      - "RPG"
+      - "放置"
+      - "SLG"
+      - "冒险"
+    emotional_hook: "从 0 到能打怪的即时逆袭，战力数字和外观装备同步变化，爽感非常直接。"
+    best_platforms:
+      - "Facebook"
+      - "YouTube"
+      - "Google UAC"
+    performance:
+      ctr_index: 90
+      cvr_index: 86
+      sample_size: "样例案例 18 条"
+      status: "trending"
+      note: "适合 RPG / 放置 / SLG 包装战力成长，外观变化比纯数字更重要。"
+    creative_signals:
+      - "开局战力必须低到有反差，例如 0 或 1。"
+      - "每次拿装备都要同步改变角色外观。"
+      - "怪物战力要刚好可击败，形成连续升级闭环。"
+    risks:
+      - "只显示数字不换装会缺少视觉爽点。"
+      - "升级链路过长会拖慢前 15 秒节奏。"
+
+  - id: idea_rpg_boss_gate
+    name: "差一件装备打 Boss"
+    creative_type: "RPG 装备选择"
+    mechanic: "用户在几件装备中选择一件补足短板，战力刚好超过 Boss 门槛并触发胜利反馈。"
+    target_users:
+      - "RPG 用户"
+      - "装备养成用户"
+      - "喜欢临门一脚爽感的人群"
+    suited_categories:
+      - "RPG"
+      - "卡牌"
+      - "放置"
+      - "冒险"
+    emotional_hook: "差一点就赢的压力，让用户自然想选对装备完成翻盘。"
+    best_platforms:
+      - "Facebook"
+      - "YouTube"
+      - "TikTok"
+    performance:
+      ctr_index: 84
+      cvr_index: 83
+      sample_size: "样例案例 10 条"
+      status: "emerging"
+      note: "适合装备系统明确的 RPG，选择反馈要比背包数值更直观。"
+    creative_signals:
+      - "装备差异要一眼能看懂，例如剑增伤、盾防御、靴子闪避。"
+      - "Boss 战力门槛要明确。"
+      - "胜利后展示新装备和下载 CTA。"
+    risks:
+      - "装备效果太抽象会降低理解。"
+      - "如果 Boss 画面太复杂，试玩成本会升高。"
+
+  - id: idea_strategy_city_build
+    name: "一块地经营扩张"
+    creative_type: "策略经营"
+    mechanic: "用户从一块空地开始，选择建造农田、工坊或防御设施，资源增长后解锁下一块区域。"
+    target_users:
+      - "策略用户"
+      - "经营成长用户"
+      - "喜欢规划和扩张的人群"
+    suited_categories:
+      - "SLG"
+      - "模拟经营"
+      - "农场"
+      - "放置"
+    emotional_hook: "一块空地被用户亲手经营成小基地，满足扩张、规划和资产积累。"
+    best_platforms:
+      - "Facebook"
+      - "YouTube"
+      - "Google UAC"
+    performance:
+      ctr_index: 86
+      cvr_index: 88
+      sample_size: "样例案例 14 条"
+      status: "trending"
+      note: "策略经营用户更看重成长闭环和可持续目标，转化承接较好。"
+    creative_signals:
+      - "开局必须简单：一块地、一个资源、一个建设选择。"
+      - "建设后立刻出现产出和区域扩张。"
+      - "最好在 30 秒内完成一次从空地到小基地的变化。"
+    risks:
+      - "如果太像真实 SLG 主城，会增加开发和素材成本。"
+      - "资源数字过多会让轻用户看不懂。"
+
+  - id: idea_strategy_trade_route
+    name: "商路选择收益翻倍"
+    creative_type: "策略经营"
+    mechanic: "用户选择不同商路或运输方案，平衡风险、时间和收益，最终获得最大利润。"
+    target_users:
+      - "经营成长用户"
+      - "策略用户"
+      - "喜欢收益优化的人群"
+    suited_categories:
+      - "模拟经营"
+      - "SLG"
+      - "放置"
+      - "航海/商战"
+    emotional_hook: "选对路线就能让收益翻倍，带来聪明决策和经营掌控感。"
+    best_platforms:
+      - "YouTube"
+      - "Facebook"
+      - "Google UAC"
+    performance:
+      ctr_index: 82
+      cvr_index: 87
+      sample_size: "样例案例 8 条"
+      status: "emerging"
+      note: "点击不一定最高，但对经营类用户承接自然，适合高质量转化。"
+    creative_signals:
+      - "路线差异要图形化，别只写文字。"
+      - "收益变化用金币、货车、船只或订单表现。"
+      - "最终给出扩张或升级奖励。"
+    risks:
+      - "过于理性时前 3 秒吸引力不足。"
+      - "路线过多会让试玩像复杂表格。"

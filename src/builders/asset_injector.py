@@ -17,6 +17,8 @@ READY_STATUSES = {
     "resolved_preset",
     "generated_placeholder_2d",
     "generated_placeholder_3d",
+    "uploaded_asset",
+    "selected_candidate",
 }
 
 

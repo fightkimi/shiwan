@@ -1,0 +1,15 @@
+providers:
+  local_mock:
+    label: 系统生成
+    description: 本地生成可验收候选素材，不依赖外部服务。
+    enabled: true
+  image_2d_http:
+    label: 2D 图像生成服务
+    description: 通过外部图像生成接口生成 2D 候选素材。
+    enabled: true
+    api_url_env: PLAYMAKER_IMAGE_API_URL
+    api_key_env: PLAYMAKER_IMAGE_API_KEY
+    model_env: PLAYMAKER_IMAGE_MODEL
+    size_env: PLAYMAKER_IMAGE_SIZE
+    response_format_env: PLAYMAKER_IMAGE_RESPONSE_FORMAT
+    timeout_env: PLAYMAKER_IMAGE_TIMEOUT_SECONDS
